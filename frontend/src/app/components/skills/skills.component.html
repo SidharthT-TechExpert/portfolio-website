@@ -1,0 +1,40 @@
+<section id="skills" class="py-24 relative" aria-label="Technical Skills">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="text-center mb-16" scrollAnimate>
+      <span class="badge-tag mb-3">02. TECHNICAL SKILLS</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Core Technologies &amp; <span class="gradient-heading">Tooling</span>
+      </h2>
+      <p class="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+        A structured overview of the frameworks, platforms, and developer tooling I use to craft reliable full-stack applications.
+      </p>
+    </div>
+
+    <!-- Grouped Categories Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div 
+        *ngFor="let cat of categories; let i = index"
+        class="glass-card p-6 border-white/10 hover:border-blue-500/30 transition-all"
+        scrollAnimate
+        [delay]="i * 50">
+        
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-white/10">
+          <span class="text-2xl">{{ cat.icon }}</span>
+          <h3 class="text-base font-bold text-slate-100">{{ cat.title }}</h3>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span 
+            *ngFor="let s of cat.skills"
+            class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-blue-300 hover:border-blue-500/40 hover:bg-blue-500/10 transition-all cursor-default">
+            {{ s }}
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

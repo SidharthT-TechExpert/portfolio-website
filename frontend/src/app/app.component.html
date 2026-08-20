@@ -1,0 +1,40 @@
+<app-navbar></app-navbar>
+
+<main class="relative">
+  <!-- 1. Hero -->
+  <app-hero></app-hero>
+
+  <!-- 2. About Me -->
+  <app-about></app-about>
+
+  <!-- 3. Currently Building: QuickBite -->
+  <app-quickbite></app-quickbite>
+
+  <!-- 4. Payment & Email Integrations -->
+  <app-integrations></app-integrations>
+
+  <!-- 5. Technical Skills -->
+  <app-skills></app-skills>
+
+  <!-- 6. Other Projects (Speak & Shine, Electro, Attendance Tracker) -->
+  <app-projects></app-projects>
+
+  <!-- 7. Workflow & Tech Cloud -->
+  <app-workflow></app-workflow>
+
+  <!-- 8. Contact & Socials -->
+  <app-contact></app-contact>
+</main>
+
+<app-footer></app-footer>
+
+<!-- Back to Top Button -->
+<button
+  class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-1 transition-all duration-300"
+  [ngClass]="showBackToTop ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'"
+  (click)="scrollToTop()"
+  aria-label="Back to top">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>

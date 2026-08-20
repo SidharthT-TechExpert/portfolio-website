@@ -1,0 +1,102 @@
+<section 
+  id="hero" 
+  class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-grid-pattern"
+  aria-label="Hero section">
+
+  <!-- Ambient Glow Orbs -->
+  <div class="absolute top-1/4 -left-32 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
+  <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none animate-float-delayed"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+    <div class="flex flex-col items-start max-w-3xl">
+
+      <!-- Status Badge -->
+      <div 
+        scrollAnimate 
+        [delay]="0"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
+        Available for opportunities &middot; Building QuickBite
+      </div>
+
+      <!-- Main Headline -->
+      <h1 
+        scrollAnimate 
+        [delay]="100"
+        class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
+        Hi, I&apos;m <span class="gradient-heading">Sidharth T</span>
+      </h1>
+
+      <!-- Animated Typewriter Title -->
+      <div 
+        scrollAnimate 
+        [delay]="200"
+        class="h-10 sm:h-12 flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-mono text-slate-300 font-medium mb-6">
+        <span class="text-blue-500 font-bold">&gt;</span>
+        <span class="text-blue-400 font-semibold">{{ displayedRole }}</span>
+        <span class="w-2.5 h-6 sm:h-7 bg-blue-400 inline-block animate-pulse"></span>
+      </div>
+
+      <!-- Supporting Bio -->
+      <p 
+        scrollAnimate 
+        [delay]="300"
+        class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mb-8">
+        Building modern, scalable and production-ready web applications with a strong focus on
+        <span class="text-slate-200 font-medium">backend development</span>,
+        <span class="text-slate-200 font-medium">REST APIs</span>,
+        <span class="text-slate-200 font-medium">databases</span> and
+        <span class="text-slate-200 font-medium">real-world product solutions</span>.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div 
+        scrollAnimate 
+        [delay]="400"
+        class="flex flex-wrap items-center gap-4 mb-12">
+        <button (click)="scrollTo('projects')" class="btn-primary">
+          View My Projects
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <button (click)="scrollTo('contact')" class="btn-secondary">
+          Let&apos;s Connect
+        </button>
+      </div>
+
+      <!-- Core Developer Snapshot -->
+      <div 
+        scrollAnimate 
+        [delay]="500"
+        class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-8 border-t border-white/10">
+        <div class="glass-card p-3.5 text-center sm:text-left">
+          <div class="font-mono text-xs text-blue-400 font-medium uppercase tracking-wider mb-1">Architecture</div>
+          <div class="text-slate-200 font-semibold text-sm">Full-Stack &amp; APIs</div>
+        </div>
+        <div class="glass-card p-3.5 text-center sm:text-left">
+          <div class="font-mono text-xs text-indigo-400 font-medium uppercase tracking-wider mb-1">Current Focus</div>
+          <div class="text-slate-200 font-semibold text-sm">QuickBite 🚀</div>
+        </div>
+        <div class="glass-card p-3.5 text-center sm:text-left">
+          <div class="font-mono text-xs text-purple-400 font-medium uppercase tracking-wider mb-1">Core Stack</div>
+          <div class="text-slate-200 font-semibold text-sm">Angular &middot; Node.js</div>
+        </div>
+        <div class="glass-card p-3.5 text-center sm:text-left">
+          <div class="font-mono text-xs text-emerald-400 font-medium uppercase tracking-wider mb-1">Status</div>
+          <div class="text-slate-200 font-semibold text-sm">Production-Ready</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Scroll Chevron -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer" (click)="scrollTo('about')">
+    <span class="text-xs font-mono text-slate-400 mb-1">SCROLL</span>
+    <svg class="w-4 h-4 text-blue-400 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+    </svg>
+  </div>
+</section>

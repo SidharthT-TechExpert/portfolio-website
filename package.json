@@ -1,0 +1,18 @@
+{
+  "name": "sidharth-portfolio",
+  "version": "1.0.0",
+  "description": "Sidharth T - Full-Stack Developer Portfolio (Angular + Node.js)",
+  "scripts": {
+    "dev:web": "npm start --prefix frontend",
+    "dev:api": "npm start --prefix backend",
+    "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm run dev:api\" \"npm run dev:web\"",
+    "build:web": "npm run build --prefix frontend",
+    "start:prod": "npm start --prefix backend"
+  },
+  "keywords": ["angular", "nodejs", "portfolio", "fullstack"],
+  "author": "Sidharth T",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

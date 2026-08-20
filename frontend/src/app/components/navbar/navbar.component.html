@@ -1,0 +1,62 @@
+<header 
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  [ngClass]="scrolled ? 'glass-nav shadow-lg shadow-black/30 py-3.5' : 'bg-transparent py-5'">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a 
+      (click)="scrollTo('hero')" 
+      class="group cursor-pointer font-mono text-xl font-bold tracking-tight text-white flex items-center gap-1">
+      <span class="text-blue-500 group-hover:text-blue-400 transition-colors">&lt;</span>
+      <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">ST</span>
+      <span class="text-blue-500 group-hover:text-blue-400 transition-colors">/&gt;</span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+      <button
+        *ngFor="let item of navItems"
+        (click)="scrollTo(item.id)"
+        class="px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200"
+        [ngClass]="activeSection === item.id 
+          ? 'text-white bg-blue-500/15 border border-blue-500/30 shadow-sm shadow-blue-500/20' 
+          : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'">
+        {{ item.label }}
+      </button>
+
+      <button
+        (click)="scrollTo('contact')"
+        class="ml-3 px-4 py-1.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all">
+        Let&apos;s Connect
+      </button>
+    </nav>
+
+    <!-- Mobile Hamburger Toggle -->
+    <button
+      class="md:hidden flex flex-col justify-center items-center gap-1.5 w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 focus:outline-none"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()">
+      <span class="w-5 h-0.5 bg-current transition-transform duration-300" [class.rotate-45]="menuOpen" [class.translate-y-2]="menuOpen"></span>
+      <span class="w-5 h-0.5 bg-current transition-opacity duration-300" [class.opacity-0]="menuOpen"></span>
+      <span class="w-5 h-0.5 bg-current transition-transform duration-300" [class.-rotate-45]="menuOpen" [class.-translate-y-2]="menuOpen"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div 
+    *ngIf="menuOpen"
+    class="md:hidden glass-nav border-b border-white/10 px-6 py-5 flex flex-col gap-3 animate-in fade-in slide-in-from-top-4 duration-200">
+    <button
+      *ngFor="let item of navItems"
+      (click)="scrollTo(item.id)"
+      class="text-left px-3 py-2 rounded-lg text-base font-medium transition-colors"
+      [ngClass]="activeSection === item.id ? 'text-blue-400 bg-blue-500/10 font-semibold' : 'text-slate-300 hover:text-white'">
+      {{ item.label }}
+    </button>
+    <button
+      (click)="scrollTo('contact')"
+      class="mt-2 text-center py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 shadow-md shadow-blue-500/30">
+      Let&apos;s Connect
+    </button>
+  </div>
+</header>

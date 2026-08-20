@@ -1,0 +1,120 @@
+<section class="py-20 relative bg-bg-subtle/50" aria-label="Core Integrations">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Payment Integration (Razorpay) Card -->
+      <div class="glass-card p-6 sm:p-8 border-white/10 flex flex-col justify-between" scrollAnimate [delay]="0">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="badge-tag bg-blue-500/10 text-blue-400 border-blue-500/30">PAYMENT INTEGRATION 💳</span>
+            <span class="text-xs font-mono text-slate-400">Secure Gateway</span>
+          </div>
+
+          <h3 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+            <span>Razorpay</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono">Checkout &amp; Webhooks</span>
+          </h3>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            Experienced in integrating <strong>Razorpay payment gateways</strong> into modern web applications and handling mission-critical payment-related backend workflows.
+          </p>
+
+          <!-- Key Highlights -->
+          <div class="space-y-2 text-xs sm:text-sm text-slate-300 font-mono mb-6">
+            <div class="flex items-center gap-2">
+              <span class="text-blue-400">✔</span>
+              <span>Order Creation &amp; Dynamic Signature Verification</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-blue-400">✔</span>
+              <span>Real-time Webhook Event Listeners &amp; Idempotency</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-blue-400">✔</span>
+              <span>Automated Refund Lifecycle &amp; Dispute Management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Flow UI Visual -->
+        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-xs text-slate-300 flex items-center justify-between">
+          <div class="text-center">
+            <div class="text-blue-400 font-bold">Client Checkout</div>
+            <div class="text-[10px] text-slate-500">Razorpay SDK</div>
+          </div>
+          <span class="text-slate-600">&rarr;</span>
+          <div class="text-center">
+            <div class="text-indigo-400 font-bold">Verify Signature</div>
+            <div class="text-[10px] text-slate-500">Express Middleware</div>
+          </div>
+          <span class="text-slate-600">&rarr;</span>
+          <div class="text-center">
+            <div class="text-emerald-400 font-bold">Order Confirmed</div>
+            <div class="text-[10px] text-slate-500">MongoDB Update</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email System (Nodemailer) Card -->
+      <div class="glass-card p-6 sm:p-8 border-white/10 flex flex-col justify-between" scrollAnimate [delay]="100">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="badge-tag bg-purple-500/10 text-purple-400 border-purple-500/30">EMAIL COMMUNICATION 📧</span>
+            <span class="text-xs font-mono text-slate-400">Automated Mailer</span>
+          </div>
+
+          <h3 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+            <span>Nodemailer</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">SMTP Engine</span>
+          </h3>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            Implemented robust email communication through Node.js applications using <strong>Nodemailer</strong> for sending transactional notifications, verification emails, and responsive HTML alerts.
+          </p>
+
+          <!-- Key Highlights -->
+          <div class="space-y-2 text-xs sm:text-sm text-slate-300 font-mono mb-6">
+            <div class="flex items-center gap-2">
+              <span class="text-purple-400">✔</span>
+              <span>Responsive HTML Templating with Dynamic Context</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-purple-400">✔</span>
+              <span>Transactional Receipts &amp; Real-time Table Alerts</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-purple-400">✔</span>
+              <span>Safe SMTP Fallback &amp; Failure Logging Architecture</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nodemailer Flow Visual -->
+        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-xs text-slate-300 flex items-center justify-between">
+          <div class="text-center">
+            <div class="text-purple-400 font-bold">User Action</div>
+            <div class="text-[10px] text-slate-500">Trigger Event</div>
+          </div>
+          <span class="text-slate-600">&rarr;</span>
+          <div class="text-center">
+            <div class="text-indigo-400 font-bold">Node / Express</div>
+            <div class="text-[10px] text-slate-500">Template Render</div>
+          </div>
+          <span class="text-slate-600">&rarr;</span>
+          <div class="text-center">
+            <div class="text-blue-400 font-bold">Nodemailer</div>
+            <div class="text-[10px] text-slate-500">SMTP Transport</div>
+          </div>
+          <span class="text-slate-600">&rarr;</span>
+          <div class="text-center">
+            <div class="text-emerald-400 font-bold">Inbox Delivery</div>
+            <div class="text-[10px] text-slate-500">Delivered</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

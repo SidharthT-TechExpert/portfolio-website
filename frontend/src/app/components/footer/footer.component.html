@@ -1,0 +1,37 @@
+<footer class="py-12 border-t border-white/10 bg-bg relative" aria-label="Footer">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Brand & Tagline -->
+      <div class="text-center md:text-left">
+        <a (click)="scrollTo('hero')" class="cursor-pointer font-mono text-xl font-bold text-white flex items-center justify-center md:justify-start gap-1">
+          <span class="text-blue-500">&lt;</span>
+          <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">ST</span>
+          <span class="text-blue-500">/&gt;</span>
+          <span class="text-xs text-slate-400 font-sans ml-2 font-normal">&middot; Sidharth T</span>
+        </a>
+        <p class="text-xs text-slate-400 mt-1 font-mono">
+          &ldquo;Building ideas into real products.&rdquo;
+        </p>
+      </div>
+
+      <!-- Social Links Row -->
+      <div class="flex flex-wrap justify-center items-center gap-4 text-xs font-mono text-slate-400">
+        <a 
+          *ngFor="let s of socials" 
+          [href]="s.url" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="hover:text-blue-400 transition-colors">
+          {{ s.name }}
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="text-xs text-slate-500 font-mono text-center md:text-right">
+        &copy; {{ currentYear }} Sidharth T. All rights reserved.
+      </div>
+
+    </div>
+  </div>
+</footer>
