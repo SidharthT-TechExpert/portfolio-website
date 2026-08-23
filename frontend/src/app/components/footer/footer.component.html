@@ -1,35 +1,41 @@
-<footer class="py-12 border-t border-white/10 bg-bg relative" aria-label="Footer">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      
-      <!-- Brand & Tagline -->
-      <div class="text-center md:text-left">
-        <a (click)="scrollTo('hero')" class="cursor-pointer font-mono text-xl font-bold text-white flex items-center justify-center md:justify-start gap-1">
-          <span class="text-blue-500">&lt;</span>
-          <span class="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">ST</span>
-          <span class="text-blue-500">/&gt;</span>
-          <span class="text-xs text-slate-400 font-sans ml-2 font-normal">&middot; Sidharth T</span>
+<footer class="relative pt-8 pb-12 bg-bg" aria-label="Footer">
+  <!-- Gradient Divider Line -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px" style="background: linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.4) 30%, rgba(139,92,246,0.5) 50%, rgba(244,63,94,0.4) 70%, transparent 100%);"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    <div class="flex flex-col items-center gap-8">
+
+      <!-- Brand -->
+      <div class="text-center">
+        <a (click)="scrollTo('hero')" class="cursor-pointer font-mono text-2xl font-extrabold text-white flex items-center justify-center gap-1 group">
+          <span class="text-sky-400 group-hover:text-indigo-400 transition-colors">&lt;</span>
+          <span class="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">ST</span>
+          <span class="text-sky-400 group-hover:text-indigo-400 transition-colors">/&gt;</span>
         </a>
-        <p class="text-xs text-slate-400 mt-1 font-mono">
-          &ldquo;Building ideas into real products.&rdquo;
-        </p>
+        <p class="text-xs text-slate-500 mt-2 font-mono">&ldquo;Building ideas into real, scalable products.&rdquo;</p>
       </div>
 
-      <!-- Social Links Row -->
-      <div class="flex flex-wrap justify-center items-center gap-4 text-xs font-mono text-slate-400">
-        <a 
-          *ngFor="let s of socials" 
-          [href]="s.url" 
-          target="_blank" 
+      <!-- Social Links with Magnetic Attraction -->
+      <div class="flex flex-wrap justify-center items-center gap-3">
+        <a
+          *ngFor="let s of socials"
+          [href]="s.url"
+          target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-blue-400 transition-colors">
+          magnetic
+          [strength]="12"
+          class="px-4 py-2 rounded-full text-xs font-mono font-medium text-slate-400 hover:text-sky-300 transition-all duration-200 bg-white/[0.03] border border-white/[0.07] hover:border-sky-400/40 hover:bg-sky-500/10">
           {{ s.name }}
         </a>
       </div>
 
+      <!-- Separator -->
+      <div class="w-full max-w-xs h-px bg-white/[0.05]"></div>
+
       <!-- Copyright -->
-      <div class="text-xs text-slate-500 font-mono text-center md:text-right">
-        &copy; {{ currentYear }} Sidharth T. All rights reserved.
+      <div class="text-center">
+        <p class="text-xs text-slate-500 font-mono">&copy; {{ currentYear }} Sidharth T. All rights reserved.</p>
+        <p class="text-xs text-slate-600 font-mono mt-1">Designed &amp; Engineered with ❤️ by Sidharth T</p>
       </div>
 
     </div>

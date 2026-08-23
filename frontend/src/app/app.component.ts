@@ -1,9 +1,10 @@
 import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CustomCursorComponent } from './components/custom-cursor/custom-cursor.component';
+import { ThreeBackgroundComponent } from './components/three-background/three-background.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
-import { QuickbiteComponent } from './components/quickbite/quickbite.component';
 import { IntegrationsComponent } from './components/integrations/integrations.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { ProjectsComponent } from './components/projects/projects.component';
@@ -16,10 +17,11 @@ import { FooterComponent } from './components/footer/footer.component';
   standalone: true,
   imports: [
     CommonModule,
+    CustomCursorComponent,
+    ThreeBackgroundComponent,
     NavbarComponent,
     HeroComponent,
     AboutComponent,
-    QuickbiteComponent,
     IntegrationsComponent,
     SkillsComponent,
     ProjectsComponent,

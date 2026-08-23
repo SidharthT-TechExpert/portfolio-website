@@ -1,10 +1,11 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MagneticDirective } from '../../directives/magnetic.directive';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MagneticDirective],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
 })
@@ -16,9 +17,8 @@ export class NavbarComponent implements OnInit {
   navItems = [
     { label: 'Home', id: 'hero' },
     { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'QuickBite', id: 'quickbite' },
     { label: 'Projects', id: 'projects' },
+    { label: 'Skills', id: 'skills' },
     { label: 'Contact', id: 'contact' }
   ];
 
@@ -27,7 +27,7 @@ export class NavbarComponent implements OnInit {
     const y = window.scrollY;
     this.scrolled = y > 40;
 
-    const sections = ['hero', 'about', 'skills', 'quickbite', 'projects', 'contact'];
+    const sections = ['hero', 'about', 'projects', 'skills', 'contact'];
     for (const id of sections) {
       const el = document.getElementById(id);
       if (el) {

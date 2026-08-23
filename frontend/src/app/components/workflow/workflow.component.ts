@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ScrollAnimateDirective } from '../../directives/scroll-animate.directive';
+import { CardSpotlightDirective } from '../../directives/card-spotlight.directive';
+import { MagneticDirective } from '../../directives/magnetic.directive';
 
 @Component({
   selector: 'app-workflow',
   standalone: true,
-  imports: [CommonModule, ScrollAnimateDirective],
+  imports: [CommonModule, ScrollAnimateDirective, CardSpotlightDirective, MagneticDirective],
   templateUrl: './workflow.component.html',
   styleUrl: './workflow.component.scss'
 })
@@ -47,6 +49,9 @@ export class WorkflowComponent {
     'Razorpay',
     'Nodemailer',
     'Render',
+    'AWS EC2',
+    'Cloudflare R2',
+    'Redis',
     'Git',
     'GitHub',
     'Postman'

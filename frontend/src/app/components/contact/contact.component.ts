@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ContactService } from '../../services/contact.service';
 import { ScrollAnimateDirective } from '../../directives/scroll-animate.directive';
+import { MagneticDirective } from '../../directives/magnetic.directive';
+import { CardSpotlightDirective } from '../../directives/card-spotlight.directive';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ScrollAnimateDirective],
+  imports: [CommonModule, ReactiveFormsModule, ScrollAnimateDirective, MagneticDirective, CardSpotlightDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })
@@ -15,7 +17,10 @@ export class ContactComponent {
   contactForm: FormGroup;
   loading = signal(false);
   success = signal(false);
+  copied = signal(false);
   errorMessage = signal<string | null>(null);
+
+  contactEmail = 'sidhartht.online@gmail.com';
 
   socialLinks = [
     { name: 'GitHub', username: 'SidharthT-TechExpert', url: 'https://github.com/SidharthT-TechExpert', icon: 'github' },
@@ -40,6 +45,13 @@ export class ContactComponent {
   get nameControl() { return this.contactForm.get('name'); }
   get emailControl() { return this.contactForm.get('email'); }
   get messageControl() { return this.contactForm.get('message'); }
+
+  copyEmail(): void {
+    navigator.clipboard.writeText(this.contactEmail).then(() => {
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 2500);
+    });
+  }
 
   onSubmit(): void {
     if (this.contactForm.invalid) {

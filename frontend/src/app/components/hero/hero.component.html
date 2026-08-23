@@ -1,102 +1,193 @@
-<section 
-  id="hero" 
-  class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-grid-pattern"
+<section
+  id="hero"
+  class="relative min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-16 overflow-hidden bg-grid-pattern"
   aria-label="Hero section">
 
-  <!-- Ambient Glow Orbs -->
-  <div class="absolute top-1/4 -left-32 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
-  <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none animate-float-delayed"></div>
+  <!-- Ambient Luxury Glows -->
+  <div class="absolute top-1/4 -left-48 w-[24rem] sm:w-[30rem] h-[24rem] sm:h-[30rem] rounded-full blur-3xl pointer-events-none animate-float-slow" style="background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);"></div>
+  <div class="absolute bottom-1/4 -right-48 w-[24rem] sm:w-[30rem] h-[24rem] sm:h-[30rem] rounded-full blur-3xl pointer-events-none animate-float-delayed" style="background: radial-gradient(circle, rgba(168,85,247,0.14) 0%, transparent 70%);"></div>
+  <div class="absolute top-2/3 left-1/3 w-48 sm:w-64 h-48 sm:h-64 rounded-full blur-3xl pointer-events-none animate-float-fast" style="background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%);"></div>
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-    <div class="flex flex-col items-start max-w-3xl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
 
-      <!-- Status Badge -->
-      <div 
-        scrollAnimate 
-        [delay]="0"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
-        Available for opportunities &middot; Building QuickBite
+      <!-- LEFT: Headline & CTA -->
+      <div class="flex flex-col items-start w-full">
+        
+        <!-- Live Status Pill -->
+        <div
+          scrollAnimate [delay]="0"
+          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-6 sm:mb-8 relative overflow-hidden bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 max-w-full">
+          <span class="relative flex h-2 w-2 flex-shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span class="truncate">Available for Opportunities &middot; Building QuickBite</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1
+          scrollAnimate [delay]="100"
+          class="font-heading text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] sm:leading-[1.08] mb-4 sm:mb-5 glow-text">
+          Hi, I&apos;m
+          <span class="gradient-heading block sm:inline">Sidharth T</span>
+        </h1>
+
+        <!-- Animated Typewriter Title -->
+        <div
+          scrollAnimate [delay]="200"
+          class="h-9 sm:h-12 flex items-center gap-2 text-lg sm:text-2xl font-mono text-slate-300 font-medium mb-5 sm:mb-6">
+          <span class="text-indigo-400 font-bold">&gt;</span>
+          <span class="text-indigo-300 font-semibold">{{ displayedRole }}</span>
+          <span class="w-2 sm:w-2.5 h-5 sm:h-7 bg-indigo-400 inline-block animate-pulse rounded-sm"></span>
+        </div>
+
+        <!-- Bio -->
+        <p
+          scrollAnimate [delay]="300"
+          class="text-sm sm:text-lg text-slate-400 leading-relaxed max-w-xl mb-8 sm:mb-10">
+          Building modern, scalable and production-ready web applications with a strong focus on
+          <span class="text-slate-100 font-semibold">backend architecture</span>,
+          <span class="text-slate-100 font-semibold">REST APIs</span>,
+          <span class="text-slate-100 font-semibold">databases</span> and
+          <span class="text-slate-100 font-semibold">real-world product solutions</span>.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div scrollAnimate [delay]="400" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto mb-10 sm:mb-14">
+          <button (click)="scrollTo('projects')" magnetic [strength]="18" class="btn-primary group w-full sm:w-auto text-center justify-center">
+            <span>View Featured Projects</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button (click)="scrollTo('contact')" magnetic [strength]="18" class="btn-secondary w-full sm:w-auto text-center justify-center">
+            Let&apos;s Connect
+          </button>
+        </div>
+
+        <!-- Snapshot Stats with Dynamic Spotlight -->
+        <div scrollAnimate [delay]="500" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full pt-6 sm:pt-8 border-t border-white/[0.07]">
+          <div spotlight class="stat-card p-3 sm:p-4">
+            <div class="font-mono text-[10px] text-indigo-400 font-semibold uppercase tracking-widest mb-0.5 sm:mb-1">Architecture</div>
+            <div class="text-slate-200 font-bold text-xs sm:text-sm font-heading">Full-Stack</div>
+          </div>
+          <div spotlight class="stat-card p-3 sm:p-4">
+            <div class="font-mono text-[10px] text-amber-400 font-semibold uppercase tracking-widest mb-0.5 sm:mb-1">Building</div>
+            <div class="text-slate-200 font-bold text-xs sm:text-sm font-heading truncate">QuickBite 🚀</div>
+          </div>
+          <div spotlight class="stat-card p-3 sm:p-4">
+            <div class="font-mono text-[10px] text-purple-400 font-semibold uppercase tracking-widest mb-0.5 sm:mb-1">Core Stack</div>
+            <div class="text-slate-200 font-bold text-xs sm:text-sm font-heading">Angular &middot; Node</div>
+          </div>
+          <div spotlight class="stat-card p-3 sm:p-4">
+            <div class="font-mono text-[10px] text-emerald-400 font-semibold uppercase tracking-widest mb-0.5 sm:mb-1">Status</div>
+            <div class="font-bold text-xs sm:text-sm gradient-heading-amber font-heading">Available ✦</div>
+          </div>
+        </div>
       </div>
 
-      <!-- Main Headline -->
-      <h1 
-        scrollAnimate 
-        [delay]="100"
-        class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
-        Hi, I&apos;m <span class="gradient-heading">Sidharth T</span>
-      </h1>
+      <!-- RIGHT: Interactive Multi-Tab Terminal & Metrics -->
+      <div scrollAnimate [delay]="200" class="flex flex-col gap-4 w-full">
+        
+        <!-- Interactive Terminal Card -->
+        <div spotlight class="glass-card overflow-hidden relative shadow-2xl" style="border: 1px solid rgba(99,102,241,0.28); box-shadow: 0 0 60px rgba(99,102,241,0.14), 0 12px 36px rgba(0,0,0,0.65);">
+          
+          <!-- Terminal Header & Interactive Tabs -->
+          <div class="flex flex-wrap items-center justify-between px-3 sm:px-4 py-2.5 border-b border-white/[0.07] bg-black/30 gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span class="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
 
-      <!-- Animated Typewriter Title -->
-      <div 
-        scrollAnimate 
-        [delay]="200"
-        class="h-10 sm:h-12 flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-mono text-slate-300 font-medium mb-6">
-        <span class="text-blue-500 font-bold">&gt;</span>
-        <span class="text-blue-400 font-semibold">{{ displayedRole }}</span>
-        <span class="w-2.5 h-6 sm:h-7 bg-blue-400 inline-block animate-pulse"></span>
-      </div>
+            <!-- Tab Switcher -->
+            <div class="flex items-center gap-1">
+              <button 
+                (click)="setTab('profile')"
+                class="px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-mono transition-all"
+                [ngClass]="activeTab === 'profile' ? 'bg-indigo-500/20 text-indigo-200 font-semibold border border-indigo-500/40' : 'text-slate-400 hover:text-slate-200'">
+                profile.ts
+              </button>
+              <button 
+                (click)="setTab('stack')"
+                class="px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-mono transition-all"
+                [ngClass]="activeTab === 'stack' ? 'bg-indigo-500/20 text-indigo-200 font-semibold border border-indigo-500/40' : 'text-slate-400 hover:text-slate-200'">
+                stack.json
+              </button>
+              <button 
+                (click)="setTab('quickbite')"
+                class="px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-mono transition-all"
+                [ngClass]="activeTab === 'quickbite' ? 'bg-indigo-500/20 text-indigo-200 font-semibold border border-indigo-500/40' : 'text-slate-400 hover:text-slate-200'">
+                quickbite.ts
+              </button>
+            </div>
 
-      <!-- Supporting Bio -->
-      <p 
-        scrollAnimate 
-        [delay]="300"
-        class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mb-8">
-        Building modern, scalable and production-ready web applications with a strong focus on
-        <span class="text-slate-200 font-medium">backend development</span>,
-        <span class="text-slate-200 font-medium">REST APIs</span>,
-        <span class="text-slate-200 font-medium">databases</span> and
-        <span class="text-slate-200 font-medium">real-world product solutions</span>.
-      </p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 hidden sm:inline">&#9679; live</span>
+          </div>
 
-      <!-- CTA Buttons -->
-      <div 
-        scrollAnimate 
-        [delay]="400"
-        class="flex flex-wrap items-center gap-4 mb-12">
-        <button (click)="scrollTo('projects')" class="btn-primary">
-          View My Projects
-          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </button>
-        <button (click)="scrollTo('contact')" class="btn-secondary">
-          Let&apos;s Connect
-        </button>
-      </div>
+          <!-- Tab 1: profile.ts -->
+          <pre *ngIf="activeTab === 'profile'" class="p-4 sm:p-6 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto text-slate-300"><code><span class="code-keyword">const</span> <span class="code-var">developer</span> = &#123;
+  <span class="code-prop">name</span>:        <span class="code-string">&quot;Sidharth T&quot;</span>,
+  <span class="code-prop">role</span>:        <span class="code-string">&quot;Full-Stack Developer&quot;</span>,
+  <span class="code-prop">focus</span>:       <span class="code-string">&quot;Backend &amp; Scalable Architecture&quot;</span>,
+  <span class="code-prop">current</span>:     <span class="code-string">&quot;Building QuickBite 🚀&quot;</span>,
+  <span class="code-prop">location</span>:    <span class="code-string">&quot;India &middot; Open to Remote&quot;</span>,
+  <span class="code-prop">availability</span>:<span class="code-string">&quot;Immediate&quot;</span>
+&#125;;</code></pre>
 
-      <!-- Core Developer Snapshot -->
-      <div 
-        scrollAnimate 
-        [delay]="500"
-        class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-8 border-t border-white/10">
-        <div class="glass-card p-3.5 text-center sm:text-left">
-          <div class="font-mono text-xs text-blue-400 font-medium uppercase tracking-wider mb-1">Architecture</div>
-          <div class="text-slate-200 font-semibold text-sm">Full-Stack &amp; APIs</div>
+          <!-- Tab 2: stack.json -->
+          <pre *ngIf="activeTab === 'stack'" class="p-4 sm:p-6 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto text-slate-300"><code>&#123;
+  <span class="code-prop">&quot;frontend&quot;</span>:  [<span class="code-string">&quot;Angular&quot;</span>, <span class="code-string">&quot;TypeScript&quot;</span>, <span class="code-string">&quot;Tailwind&quot;</span>],
+  <span class="code-prop">&quot;backend&quot;</span>:   [<span class="code-string">&quot;Node.js&quot;</span>, <span class="code-string">&quot;Express.js&quot;</span>, <span class="code-string">&quot;APIs&quot;</span>],
+  <span class="code-prop">&quot;database&quot;</span>:  [<span class="code-string">&quot;MongoDB&quot;</span>, <span class="code-string">&quot;Redis&quot;</span>, <span class="code-string">&quot;Firebase&quot;</span>],
+  <span class="code-prop">&quot;services&quot;</span>:  [<span class="code-string">&quot;Razorpay&quot;</span>, <span class="code-string">&quot;Socket.io&quot;</span>, <span class="code-string">&quot;Nodemailer&quot;</span>],
+  <span class="code-prop">&quot;cloud&quot;</span>:     [<span class="code-string">&quot;AWS EC2&quot;</span>, <span class="code-string">&quot;Cloudflare R2&quot;</span>, <span class="code-string">&quot;Render&quot;</span>]
+&#125;</code></pre>
+
+          <!-- Tab 3: quickbite.ts -->
+          <pre *ngIf="activeTab === 'quickbite'" class="p-4 sm:p-6 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto text-slate-300"><code><span class="code-keyword">interface</span> <span class="code-var">QuickBitePlatform</span> &#123;
+  <span class="code-prop">architecture</span>: <span class="code-string">&quot;4-Tier Unified System&quot;</span>;
+  <span class="code-prop">modules</span>:      [<span class="code-string">&quot;Booking&quot;</span>, <span class="code-string">&quot;Manager KDS&quot;</span>, <span class="code-string">&quot;Billing&quot;</span>];
+  <span class="code-prop">payments</span>:     <span class="code-string">&quot;Razorpay Verified&quot;</span>;
+  <span class="code-prop">status</span>:       <span class="code-string">&quot;Live Alpha Stage&quot;</span>;
+&#125;</code></pre>
+
+          <!-- Footer -->
+          <div class="px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between border-t border-white/[0.06] bg-indigo-500/[0.07]">
+            <span class="font-mono text-[11px] sm:text-xs text-indigo-300">&gt; Ready for collaboration_</span>
+            <span class="font-mono text-[11px] sm:text-xs text-emerald-400 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" style="box-shadow: 0 0 6px #34d399;"></span>
+              online
+            </span>
+          </div>
         </div>
-        <div class="glass-card p-3.5 text-center sm:text-left">
-          <div class="font-mono text-xs text-indigo-400 font-medium uppercase tracking-wider mb-1">Current Focus</div>
-          <div class="text-slate-200 font-semibold text-sm">QuickBite 🚀</div>
+
+        <!-- Metrics Row with Dynamic Spotlight -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div spotlight class="glass-card p-3 sm:p-4 text-center border-indigo-500/20">
+            <div #projectCount class="font-heading text-xl sm:text-2xl font-black text-white mb-0.5">3+</div>
+            <div class="font-mono text-[9px] sm:text-[10px] text-indigo-400 uppercase tracking-wider">Projects</div>
+          </div>
+          <div spotlight class="glass-card p-3 sm:p-4 text-center border-purple-500/20">
+            <div #apiCount class="font-heading text-xl sm:text-2xl font-black text-white mb-0.5">12+</div>
+            <div class="font-mono text-[9px] sm:text-[10px] text-purple-400 uppercase tracking-wider">APIs Built</div>
+          </div>
+          <div spotlight class="glass-card p-3 sm:p-4 text-center border-amber-500/20">
+            <div class="font-heading text-xl sm:text-2xl font-black gradient-heading-amber mb-0.5">&#8734;</div>
+            <div class="font-mono text-[9px] sm:text-[10px] text-amber-400 uppercase tracking-wider">Ambition</div>
+          </div>
         </div>
-        <div class="glass-card p-3.5 text-center sm:text-left">
-          <div class="font-mono text-xs text-purple-400 font-medium uppercase tracking-wider mb-1">Core Stack</div>
-          <div class="text-slate-200 font-semibold text-sm">Angular &middot; Node.js</div>
-        </div>
-        <div class="glass-card p-3.5 text-center sm:text-left">
-          <div class="font-mono text-xs text-emerald-400 font-medium uppercase tracking-wider mb-1">Status</div>
-          <div class="text-slate-200 font-semibold text-sm">Production-Ready</div>
-        </div>
+
       </div>
 
     </div>
   </div>
 
-  <!-- Bottom Scroll Chevron -->
-  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity cursor-pointer" (click)="scrollTo('about')">
-    <span class="text-xs font-mono text-slate-400 mb-1">SCROLL</span>
-    <svg class="w-4 h-4 text-blue-400 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-    </svg>
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-50 hover:opacity-100 transition-opacity cursor-pointer group" (click)="scrollTo('about')">
+    <span class="font-mono text-[9px] sm:text-[10px] text-slate-400 tracking-widest">SCROLL</span>
+    <div class="w-4 sm:w-5 h-7 sm:h-8 rounded-full border border-slate-500/50 flex items-start justify-center pt-1.5 group-hover:border-indigo-500/60 transition-colors">
+      <div class="w-1 h-2 rounded-full bg-indigo-400 animate-bounce"></div>
+    </div>
   </div>
+
 </section>

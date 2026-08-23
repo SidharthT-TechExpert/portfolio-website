@@ -1,140 +1,156 @@
-<section id="contact" class="py-24 relative bg-bg-subtle/70" aria-label="Contact Section">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+<section id="contact" class="py-20 sm:py-28 relative" aria-label="Contact Section">
+  <!-- Background radial glow -->
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[30rem] sm:w-[40rem] h-64 rounded-full blur-3xl pointer-events-none" style="background: radial-gradient(ellipse, rgba(99,102,241,0.08) 0%, transparent 70%);"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
     <!-- Section Header -->
-    <div class="text-center mb-16" scrollAnimate>
-      <span class="badge-tag mb-3">05. GET IN TOUCH</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-        Let&apos;s Build <span class="gradient-heading">Something Together</span>
+    <div class="text-center mb-12 sm:mb-16" scrollAnimate>
+      <span class="badge-tag mb-4">05. GET IN TOUCH</span>
+      <h2 class="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
+        Let&apos;s Build <span class="gradient-heading">Something Exceptional</span>
       </h2>
-      <p class="text-slate-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
-        Have an idea, project or opportunity? Feel free to reach out. I&apos;m always interested in building useful products and exploring new challenges.
+      <p class="text-slate-400 max-w-xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
+        Have a product idea, technical project or full-stack opportunity? Let&apos;s connect and make it real.
       </p>
+
+      <!-- Quick Copy Email Pill -->
+      <div class="mt-6 flex justify-center max-w-full px-2">
+        <button 
+          (click)="copyEmail()"
+          magnetic
+          [strength]="12"
+          class="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-mono font-medium transition-all bg-white/[0.04] border border-white/[0.09] hover:border-indigo-400/50 hover:bg-indigo-500/10 text-slate-300 hover:text-white group max-w-full">
+          <span class="text-indigo-400 flex-shrink-0">✉</span>
+          <span class="truncate">{{ contactEmail }}</span>
+          <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-indigo-500/20 text-indigo-300 group-hover:bg-indigo-500/30 flex-shrink-0">
+            {{ copied() ? '✓ Copied!' : 'Copy' }}
+          </span>
+        </button>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      
-      <!-- Social Links Column -->
-      <div class="lg:col-span-5 space-y-6" scrollAnimate [delay]="100">
-        <div class="glass-card p-6 sm:p-8 border-white/10 space-y-5">
-          <h3 class="text-lg font-bold text-white mb-2">Connect &amp; Socials</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Feel free to connect directly on any of the platforms below or send a message via the form.
-          </p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <a 
-              *ngFor="let s of socialLinks" 
-              [href]="s.url" 
-              target="_blank" 
+      <!-- Social Links & Presence -->
+      <div class="lg:col-span-5 space-y-4" scrollAnimate [delay]="100">
+        <div spotlight class="glass-card p-5 sm:p-8 space-y-5 h-full">
+          <div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-white mb-1">Connect &amp; Socials</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Reach out directly across any platform below or send a verified message.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+            <a
+              *ngFor="let s of socialLinks"
+              [href]="s.url"
+              target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-blue-500/40 hover:bg-blue-500/10 transition-all group">
-              <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-mono text-xs font-bold group-hover:scale-110 transition-transform">
-                {{ s.name.substring(0,2) }}
+              class="flex items-center gap-3 p-3 rounded-xl transition-all group hover:border-indigo-400/40 bg-white/[0.03] border border-white/[0.07]">
+              <!-- Icon Box -->
+              <div class="w-8 sm:w-9 h-8 sm:h-9 rounded-xl flex items-center justify-center font-mono text-xs font-black text-white flex-shrink-0 transition-all group-hover:scale-110"
+                style="background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(168,85,247,0.25)); border: 1px solid rgba(99,102,241,0.2);">
+                {{ s.name.substring(0,2).toUpperCase() }}
               </div>
-              <div class="overflow-hidden">
-                <div class="text-xs font-semibold text-slate-200 group-hover:text-blue-300 transition-colors">{{ s.name }}</div>
-                <div class="text-[11px] text-slate-400 font-mono truncate">{{ s.username }}</div>
+              <div class="overflow-hidden min-w-0">
+                <div class="text-xs font-bold text-slate-200 group-hover:text-indigo-300 transition-colors font-heading truncate">{{ s.name }}</div>
+                <div class="text-[10px] sm:text-[11px] text-slate-500 font-mono truncate">{{ s.username }}</div>
               </div>
+              <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-indigo-400 ml-auto flex-shrink-0 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
+          </div>
+
+          <div class="pt-4 border-t border-white/[0.06] space-y-3">
+            <div class="flex items-center gap-3 text-xs text-slate-400">
+              <div class="icon-box icon-box-indigo">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <span>Typical Response Time: <strong class="text-slate-200 font-semibold">&lt; 24 hours</strong></span>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-slate-400">
+              <div class="icon-box icon-box-emerald">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <span>Location: <strong class="text-slate-200 font-semibold">Kannur, India</strong> &mdash; Available Globally</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Reactive Form Column -->
+      <!-- Verified Contact Form -->
       <div class="lg:col-span-7" scrollAnimate [delay]="150">
-        <form 
-          class="glass-card p-6 sm:p-8 border-white/10 space-y-5" 
-          [formGroup]="contactForm" 
-          (ngSubmit)="onSubmit()" 
+        <form
+          spotlight
+          class="glass-card p-5 sm:p-8 space-y-4 sm:space-y-5"
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
           novalidate>
-          
+
           <div>
-            <h3 class="text-lg font-bold text-white">Send a Message</h3>
-            <p class="text-xs text-slate-400 mt-0.5">I&apos;ll get back to you within 24 hours.</p>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-white">Send Direct Message</h3>
+            <p class="text-xs text-slate-400 mt-0.5 font-mono">Delivered directly to inbox with instant notification.</p>
           </div>
 
-          <!-- Name Field -->
-          <div>
-            <label for="name" class="block text-xs font-mono font-medium text-slate-300 mb-1.5">
-              Your Name <span class="text-blue-400">*</span>
-            </label>
-            <input 
-              type="text" 
-              id="name" 
-              formControlName="name"
-              placeholder="e.g. Alex Smith"
-              class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition-all"
-              [ngClass]="nameControl?.invalid && nameControl?.touched ? 'border-red-500 focus:border-red-500' : 'border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'"
-            />
-            <span *ngIf="nameControl?.invalid && nameControl?.touched" class="text-xs text-red-400 mt-1 block font-mono">
+          <!-- Name -->
+          <div class="input-group" [class.input-error]="nameControl?.invalid && nameControl?.touched">
+            <input type="text" id="name" formControlName="name" placeholder="Your Name" class="pt-6"/>
+            <label for="name">Your Name <span class="text-indigo-400">*</span></label>
+            <span *ngIf="nameControl?.invalid && nameControl?.touched" class="text-xs text-red-400 mt-1.5 block font-mono pl-1">
               Please enter your name (minimum 2 characters).
             </span>
           </div>
 
-          <!-- Email Field -->
-          <div>
-            <label for="email" class="block text-xs font-mono font-medium text-slate-300 mb-1.5">
-              Email Address <span class="text-blue-400">*</span>
-            </label>
-            <input 
-              type="email" 
-              id="email" 
-              formControlName="email"
-              placeholder="alex&#64;example.com"
-              class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition-all"
-              [ngClass]="emailControl?.invalid && emailControl?.touched ? 'border-red-500 focus:border-red-500' : 'border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'"
-            />
-            <span *ngIf="emailControl?.invalid && emailControl?.touched" class="text-xs text-red-400 mt-1 block font-mono">
+          <!-- Email -->
+          <div class="input-group" [class.input-error]="emailControl?.invalid && emailControl?.touched">
+            <input type="email" id="email" formControlName="email" placeholder="Email Address"/>
+            <label for="email">Email Address <span class="text-indigo-400">*</span></label>
+            <span *ngIf="emailControl?.invalid && emailControl?.touched" class="text-xs text-red-400 mt-1.5 block font-mono pl-1">
               Please provide a valid email address.
             </span>
           </div>
 
-          <!-- Message Field -->
-          <div>
-            <label for="message" class="block text-xs font-mono font-medium text-slate-300 mb-1.5">
-              Message <span class="text-blue-400">*</span>
-            </label>
-            <textarea 
-              id="message" 
-              rows="5"
-              formControlName="message"
-              placeholder="Tell me about your project, idea, or challenge..."
-              class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition-all resize-y"
-              [ngClass]="messageControl?.invalid && messageControl?.touched ? 'border-red-500 focus:border-red-500' : 'border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'"
-            ></textarea>
-            <span *ngIf="messageControl?.invalid && messageControl?.touched" class="text-xs text-red-400 mt-1 block font-mono">
+          <!-- Message -->
+          <div class="input-group textarea-group" [class.input-error]="messageControl?.invalid && messageControl?.touched">
+            <textarea id="message" rows="5" formControlName="message" placeholder="Message"></textarea>
+            <label for="message">Message <span class="text-indigo-400">*</span></label>
+            <span *ngIf="messageControl?.invalid && messageControl?.touched" class="text-xs text-red-400 mt-1.5 block font-mono pl-1">
               Message must be at least 10 characters.
             </span>
           </div>
 
           <!-- Submit Button -->
-          <button 
-            type="submit" 
-            class="btn-primary w-full py-3 text-sm font-semibold tracking-wide"
+          <button
+            type="submit"
+            magnetic
+            [strength]="12"
+            class="btn-primary w-full py-3.5 text-sm font-bold tracking-wide"
             [disabled]="loading()">
-            <span *ngIf="!loading()">Send Message</span>
-            <span *ngIf="loading()" class="inline-flex items-center gap-2">
+            <span *ngIf="!loading()" class="flex items-center justify-center gap-2">
+              Send Verified Message
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </span>
+            <span *ngIf="loading()" class="inline-flex items-center gap-2 justify-center">
               <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-dasharray="60" stroke-dashoffset="60" stroke-linecap="round"/>
               </svg>
-              Transmitting...
+              Transmitting Message...
             </span>
           </button>
 
           <!-- Feedback Alerts -->
-          <div *ngIf="success()" class="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm text-center font-medium">
-            ✅ Message received successfully! I will respond within 24 hours.
+          <div *ngIf="success()" class="p-4 rounded-xl flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-xs font-medium">Message received! I will get back to you within 24 hours.</span>
           </div>
 
-          <div *ngIf="errorMessage()" class="p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs sm:text-sm text-center font-medium">
-            ❌ {{ errorMessage() }}
+          <div *ngIf="errorMessage()" class="p-4 rounded-xl flex items-center gap-3 bg-red-500/10 border border-red-500/25 text-red-400">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-xs font-medium">{{ errorMessage() }}</span>
           </div>
 
         </form>
       </div>
 
     </div>
-
   </div>
 </section>

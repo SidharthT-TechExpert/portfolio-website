@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ScrollAnimateDirective } from '../../directives/scroll-animate.directive';
+import { CardSpotlightDirective } from '../../directives/card-spotlight.directive';
+import { MagneticDirective } from '../../directives/magnetic.directive';
 
 interface SkillCategory {
   title: string;
@@ -11,7 +13,7 @@ interface SkillCategory {
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule, ScrollAnimateDirective],
+  imports: [CommonModule, ScrollAnimateDirective, CardSpotlightDirective, MagneticDirective],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.scss'
 })
@@ -20,37 +22,32 @@ export class SkillsComponent {
     {
       title: 'Frontend Development',
       icon: '🅰️',
-      skills: ['Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS']
+      skills: ['Angular', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Responsive UI', 'HTML5/SCSS']
     },
     {
       title: 'Backend Engineering',
       icon: '🟢',
-      skills: ['Node.js', 'Express.js', 'REST APIs', 'API Architecture', 'Server-side Development']
+      skills: ['Node.js', 'Express.js', 'REST APIs', 'WebSocket / Socket.io', 'Microservices', 'Clean Architecture']
     },
     {
       title: 'Database Management',
       icon: '🍃',
-      skills: ['MongoDB', 'Schema Design', 'Mongoose ODM', 'Aggregation Pipelines']
+      skills: ['MongoDB', 'Schema Design', 'Mongoose ODM', 'Aggregation Pipelines', 'Redis Caching', 'Firebase']
     },
     {
       title: 'Payment Integration',
       icon: '💳',
-      skills: ['Razorpay', 'Payment Gateways', 'Webhook Verification', 'Order Workflows']
+      skills: ['Razorpay Gateway', 'Dynamic Signatures', 'Webhook Idempotency', 'Refund Lifecycles', 'Order Pipelines']
     },
     {
       title: 'Communication & Email',
       icon: '📧',
-      skills: ['Nodemailer', 'Email Automation', 'SMTP Configuration', 'HTML Email Templates']
+      skills: ['Nodemailer SMTP', 'Transactional Mail', 'Responsive HTML Templates', 'Real-Time Alerts']
     },
     {
-      title: 'Deployment & Cloud',
+      title: 'Deployment & DevOps',
       icon: '🚀',
-      skills: ['Render', 'Cloud Hosting', 'Environment Config', 'Process Management']
-    },
-    {
-      title: 'Development Tools',
-      icon: '🛠️',
-      skills: ['Git', 'GitHub', 'Postman', 'VS Code', 'Figma']
+      skills: ['AWS EC2', 'Cloudflare R2', 'Render', 'Vercel', 'Nginx & SSL Certbot', 'Git / GitHub']
     }
   ];
 }

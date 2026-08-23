@@ -1,40 +1,68 @@
-<section id="skills" class="py-24 relative" aria-label="Technical Skills">
+<section id="skills" class="py-20 sm:py-28 relative" aria-label="Technical Skills">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Header -->
-    <div class="text-center mb-16" scrollAnimate>
-      <span class="badge-tag mb-3">02. TECHNICAL SKILLS</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+
+    <div class="text-center mb-12 sm:mb-16" scrollAnimate>
+      <span class="badge-tag mb-4">02. TECHNICAL SKILLS</span>
+      <h2 class="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
         Core Technologies &amp; <span class="gradient-heading">Tooling</span>
       </h2>
-      <p class="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+      <p class="text-slate-400 max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
         A structured overview of the frameworks, platforms, and developer tooling I use to craft reliable full-stack applications.
       </p>
     </div>
 
-    <!-- Grouped Categories Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div 
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div
         *ngFor="let cat of categories; let i = index"
-        class="glass-card p-6 border-white/10 hover:border-blue-500/30 transition-all"
+        spotlight
+        class="glass-card p-5 sm:p-6 flex flex-col gap-3.5 sm:gap-4"
+        [ngClass]="[
+          i === 0 ? 'card-accent-blue' : '',
+          i === 1 ? 'card-accent-emerald' : '',
+          i === 2 ? 'card-accent-purple' : '',
+          i === 3 ? 'card-accent-indigo' : '',
+          i === 4 ? 'card-accent-cyan' : '',
+          i === 5 ? 'card-accent-amber' : ''
+        ]"
         scrollAnimate
-        [delay]="i * 50">
-        
-        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-white/10">
-          <span class="text-2xl">{{ cat.icon }}</span>
-          <h3 class="text-base font-bold text-slate-100">{{ cat.title }}</h3>
+        [delay]="i * 60">
+
+        <!-- Card Header -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl flex items-center justify-center text-xl sm:text-2xl"
+            [ngClass]="[
+              i === 0 ? 'icon-box-blue' : '',
+              i === 1 ? 'icon-box-emerald' : '',
+              i === 2 ? 'icon-box-purple' : '',
+              i === 3 ? 'icon-box-indigo' : '',
+              i === 4 ? 'icon-box-cyan' : '',
+              i === 5 ? 'icon-box-amber' : ''
+            ]">
+            {{ cat.icon }}
+          </div>
+          <h3 class="font-heading text-sm sm:text-base font-bold text-slate-100">{{ cat.title }}</h3>
         </div>
 
-        <div class="flex flex-wrap gap-2">
-          <span 
+        <!-- Skill Pills -->
+        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+          <span
             *ngFor="let s of cat.skills"
-            class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-blue-300 hover:border-blue-500/40 hover:bg-blue-500/10 transition-all cursor-default">
+            magnetic
+            [strength]="8"
+            class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium transition-all duration-200 cursor-default"
+            [ngClass]="[
+              i === 0 ? 'bg-sky-500/[0.08] border border-sky-500/20 text-sky-300 hover:bg-sky-500/20 hover:border-sky-400/40' : '',
+              i === 1 ? 'bg-emerald-500/[0.08] border border-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/40' : '',
+              i === 2 ? 'bg-purple-500/[0.08] border border-purple-500/20 text-purple-300 hover:bg-purple-500/20 hover:border-purple-400/40' : '',
+              i === 3 ? 'bg-indigo-500/[0.08] border border-indigo-500/20 text-indigo-300 hover:bg-indigo-500/20 hover:border-indigo-400/40' : '',
+              i === 4 ? 'bg-cyan-500/[0.08] border border-cyan-500/20 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400/40' : '',
+              i === 5 ? 'bg-amber-500/[0.08] border border-amber-500/20 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400/40' : ''
+            ]">
             {{ s }}
           </span>
         </div>
 
       </div>
     </div>
-
   </div>
 </section>
