@@ -16,7 +16,7 @@ export const PROFILE = {
   availability: 'Open to Remote Opportunities',
   portfolioUrl: 'https://sidhartht.online',
   githubUrl: 'https://github.com/SidharthT-TechExpert',
-  linkedinUrl: 'https://linkedin.com/in/imsidharth-techexpert',
+  linkedinUrl: 'https://www.linkedin.com/in/imsidharth-t/',
 };
 
 export const FLAGSHIP_PROJECT = {
@@ -230,7 +230,7 @@ export const TECH_CLOUD: string[] = [
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { name: 'GitHub', username: 'SidharthT-TechExpert', url: 'https://github.com/SidharthT-TechExpert' },
-  { name: 'LinkedIn', username: 'imsidharth-techexpert', url: 'https://linkedin.com/in/imsidharth-techexpert' },
+  { name: 'LinkedIn', username: 'imsidharth-t', url: 'https://www.linkedin.com/in/imsidharth-t/' },
   { name: 'Portfolio', username: 'sidhartht.online', url: 'https://sidhartht.online' },
   { name: 'YouTube', username: '@ImSidhartht', url: 'https://youtube.com/@ImSidhartht' },
   { name: 'Telegram', username: 'Sidharth_T', url: 'https://t.me/Sidharth_T' },
