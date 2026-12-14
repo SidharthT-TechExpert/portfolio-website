@@ -1,0 +1,238 @@
+import type { ProjectItem, SkillCategory, SocialLink, WorkflowStep } from '../types/portfolio';
+
+export const PROFILE = {
+  name: 'Sidharth T',
+  role: 'Full Stack Developer',
+  headlineRoles: [
+    'Full-Stack Developer',
+    'Backend & API Architect',
+    'Node.js & NestJS Engineer',
+    'React & TypeScript Developer',
+    'Payment Systems Builder',
+  ],
+  email: 'sidhartht900@gmail.com',
+  phone: '+91 8848096746',
+  location: 'Kannur, Kerala, India',
+  availability: 'Open to Remote Opportunities',
+  portfolioUrl: 'https://sidhartht.online',
+  githubUrl: 'https://github.com/SidharthT-TechExpert',
+  linkedinUrl: 'https://linkedin.com/in/imsidharth-techexpert',
+};
+
+export const FLAGSHIP_PROJECT = {
+  title: 'QuickBite',
+  subtitle: 'Multi-Role Restaurant Management Platform',
+  badge: 'FLAGSHIP PROJECT 🚀',
+  status: 'LIVE (WORK IN PROGRESS)',
+  tagline: 'Unified Multi-Role RBAC, ACID Transactions & Real-Time Kitchen Operations',
+  description:
+    'Designing and building a multi-role restaurant management platform supporting Admin, Owner, Outlet Manager, and Kitchen/Billing staff with default-deny NestJS guards, tenant-scoped RBAC, normalized PostgreSQL/Prisma workflows, ACID transactions, and Redis cache invalidation.',
+  tiers: [
+    { icon: '🛡️', title: '1. Admin & RBAC', subtitle: 'Default-deny guards', highlight: false },
+    { icon: '⚡', title: '2. QuickBite Core', subtitle: 'NestJS & Prisma', highlight: true },
+    { icon: '🏨', title: '3. Owner & Outlet', subtitle: 'Menus & Calendars', highlight: false },
+    { icon: '👨‍🍳', title: '4. Kitchen/Billing', subtitle: 'WebSockets & ACID', highlight: false },
+  ],
+  capabilities: [
+    'Multi-role support for Admin, Owner, Outlet Manager, and Kitchen/Billing staff',
+    'Default-deny NestJS authorization guards with strict tenant-scoped RBAC',
+    'Normalized PostgreSQL & Prisma workflows for menus, availability calendars, and bookings',
+    'ACID-compliant billing & settlements paired with Redis cache invalidation',
+    'Real-time kitchen & outlet synchronization powered by WebSockets and React',
+  ],
+  techStack: [
+    { label: 'React', classes: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-300' },
+    { label: 'TypeScript', classes: 'bg-sky-500/10 border-sky-500/20 text-sky-400' },
+    { label: 'NestJS', classes: 'bg-rose-500/10 border-rose-500/20 text-rose-300' },
+    { label: 'PostgreSQL', classes: 'bg-blue-500/10 border-blue-500/20 text-blue-300' },
+    { label: 'Prisma', classes: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-300' },
+    { label: 'Redis', classes: 'bg-red-500/10 border-red-500/20 text-red-300' },
+    { label: 'WebSockets', classes: 'bg-purple-500/10 border-purple-500/20 text-purple-300' },
+  ],
+  repoNote: 'Private Repo (WIP)',
+  demoUrl: 'https://sidhartht.online',
+};
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    title: 'HireD TMS (BuildMatrix)',
+    badge: 'Team Lead · 5-Member Team',
+    badgeClasses: 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300',
+    accentClass: 'card-accent-indigo',
+    statusLabel: 'ENTERPRISE TMS',
+    statusColor: 'text-indigo-300',
+    isLivePulse: false,
+    tagline: 'NestJS Modular Monolith & 3 Client Apps',
+    taglineColor: 'text-indigo-400',
+    description:
+      'Served as Team Lead for a 5-member engineering team, building core backend modules for an enterprise Transportation Management System powered by NestJS, PostgreSQL (Neon), and 3 client apps (Admin Portal, B2B Company Portal, Expo Driver App).',
+    features: [
+      'Architected B2B order intake and driver dispatch APIs across 3 client portals',
+      '5-step driver KYC onboarding with Cloudflare R2 presigned media uploads',
+      'OTP-verified trip closure flows with strict state validation',
+      'Led sprint planning, code reviews, and API contract alignment across 5 engineers',
+    ],
+    bulletColor: 'text-indigo-400',
+    techStack: ['TypeScript', 'NestJS', 'PostgreSQL (Neon)', 'React', 'Expo', 'Tailwind CSS', 'Cloudflare R2'],
+    githubUrl: 'https://github.com/SidharthT-TechExpert',
+    githubLabel: 'GitHub Repository',
+    delay: 80,
+  },
+  {
+    title: 'Speak & Shine',
+    badge: 'AI Communication Platform',
+    badgeClasses: 'bg-purple-500/10 border-purple-500/25 text-purple-300',
+    accentClass: 'card-accent-purple',
+    statusLabel: 'LIVE',
+    statusColor: 'text-emerald-400',
+    isLivePulse: true,
+    tagline: 'WhatsApp Automation & Groq AI Practice',
+    taglineColor: 'text-purple-400',
+    description:
+      'AI-powered speaking practice platform integrating WhatsApp/Twilio automation workflows for daily prompts, video submission reminders, and automated follow-ups with hardened media upload pipelines.',
+    features: [
+      'Client-side 16-frame extraction reducing server RAM usage by 93%',
+      'Magic-byte video validation & SSRF-protected media fetches',
+      'Cloudflare R2 presigned uploads with Redis session caching',
+      'WhatsApp/Twilio automation workflows & Groq AI conversational feedback',
+    ],
+    bulletColor: 'text-purple-400',
+    techStack: ['Node.js', 'React', 'MongoDB', 'Redis', 'Socket.io', 'WhatsApp / Twilio', 'Groq AI', 'Cloudflare R2'],
+    githubUrl: 'https://github.com/SidharthT-TechExpert',
+    demoUrl: 'https://speak-shine.sidhartht.online',
+    demoClasses: 'text-purple-300 bg-purple-600/15 border-purple-500/25 hover:bg-purple-600/30',
+    delay: 140,
+  },
+  {
+    title: 'Electro',
+    badge: 'Full-Stack E-Commerce',
+    badgeClasses: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300',
+    accentClass: 'card-accent-emerald',
+    statusLabel: 'LIVE',
+    statusColor: 'text-emerald-400',
+    isLivePulse: true,
+    tagline: 'Razorpay Verification & Proportional Refunds',
+    taglineColor: 'text-emerald-400',
+    description:
+      'Full-stack e-commerce and payment platform built with concurrent stock protection, verified Razorpay signature flows, proportional coupon-refund calculations, and referral wallet credits.',
+    features: [
+      'Multi-variant catalog, cart, checkout, order & end-to-end return lifecycle',
+      'Redis-backed inventory reservation with 15-minute TTL preventing overselling',
+      'Razorpay payment signature verification & proportional coupon refunds',
+      'Referral wallet credits & automated order status processing on GCP',
+    ],
+    bulletColor: 'text-emerald-400',
+    techStack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Tailwind CSS', 'Razorpay', 'GCP'],
+    githubUrl: 'https://github.com/SidharthT-TechExpert',
+    demoUrl: 'https://sidhartht.online',
+    demoClasses: 'text-emerald-300 bg-emerald-600/15 border-emerald-500/25 hover:bg-emerald-600/30',
+    delay: 200,
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    title: 'Frontend & Mobile',
+    icon: '⚛️',
+    accentClass: 'card-accent-cyan',
+    iconBoxClass: 'icon-box-cyan',
+    pillClasses: 'bg-sky-500/[0.08] border border-sky-500/20 text-sky-300 hover:bg-sky-500/20 hover:border-sky-400/40',
+    skills: ['React', 'React Native (Expo)', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Zustand', 'HTML5 / CSS3'],
+  },
+  {
+    title: 'Backend & APIs',
+    icon: '🟢',
+    accentClass: 'card-accent-emerald',
+    iconBoxClass: 'icon-box-emerald',
+    pillClasses: 'bg-emerald-500/[0.08] border border-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/40',
+    skills: ['Node.js', 'NestJS', 'Express.js', 'REST APIs', 'Socket.io / WebSockets', 'Swagger (OpenAPI)', 'JavaScript (ES6+)'],
+  },
+  {
+    title: 'Databases & ORM',
+    icon: '🗄️',
+    accentClass: 'card-accent-purple',
+    iconBoxClass: 'icon-box-purple',
+    pillClasses: 'bg-purple-500/[0.08] border border-purple-500/20 text-purple-300 hover:bg-purple-500/20 hover:border-purple-400/40',
+    skills: ['PostgreSQL (Neon)', 'Prisma ORM', 'MongoDB', 'Redis', 'MySQL', 'Firebase', 'SQL'],
+  },
+  {
+    title: 'Security & Auth',
+    icon: '🛡️',
+    accentClass: 'card-accent-indigo',
+    iconBoxClass: 'icon-box-indigo',
+    pillClasses: 'bg-indigo-500/[0.08] border border-indigo-500/20 text-indigo-300 hover:bg-indigo-500/20 hover:border-indigo-400/40',
+    skills: ['JWT Rotation (HttpOnly)', 'Argon2id', 'Multi-Tier RBAC', 'Helmet CSP / HSTS', 'SSRF Protection', 'Google OAuth'],
+  },
+  {
+    title: 'Integrations & Payments',
+    icon: '💳',
+    accentClass: 'card-accent-blue',
+    iconBoxClass: 'icon-box-blue',
+    pillClasses: 'bg-blue-500/[0.08] border border-blue-500/20 text-blue-300 hover:bg-blue-500/20 hover:border-blue-400/40',
+    skills: ['Razorpay', 'Twilio', 'WhatsApp API', 'Nodemailer SMTP', 'Groq AI', 'Webhook Idempotency'],
+  },
+  {
+    title: 'Cloud & Tooling',
+    icon: '🚀',
+    accentClass: 'card-accent-amber',
+    iconBoxClass: 'icon-box-amber',
+    pillClasses: 'bg-amber-500/[0.08] border border-amber-500/20 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400/40',
+    skills: ['GCP', 'AWS', 'Cloudflare R2', 'Vercel', 'Railway', 'Docker', 'Jest', 'Infisical', 'Git / Postman'],
+  },
+];
+
+export const WORKFLOW_STEPS: WorkflowStep[] = [
+  {
+    num: '01',
+    title: 'Understand',
+    desc: 'Clarify domain workflows, tenant boundaries, edge cases, and business constraints before writing code.',
+    icon: '🎯',
+  },
+  {
+    num: '02',
+    title: 'Architect',
+    desc: 'Design normalized schemas, ACID transactions, RBAC guards, caching TTLs, and clean API contracts.',
+    icon: '📐',
+  },
+  {
+    num: '03',
+    title: 'Build',
+    desc: 'Deliver responsive React & Expo UIs alongside hardened Node.js / NestJS services and tested integrations.',
+    icon: '⚙️',
+  },
+  {
+    num: '04',
+    title: 'Deploy',
+    desc: 'Ship to Vercel, GCP, AWS, and Cloudflare R2 with environment isolation, monitoring, and reliability.',
+    icon: '🚀',
+  },
+];
+
+export const TECH_CLOUD: string[] = [
+  'React',
+  'TypeScript',
+  'Node.js',
+  'NestJS',
+  'Express.js',
+  'PostgreSQL',
+  'Prisma ORM',
+  'MongoDB',
+  'Redis',
+  'Tailwind CSS',
+  'TanStack Query',
+  'Razorpay',
+  'Cloudflare R2',
+  'Docker',
+  'GCP',
+  'AWS',
+  'Vercel',
+];
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  { name: 'GitHub', username: 'SidharthT-TechExpert', url: 'https://github.com/SidharthT-TechExpert' },
+  { name: 'LinkedIn', username: 'imsidharth-techexpert', url: 'https://linkedin.com/in/imsidharth-techexpert' },
+  { name: 'Portfolio', username: 'sidhartht.online', url: 'https://sidhartht.online' },
+  { name: 'YouTube', username: '@ImSidhartht', url: 'https://youtube.com/@ImSidhartht' },
+  { name: 'Telegram', username: 'Sidharth_T', url: 'https://t.me/Sidharth_T' },
+  { name: 'Instagram', username: 'im_sidhar_th', url: 'https://instagram.com/im_sidhar_th' },
+];

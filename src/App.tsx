@@ -1,0 +1,79 @@
+import { useEffect, useState } from 'react';
+import { About } from './components/About';
+import { Contact } from './components/Contact';
+import { CustomCursor } from './components/CustomCursor';
+import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { Integrations } from './components/Integrations';
+import { Navbar } from './components/Navbar';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
+import { ThreeBackground } from './components/ThreeBackground';
+import { Workflow } from './components/Workflow';
+
+export function App() {
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 400);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <CustomCursor />
+      <Navbar />
+      <ThreeBackground />
+      <div className="ambient-mesh" aria-hidden="true" />
+
+      <main className="relative z-10">
+        <Hero />
+        <About />
+        <Projects />
+        <Integrations />
+        <Skills />
+        <Workflow />
+        <Contact />
+      </main>
+
+      <Footer />
+
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Back to top"
+        className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 group ${
+          showBackToTop
+            ? 'opacity-100 pointer-events-auto translate-y-0'
+            : 'opacity-0 pointer-events-none translate-y-4'
+        }`}
+        style={{
+          background: 'linear-gradient(135deg, #3b82f6, #6366f1)',
+          boxShadow: '0 0 20px rgba(99,102,241,0.4)',
+        }}
+      >
+        <svg
+          className="w-4 h-4 text-white group-hover:-translate-y-0.5 transition-transform"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+      </button>
+    </>
+  );
+}
+
+export default App;

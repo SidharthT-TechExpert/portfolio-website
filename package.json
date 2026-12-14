@@ -1,18 +1,44 @@
 {
   "name": "sidharth-portfolio",
-  "version": "1.0.0",
-  "description": "Sidharth T - Full-Stack Developer Portfolio (Angular + Node.js)",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sidharth T - Full-Stack Developer Portfolio (React + TypeScript + Tailwind CSS + Vercel Serverless Contact)",
   "scripts": {
-    "dev:web": "npm start --prefix frontend",
-    "dev:api": "npm start --prefix backend",
-    "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm run dev:api\" \"npm run dev:web\"",
-    "build:web": "npm run build --prefix frontend",
-    "start:prod": "npm start --prefix backend"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
   },
-  "keywords": ["angular", "nodejs", "portfolio", "fullstack"],
-  "author": "Sidharth T",
-  "license": "MIT",
+  "dependencies": {
+    "animejs": "^4.0.2",
+    "nodemailer": "^6.9.16",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.174.0"
+  },
   "devDependencies": {
-    "concurrently": "^8.2.2"
-  }
+    "@types/node": "^22.13.10",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/three": "^0.174.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "dotenv": "^16.4.7",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  },
+  "keywords": [
+    "react",
+    "typescript",
+    "tailwindcss",
+    "threejs",
+    "portfolio",
+    "fullstack",
+    "vercel"
+  ],
+  "author": "Sidharth T",
+  "license": "MIT"
 }

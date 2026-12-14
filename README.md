@@ -1,42 +1,38 @@
-# Sidharth T — Full-Stack Developer Portfolio (Angular + Node.js)
+# Sidharth T — Full-Stack Developer Portfolio
 
-A modern, high-performance developer portfolio built with **Angular (v18 Standalone Components + SCSS)** on the frontend and **Node.js + Express + Nodemailer** on the backend.
+Modern developer portfolio built with **React + TypeScript + Vite + Tailwind CSS + Three.js**, featuring a **Vercel Serverless Contact API** powered by **Nodemailer (Gmail SMTP)** with zero separate backend server.
 
 ---
 
-## ⚡ Quick Start (Run from Root Directory)
+## ⚡ Quick Start
 
-No need to `cd` into subfolders — all scripts run directly from the root project folder:
-
-### 1. Run Angular Frontend
+### 1. Install Dependencies
 ```bash
-npm run dev:web
+npm install
 ```
-> Starts Angular live-reload dev server on **http://localhost:4200** with `/api` proxy.
 
-### 2. Run Backend API
-```bash
-npm run dev:api
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` (already configured locally) and set your Gmail App Password:
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=sidhartht900@gmail.com
+SMTP_PASS=your-16-char-app-password
+CONTACT_TO_EMAIL=sidhartht900@gmail.com
 ```
-> Starts Express server on **http://localhost:3000**.
+> When deploying to **Vercel**, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `CONTACT_TO_EMAIL` in **Project Settings → Environment Variables**.
 
-### 3. Run Both Frontend & Backend Concurrently
+### 3. Run Development Server (Frontend + `/api/contact`)
 ```bash
 npm run dev
 ```
-> Starts both the API and Angular Web server together in a single terminal with colored logs!
+> Starts Vite on **http://localhost:5173** with built-in `/api/contact` middleware so the contact form sends real emails locally too.
 
-### 4. Build Frontend for Production
+### 4. Build for Production
 ```bash
-npm run build:web
+npm run build
 ```
-> Compiles optimized production bundle into `frontend/dist/frontend/browser`.
-
-### 5. Start Production Server (Backend + Compiled Angular)
-```bash
-npm run start:prod
-```
-> Starts Node.js on **http://localhost:3000** serving the compiled Angular application.
 
 ---
 
@@ -44,35 +40,44 @@ npm run start:prod
 
 ```
 portfolio/
-├── package.json                  # Root npm scripts (dev:web, dev:api, dev, build:web)
-├── frontend/                     # Angular 18 Application
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── components/
-│   │   │   │   ├── navbar/       # Fixed glass navbar, scroll spy & mobile drawer
-│   │   │   │   ├── hero/         # Intro badge, animated headline, stats counter
-│   │   │   │   ├── about/        # Professional summary + profile.json card
-│   │   │   │   ├── skills/       # 9 technology cards with brand-colored SVGs
-│   │   │   │   ├── projects/     # Featured QuickBite card with browser mockup
-│   │   │   │   ├── experience/   # What I Build (REST APIs, Auth, DB, Payments, etc.)
-│   │   │   │   ├── contact/      # Reactive form with validation & signals
-│   │   │   │   └── footer/       # Dynamic year & branding
-│   │   │   ├── directives/       # [scrollAnimate] IntersectionObserver directive
-│   │   │   ├── models/           # Typed ContactPayload & ContactResponse
-│   │   │   ├── services/         # ContactService with HttpClient
-│   │   │   ├── app.component.ts  # Root shell + Back to Top button
-│   │   │   └── app.config.ts     # Standalone app config with provideHttpClient()
-│   │   ├── styles.scss           # Design token system & global dark styles
-│   │   └── index.html            # Google Fonts (Inter & JetBrains Mono)
-│   ├── proxy.conf.json           # Proxy configuration for dev server
-│   └── angular.json
-├── backend/                      # Node.js + Express + Nodemailer API
-│   ├── server.js                 # API with rate limiting & Angular static serving
-│   ├── package.json
-│   └── .env.example
-└── README.md
+├── api/
+│   └── contact.js                 # Vercel Serverless Function (Nodemailer Gmail SMTP + auto-reply)
+├── public/
+│   └── favicon.ico                # App icon
+├── src/
+│   ├── components/
+│   │   ├── ui/Effects.tsx         # ScrollReveal, SpotlightCard, MagneticButton/Link, SVG icons
+│   │   ├── CustomCursor.tsx       # Interactive dual-layer cursor
+│   │   ├── ThreeBackground.tsx    # Three.js constellation & wireframe backdrop
+│   │   ├── Navbar.tsx             # Floating glass pill navbar with scroll spy
+│   │   ├── Hero.tsx               # Typewriter headline, interactive terminal & counters
+│   │   ├── About.tsx              # Summary, developer-profile.json & education card
+│   │   ├── Projects.tsx           # QuickBite, HireD TMS, Speak & Shine, Electro
+│   │   ├── Integrations.tsx       # Razorpay & Nodemailer/WhatsApp architecture cards
+│   │   ├── Skills.tsx             # 6 technical skill categories
+│   │   ├── Workflow.tsx           # 4-step workflow & tooling ecosystem cloud
+│   │   ├── Contact.tsx            # Validated contact form, copy email & social links
+│   │   └── Footer.tsx             # Dynamic year & social links
+│   ├── data/
+│   │   └── portfolio.ts           # Resume-synced portfolio content
+│   ├── hooks/
+│   │   └── usePortfolioEffects.ts # Anime.js scroll reveal, spotlight, magnetic & smooth scroll
+│   ├── services/
+│   │   └── contactService.ts      # Fetch client for POST /api/contact
+│   ├── types/
+│   │   └── portfolio.ts           # TypeScript interfaces
+│   ├── App.tsx                    # Root shell + Back to Top button
+│   ├── main.tsx                   # React 19 entry point
+│   └── index.css                  # Tailwind CSS + obsidian glass & spotlight styles
+├── .env.example                   # SMTP environment variable template
+├── index.html                     # Root HTML with Inter, Plus Jakarta Sans & JetBrains Mono
+├── package.json
+├── tailwind.config.js
+├── tsconfig.json
+├── vercel.json                    # Vercel SPA + /api/* routing
+└── vite.config.ts                 # Vite config with /api/contact dev middleware
 ```
 
 ---
 
-Built with ❤️ by **Sidharth T** &middot; Full-Stack Developer
+Built by **Sidharth T** &middot; [sidhartht.online](https://sidhartht.online)
