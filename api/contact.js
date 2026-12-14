@@ -65,67 +65,22 @@ function buildOwnerEmailHtml({ name, email, message }) {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
-  const dateLabel = new Date().toLocaleDateString('en-IN', { dateStyle: 'long' });
 
-  return `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8" />
-<style>
-  body { font-family: 'Inter', -apple-system, sans-serif; background: #020408; color: #e2e8f0; margin: 0; padding: 24px; }
-  .wrapper { max-width: 600px; margin: 0 auto; background: #0b1220; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
-  .header { background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 28px 32px; text-align: center; }
-  .header h1 { color: #ffffff; margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
-  .header p { color: rgba(255,255,255,0.85); margin: 6px 0 0; font-size: 0.85rem; }
-  .body { padding: 28px 32px; }
-  .field { margin-bottom: 20px; }
-  .field-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; margin-bottom: 6px; font-weight: 700; }
-  .field-value { font-size: 0.95rem; color: #f8fafc; background: #131e33; padding: 12px 16px; border-radius: 10px; border-left: 3px solid #6366f1; }
-  .message-value { line-height: 1.7; }
-  .footer { padding: 18px 32px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; }
-  .footer p { font-size: 0.8rem; color: #64748b; margin: 0; }
-</style>
-</head>
-<body>
-<div class="wrapper">
-  <div class="header">
-    <h1>&lt;ST/&gt; Sidharth T Portfolio &mdash; New Inquiry</h1>
-    <p>Received via sidhartht.online</p>
-  </div>
-  <div class="body">
-    <div class="field">
-      <div class="field-label">From</div>
-      <div class="field-value">${safeName}</div>
-    </div>
-    <div class="field">
-      <div class="field-label">Email</div>
-      <div class="field-value"><a href="mailto:${safeEmail}" style="color:#818cf8;text-decoration:none;">${safeEmail}</a></div>
-    </div>
-    <div class="field">
-      <div class="field-label">Message</div>
-      <div class="field-value message-value">${safeMessage}</div>
-    </div>
-  </div>
-  <div class="footer">
-    <p>Sent from Sidharth T&apos;s Portfolio &middot; ${escapeHtml(dateLabel)}</p>
-  </div>
-</div>
-</body>
-</html>`;
+  return `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.6;">
+  <p style="margin: 0 0 12px;"><strong>New portfolio contact message</strong></p>
+  <p style="margin: 0 0 4px;"><strong>Name:</strong> ${safeName}</p>
+  <p style="margin: 0 0 16px;"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #2563eb; text-decoration: none;">${safeEmail}</a></p>
+  <p style="margin: 0 0 6px;"><strong>Message:</strong></p>
+  <p style="margin: 0; white-space: pre-wrap;">${safeMessage}</p>
+</div>`;
 }
 
 function buildConfirmationEmailHtml({ name }) {
   const safeName = escapeHtml(name);
-  return `<div style="font-family: Inter, -apple-system, sans-serif; max-width: 520px; margin: 0 auto; background: #0b1220; color: #e2e8f0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-  <div style="background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 24px; text-align: center;">
-    <h2 style="color: #ffffff; margin: 0; font-size: 1.25rem;">&lt;ST/&gt; Sidharth T</h2>
-    <p style="color: rgba(255,255,255,0.85); margin: 4px 0 0; font-size: 0.8rem;">Full-Stack Developer &middot; sidhartht.online</p>
-  </div>
-  <div style="padding: 28px;">
-    <p style="margin-top: 0;">Hi <strong>${safeName}</strong>,</p>
-    <p>Thank you for reaching out through my portfolio! I&apos;ve received your message and will get back to you within <strong>24 hours</strong>.</p>
-    <p style="color: #94a3b8; font-size: 0.875rem; margin-bottom: 0;">Best regards,<br><strong style="color:#f8fafc;">Sidharth T</strong><br>Full-Stack Developer</p>
-  </div>
+  return `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.6;">
+  <p style="margin: 0 0 12px;">Hi ${safeName},</p>
+  <p style="margin: 0 0 12px;">Thank you for reaching out through my portfolio. I&apos;ve received your message and will get back to you within 24 hours.</p>
+  <p style="margin: 0;">Best regards,<br>Sidharth T<br><a href="https://sidhartht.online" style="color: #2563eb; text-decoration: none;">sidhartht.online</a></p>
 </div>`;
 }
 
