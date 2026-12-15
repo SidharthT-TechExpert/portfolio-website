@@ -7,8 +7,13 @@ export function useScrollAnimate<T extends HTMLElement>(delay = 0, distance = 20
     const element = ref.current;
     if (!element) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (immediate || prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+    const skipReveal =
+      immediate ||
+      window.innerWidth < 768 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+      typeof IntersectionObserver === 'undefined';
+    if (skipReveal) {
       return;
     }
 
@@ -38,6 +43,7 @@ export function useScrollAnimate<T extends HTMLElement>(delay = 0, distance = 20
 
 export function useSpotlight() {
   const onMouseMove = (e: MouseEvent<HTMLElement>) => {
+    if (window.innerWidth < 768) return;
     const target = e.currentTarget;
     const rect = target.getBoundingClientRect();
     const x = e.clientX - rect.left;

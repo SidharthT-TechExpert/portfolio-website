@@ -100,7 +100,7 @@ export function Contact() {
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <ScrollReveal className="text-center mb-12 sm:mb-16">
+        <ScrollReveal className="text-center mb-10 sm:mb-16">
           <span className="badge-tag mb-4">06. GET IN TOUCH</span>
           <h2 className="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
             Let&apos;s Build <span className="gradient-heading">Something Exceptional</span>

@@ -18,9 +18,9 @@ function MagneticSkillPill({ label, className }: { label: string; className: str
 
 export function Skills() {
   return (
-    <section id="skills" className="py-20 sm:py-28 relative scroll-mt-24" aria-label="Technical Skills">
+    <section id="skills" className="py-14 sm:py-28 relative scroll-mt-20 sm:scroll-mt-24" aria-label="Technical Skills">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center mb-12 sm:mb-16">
+        <ScrollReveal className="text-center mb-10 sm:mb-16">
           <span className="badge-tag mb-4">03. TECHNICAL SKILLS</span>
           <h2 className="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
             Core Technologies &amp; <span className="gradient-heading">Tooling</span>

@@ -31,9 +31,9 @@ const PROJECT_CONTRIBUTIONS = [
 
 export function About() {
   return (
-    <section id="about" className="py-24 sm:py-28 relative scroll-mt-24" aria-label="About Me">
+    <section id="about" className="py-14 sm:py-28 relative scroll-mt-20 sm:scroll-mt-24" aria-label="About Me">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <ScrollReveal className="text-center mb-14 sm:mb-16">
+        <ScrollReveal className="text-center mb-10 sm:mb-16">
           <span className="badge-tag mb-4">01. ABOUT ME</span>
           <h2 className="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
             Project-Driven <span className="gradient-heading">Full-Stack Engineering</span>

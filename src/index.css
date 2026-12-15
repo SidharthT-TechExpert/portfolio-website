@@ -4,7 +4,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #020408;
     color: #f8fafc;
     font-family: 'Inter', sans-serif;
@@ -13,6 +12,11 @@
   body {
     background-color: #020408;
     overflow-x: hidden;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   h1,
@@ -75,53 +79,55 @@
     transform: translateY(-2px);
   }
 
-  /* ===== DYNAMIC MOUSE SPOTLIGHT ON CARDS ===== */
+  /* ===== DYNAMIC MOUSE SPOTLIGHT ON CARDS (DESKTOP POINTER ONLY) ===== */
   .spotlight-card {
     position: relative;
     overflow: hidden;
   }
-  .spotlight-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: radial-gradient(
-      480px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-      rgba(99, 102, 241, 0.6),
-      rgba(168, 85, 247, 0.3) 40%,
-      rgba(245, 158, 11, 0.15) 70%,
-      transparent 100%
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    z-index: 1;
-  }
-  .spotlight-card:hover::before {
-    opacity: 1;
-  }
-  .spotlight-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-      rgba(99, 102, 241, 0.07),
-      rgba(245, 158, 11, 0.03) 50%,
-      transparent 70%
-    );
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    z-index: 0;
-  }
-  .spotlight-card:hover::after {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+        rgba(99, 102, 241, 0.6),
+        rgba(168, 85, 247, 0.3) 40%,
+        rgba(245, 158, 11, 0.15) 70%,
+        transparent 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+        rgba(99, 102, 241, 0.07),
+        rgba(245, 158, 11, 0.03) 50%,
+        transparent 70%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
   }
 
   /* ===== GLASS NAV & FLOATING PILL ===== */
@@ -490,6 +496,21 @@
 }
 
 @media (max-width: 767px) {
+  .ambient-mesh {
+    display: none !important;
+  }
+  .glow-text {
+    text-shadow: none !important;
+  }
+  .glass-card,
+  .stat-card {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+    transition: none !important;
+  }
+  .btn-primary,
+  .btn-secondary {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  }
   .gradient-heading,
   .badge-tag::after {
     animation: none !important;

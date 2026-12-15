@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { CustomCursor } from './components/CustomCursor';
@@ -17,14 +17,18 @@ const ThreeBackground = lazy(() =>
 export function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [loadBackdrop, setLoadBackdrop] = useState(false);
+  const topSentinelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > 400);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const el = topSentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowBackToTop(!entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -43,6 +47,11 @@ export function App() {
 
   return (
     <>
+      <div
+        ref={topSentinelRef}
+        className="absolute top-0 left-0 h-[400px] w-px pointer-events-none"
+        aria-hidden="true"
+      />
       <a
         href="#main-content"
         className="fixed top-4 left-4 z-[120] px-4 py-2.5 rounded-lg bg-indigo-600 text-white font-semibold shadow-lg -translate-y-24 opacity-0 pointer-events-none focus:translate-y-0 focus:opacity-100 focus:pointer-events-auto transition-transform duration-150"

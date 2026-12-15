@@ -382,9 +382,9 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
-    <section id="projects" className="py-20 sm:py-28 relative scroll-mt-24" aria-label="Featured Projects">
+    <section id="projects" className="py-14 sm:py-28 relative scroll-mt-20 sm:scroll-mt-24" aria-label="Featured Projects">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center mb-12 sm:mb-16">
+        <ScrollReveal className="text-center mb-10 sm:mb-16">
           <span className="badge-tag mb-4">02. FEATURED PROJECTS</span>
           <h2 className="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
             Featured <span className="gradient-heading">Projects &amp; Systems</span>

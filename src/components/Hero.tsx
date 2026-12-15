@@ -1,13 +1,13 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { PROFILE } from '../data/portfolio';
 import { HERO_GLOW_STYLES, scrollToSection } from '../hooks/usePortfolioEffects';
 import { GitHubIcon, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
 
 type TerminalTab = 'profile' | 'stack' | 'quickbite';
 
-export function Hero() {
-  const [activeTab, setActiveTab] = useState<TerminalTab>('profile');
+function RoleTypewriter() {
   const [displayedRole, setDisplayedRole] = useState(PROFILE.role);
+  const hostRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,9 +19,11 @@ export function Hero() {
     let currentRoleIndex = 0;
     let charIndex = PROFILE.headlineRoles[0].length;
     let isDeleting = true;
-    let timeoutId: ReturnType<typeof setTimeout>;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    let inView = true;
 
     const tick = () => {
+      if (!inView) return;
       const fullRole = PROFILE.headlineRoles[currentRoleIndex];
 
       if (isDeleting) {
@@ -35,7 +37,7 @@ export function Hero() {
       let delay = isDeleting ? 45 : 90;
       if (!isDeleting && charIndex === fullRole.length) {
         isDeleting = true;
-        delay = 1900;
+        delay = 2200;
       } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         currentRoleIndex = (currentRoleIndex + 1) % PROFILE.headlineRoles.length;
@@ -45,9 +47,46 @@ export function Hero() {
       timeoutId = setTimeout(tick, delay);
     };
 
+    const el = hostRef.current;
+    let observer: IntersectionObserver | undefined;
+    if (el && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          const wasInView = inView;
+          inView = entry.isIntersecting;
+          if (inView && !wasInView) {
+            if (timeoutId) clearTimeout(timeoutId);
+            timeoutId = setTimeout(tick, 400);
+          }
+        },
+        { threshold: 0.05 },
+      );
+      observer.observe(el);
+    }
+
     timeoutId = setTimeout(tick, 2800);
-    return () => clearTimeout(timeoutId);
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      observer?.disconnect();
+    };
   }, []);
+
+  return (
+    <div
+      ref={hostRef}
+      className="min-h-[1.75rem] sm:min-h-[2.5rem] flex items-center gap-1.5 sm:gap-2 text-[13px] min-[375px]:text-[15px] sm:text-2xl font-mono text-slate-200 font-semibold whitespace-nowrap overflow-hidden"
+    >
+      <span className="text-indigo-400 font-bold flex-shrink-0" aria-hidden="true">
+        &gt;
+      </span>
+      <span className="text-indigo-300 truncate">{displayedRole}</span>
+      <span className="w-2 sm:w-2.5 h-4 sm:h-6 bg-indigo-400 inline-block rounded-sm flex-shrink-0" aria-hidden="true" />
+    </div>
+  );
+}
+
+export function Hero() {
+  const [activeTab, setActiveTab] = useState<TerminalTab>('profile');
 
   const handleScrollLink = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -57,7 +96,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-16 overflow-hidden bg-grid-pattern"
+      className="relative min-h-[100svh] flex items-center justify-center pt-20 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-grid-pattern"
       aria-label="Hero section"
     >
       {/* Subtle Ambient Glows */}
@@ -73,43 +112,34 @@ export function Hero() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-center">
           {/* LEFT: Identity, Plain-English Value & Recruiter CTAs */}
           <div className="flex flex-col items-start w-full">
             <ScrollReveal immediate>
-              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold mb-5 sm:mb-7 relative overflow-hidden bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 max-w-full">
+              <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-7 relative overflow-hidden bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 max-w-full">
                 <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400 flex-shrink-0" aria-hidden="true" />
                 <span className="truncate">{PROFILE.availability} &middot; Building QuickBite</span>
               </div>
             </ScrollReveal>
 
             <ScrollReveal immediate>
-              <h1 className="font-heading text-4xl sm:text-6xl lg:text-[4.25rem] font-black text-white tracking-tight leading-[1.08] mb-3 sm:mb-4 glow-text">
+              <h1 className="font-heading text-[2.2rem] min-[375px]:text-4xl sm:text-6xl lg:text-[4.25rem] font-black text-white tracking-tight leading-[1.08] mb-2.5 sm:mb-4 glow-text">
                 Hi, I&apos;m <span className="gradient-heading block sm:inline">{PROFILE.name}</span>
               </h1>
             </ScrollReveal>
 
-            <ScrollReveal immediate>
-              <div className="mb-4 sm:mb-5 space-y-1.5">
-                <div className="min-h-[2rem] sm:min-h-[2.5rem] flex items-center gap-2 text-lg sm:text-2xl font-mono text-slate-200 font-semibold">
-                  <span className="text-indigo-400 font-bold" aria-hidden="true">
-                    &gt;
-                  </span>
-                  <span className="text-indigo-300">{displayedRole}</span>
-                  <span
-                    className="w-2 sm:w-2.5 h-5 sm:h-6 bg-indigo-400 inline-block rounded-sm"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="font-mono text-xs sm:text-sm text-slate-400 tracking-wide">
+            <ScrollReveal immediate className="w-full">
+              <div className="mb-3.5 sm:mb-5 space-y-1">
+                <RoleTypewriter />
+                <p className="font-mono text-xs sm:text-sm text-slate-400 tracking-wide leading-relaxed">
                   {PROFILE.subRole} &middot; {PROFILE.focusLine}
                 </p>
               </div>
             </ScrollReveal>
 
             <ScrollReveal immediate>
-              <div className="space-y-2 max-w-xl mb-7 sm:mb-8">
-                <p className="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
+              <div className="space-y-1.5 sm:space-y-2 max-w-xl mb-5 sm:mb-8">
+                <p className="text-[15px] sm:text-lg text-slate-100 leading-relaxed font-medium">
                   {PROFILE.heroPlainSummary}
                 </p>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{PROFILE.heroBio}</p>
@@ -118,12 +148,12 @@ export function Hero() {
 
             {/* Primary Recruiter CTAs (Semantic Anchors) */}
             <ScrollReveal immediate className="w-full">
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full mb-5">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full mb-4 sm:mb-5">
                 <MagneticLink
                   href="#projects"
                   onClick={(e) => handleScrollLink(e, 'projects')}
                   strength={12}
-                  className="btn-primary group justify-center"
+                  className="btn-primary group justify-center !py-3 !px-5 !text-sm sm:!py-[0.85rem] sm:!px-[2.2rem] sm:!text-[0.9375rem]"
                 >
                   <span className="relative z-10">View Featured Projects</span>
                   <svg
@@ -138,39 +168,42 @@ export function Hero() {
                   </svg>
                 </MagneticLink>
 
-                <MagneticLink
-                  href={PROFILE.resumeUrl}
-                  download={PROFILE.resumeFileName}
-                  strength={12}
-                  className="btn-secondary justify-center border-indigo-400/35 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-100"
-                >
-                  <svg
-                    className="w-4 h-4 text-indigo-300"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    aria-hidden="true"
+                <div className="grid grid-cols-2 sm:contents gap-2.5">
+                  <MagneticLink
+                    href={PROFILE.resumeUrl}
+                    download={PROFILE.resumeFileName}
+                    strength={12}
+                    className="btn-secondary justify-center border-indigo-400/35 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-100 !py-3 !px-3 !text-xs min-[375px]:!text-sm sm:!py-[0.85rem] sm:!px-[2.2rem] sm:!text-[0.9375rem]"
                   >
-                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>Download Resume</span>
-                </MagneticLink>
+                    <svg
+                      className="w-4 h-4 text-indigo-300 flex-shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span className="sm:hidden">Resume PDF</span>
+                    <span className="hidden sm:inline">Download Resume</span>
+                  </MagneticLink>
 
-                <MagneticLink
-                  href="#contact"
-                  onClick={(e) => handleScrollLink(e, 'contact')}
-                  strength={12}
-                  className="btn-secondary justify-center"
-                >
-                  Let&apos;s Connect
-                </MagneticLink>
+                  <MagneticLink
+                    href="#contact"
+                    onClick={(e) => handleScrollLink(e, 'contact')}
+                    strength={12}
+                    className="btn-secondary justify-center !py-3 !px-3 !text-xs min-[375px]:!text-sm sm:!py-[0.85rem] sm:!px-[2.2rem] sm:!text-[0.9375rem]"
+                  >
+                    Let&apos;s Connect
+                  </MagneticLink>
+                </div>
               </div>
 
               {/* Direct Recruiter Profile Links */}
-              <div className="flex flex-wrap items-center gap-3 mb-9 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-7 sm:mb-9 text-xs font-mono">
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"

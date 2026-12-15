@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
+  const [enabled, setEnabled] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
 
@@ -11,6 +12,8 @@ export function CustomCursor() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       window.matchMedia('(hover: none) and (pointer: coarse)').matches;
     if (isReducedOrTouch) return;
+
+    setEnabled(true);
 
     let mouseX = -100;
     let mouseY = -100;
@@ -59,6 +62,8 @@ export function CustomCursor() {
       document.removeEventListener('mouseover', onMouseOver);
     };
   }, []);
+
+  if (!enabled) return null;
 
   return (
     <>
