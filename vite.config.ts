@@ -61,6 +61,17 @@ function localContactApiPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), localContactApiPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          three: ['three'],
+          anime: ['animejs'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
   },

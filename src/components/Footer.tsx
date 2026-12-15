@@ -21,6 +21,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() => scrollToSection('hero')}
+              aria-label="Back to top"
               className="cursor-pointer font-mono text-2xl font-extrabold text-white flex items-center justify-center gap-1 group mx-auto"
             >
               <span className="text-sky-400 group-hover:text-indigo-400 transition-colors">&lt;</span>
@@ -52,8 +53,8 @@ export function Footer() {
           <div className="w-full max-w-xs h-px bg-white/[0.05]" />
 
           <div className="text-center">
-            <p className="text-xs text-slate-500 font-mono">&copy; {currentYear} Sidharth T. All rights reserved.</p>
-            <p className="text-xs text-slate-600 font-mono mt-1">Designed &amp; Engineered with ❤️ by Sidharth T</p>
+            <p className="text-xs text-slate-400 font-mono">&copy; {currentYear} Sidharth T. All rights reserved.</p>
+            <p className="text-xs text-slate-400 font-mono mt-1">Designed &amp; Built by Sidharth T</p>
           </div>
         </div>
       </div>

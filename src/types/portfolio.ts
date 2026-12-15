@@ -11,6 +11,7 @@ export interface ContactResponse {
 }
 
 export interface ProjectItem {
+  id: string;
   title: string;
   badge: string;
   badgeClasses: string;
@@ -21,12 +22,23 @@ export interface ProjectItem {
   tagline: string;
   taglineColor: string;
   description: string;
+  roleSummary: string;
+  problemSolved: string;
   features: string[];
+  allHighlights: string[];
   bulletColor: string;
   techStack: string[];
+  screenshot?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
   githubUrl?: string;
   githubLabel?: string;
+  privateRepoNote?: string;
   demoUrl?: string;
+  demoLabel?: string;
   demoClasses?: string;
   delay: number;
 }
@@ -40,9 +52,25 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export interface EngineeringCaseStudy {
+  id: string;
+  badge: string;
+  projectRef: string;
+  projectAnchor: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  points: string[];
+  flow: Array<{ title: string; detail: string; toneClass: string }>;
+  accentClass: string;
+  iconBoxClass: string;
+  badgeStyle: { background: string; borderColor: string; color: string };
+}
+
 export interface WorkflowStep {
   num: string;
   title: string;
+  projectExample: string;
   desc: string;
   icon: string;
 }

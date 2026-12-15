@@ -3,7 +3,7 @@ import { useMagnetic } from '../hooks/usePortfolioEffects';
 import { ScrollReveal, SpotlightCard } from './ui/Effects';
 
 function MagneticSkillPill({ label, className }: { label: string; className: string }) {
-  const magnetic = useMagnetic<HTMLSpanElement>(8);
+  const magnetic = useMagnetic<HTMLSpanElement>(6);
   return (
     <span
       ref={magnetic.ref}
@@ -18,25 +18,26 @@ function MagneticSkillPill({ label, className }: { label: string; className: str
 
 export function Skills() {
   return (
-    <section id="skills" className="py-20 sm:py-28 relative" aria-label="Technical Skills">
+    <section id="skills" className="py-20 sm:py-28 relative scroll-mt-24" aria-label="Technical Skills">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-12 sm:mb-16">
-          <span className="badge-tag mb-4">02. TECHNICAL SKILLS</span>
+          <span className="badge-tag mb-4">03. TECHNICAL SKILLS</span>
           <h2 className="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
             Core Technologies &amp; <span className="gradient-heading">Tooling</span>
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
-            A structured overview of the frameworks, databases, security practices, and cloud infrastructure I use to engineer reliable systems.
+            The frameworks, databases, security controls, and cloud platforms used across my full-stack and backend projects.
           </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {SKILL_CATEGORIES.map((category, index) => (
-            <ScrollReveal key={category.title} delay={index * 60} className="flex">
+            <ScrollReveal key={category.title} delay={index * 50} className="flex">
               <SpotlightCard className={`glass-card p-5 sm:p-6 flex flex-col gap-3.5 sm:gap-4 w-full ${category.accentClass}`}>
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-10 sm:w-12 h-10 sm:h-12 rounded-xl flex items-center justify-center text-xl sm:text-2xl flex-shrink-0 ${category.iconBoxClass}`}
+                    aria-hidden="true"
                   >
                     {category.icon}
                   </div>

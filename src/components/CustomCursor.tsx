@@ -7,6 +7,11 @@ export function CustomCursor() {
   const [isClicking, setIsClicking] = useState(false);
 
   useEffect(() => {
+    const isReducedOrTouch =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (isReducedOrTouch) return;
+
     let mouseX = -100;
     let mouseY = -100;
     let ringX = -100;
@@ -59,12 +64,14 @@ export function CustomCursor() {
     <>
       <div
         ref={ringRef}
+        aria-hidden="true"
         className={`custom-cursor-ring fixed top-0 left-0 pointer-events-none z-[9999] rounded-full ${
           isHovering ? 'is-hovering' : ''
         } ${isClicking ? 'is-clicking' : ''}`}
       />
       <div
         ref={dotRef}
+        aria-hidden="true"
         className={`custom-cursor-dot fixed top-0 left-0 pointer-events-none z-[9999] rounded-full ${
           isHovering ? 'is-hovering' : ''
         } ${isClicking ? 'is-clicking' : ''}`}

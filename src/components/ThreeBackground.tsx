@@ -8,8 +8,11 @@ export function ThreeBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const particleCount = 110;
-    const maxDistance = 135;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 45 : 90;
+    const maxDistance = isMobile ? 110 : 135;
+
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
@@ -23,16 +26,20 @@ export function ThreeBackground() {
     const camera = new THREE.PerspectiveCamera(60, width / height, 1, 2000);
     camera.position.z = 420;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: !isMobile,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      return;
+    }
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-    // Constellation particles
     const particleGeometry = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
@@ -59,72 +66,66 @@ export function ThreeBackground() {
     particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const particleMaterial = new THREE.PointsMaterial({
-      size: 3.5,
+      size: 3.2,
       vertexColors: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.65,
       blending: THREE.AdditiveBlending,
     });
 
     const particlesMesh = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(particlesMesh);
 
-    // Connecting lines
     const linesGeometry = new THREE.BufferGeometry();
     const maxLineSegments = (particleCount * (particleCount - 1)) / 2;
     const linePositions = new Float32Array(maxLineSegments * 6);
     const lineColors = new Float32Array(maxLineSegments * 6);
 
-    linesGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3).setUsage(THREE.DynamicDrawUsage));
-    linesGeometry.setAttribute('color', new THREE.BufferAttribute(lineColors, 3).setUsage(THREE.DynamicDrawUsage));
+    linesGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+    linesGeometry.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
 
     const linesMaterial = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.24,
       blending: THREE.AdditiveBlending,
     });
 
     const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
     scene.add(linesMesh);
 
-    // Floating wireframe geometric shapes
     const wireframeIndigo = new THREE.MeshBasicMaterial({
       color: 0x6366f1,
       wireframe: true,
       transparent: true,
-      opacity: 0.2,
+      opacity: 0.16,
     });
     const wireframeGold = new THREE.MeshBasicMaterial({
       color: 0xf59e0b,
       wireframe: true,
       transparent: true,
-      opacity: 0.15,
+      opacity: 0.12,
     });
 
-    const icosahedron = new THREE.Mesh(new THREE.IcosahedronGeometry(48, 1), wireframeIndigo);
+    const icosahedron = new THREE.Mesh(new THREE.IcosahedronGeometry(46, 1), wireframeIndigo);
     icosahedron.position.set(-290, 130, -90);
     scene.add(icosahedron);
 
-    const dodecahedron = new THREE.Mesh(new THREE.DodecahedronGeometry(36, 1), wireframeGold);
+    const dodecahedron = new THREE.Mesh(new THREE.DodecahedronGeometry(34, 1), wireframeGold);
     dodecahedron.position.set(330, -130, -70);
     scene.add(dodecahedron);
 
-    const torus = new THREE.Mesh(new THREE.TorusGeometry(32, 7, 8, 24), wireframeIndigo);
-    torus.position.set(250, 190, -110);
-    scene.add(torus);
-
-    const floatingShapes = [icosahedron, dodecahedron, torus];
+    const floatingShapes = [icosahedron, dodecahedron];
     const lineColor = new THREE.Color(0x6366f1);
 
-    const updateLines = () => {
+    // Compute static connection lines once since particle positions stay fixed relative to mesh
+    const buildLines = () => {
       const linePosAttr = linesMesh.geometry.getAttribute('position') as THREE.BufferAttribute;
       const lineColAttr = linesMesh.geometry.getAttribute('color') as THREE.BufferAttribute;
       const linePosArray = linePosAttr.array as Float32Array;
       const lineColArray = lineColAttr.array as Float32Array;
 
       let lineIndex = 0;
-
       for (let i = 0; i < particleCount; i++) {
         const p1x = positions[i * 3];
         const p1y = positions[i * 3 + 1];
@@ -167,32 +168,39 @@ export function ThreeBackground() {
       lineColAttr.needsUpdate = true;
     };
 
-    const animateScene = () => {
-      animationFrameId = requestAnimationFrame(animateScene);
+    buildLines();
 
-      targetX += (mouseX - targetX) * 0.04;
-      targetY += (mouseY - targetY) * 0.04;
-
-      camera.position.x = targetX;
-      camera.position.y = -targetY;
-      camera.lookAt(scene.position);
-
-      particlesMesh.rotation.y += 0.0005;
-      particlesMesh.rotation.x += 0.0002;
-
-      floatingShapes.forEach((shape, index) => {
-        shape.rotation.x += 0.004 * (index + 1);
-        shape.rotation.y += 0.006 * (index + 1);
-        shape.position.y += Math.sin(Date.now() * 0.001 + index) * 0.12;
-      });
-
-      updateLines();
+    if (prefersReducedMotion) {
       renderer.render(scene, camera);
-    };
+    } else {
+      const animateScene = () => {
+        animationFrameId = requestAnimationFrame(animateScene);
+
+        targetX += (mouseX - targetX) * 0.04;
+        targetY += (mouseY - targetY) * 0.04;
+
+        camera.position.x = targetX;
+        camera.position.y = -targetY;
+        camera.lookAt(scene.position);
+
+        particlesMesh.rotation.y += 0.00035;
+        linesMesh.rotation.y += 0.00035;
+
+        floatingShapes.forEach((shape, index) => {
+          shape.rotation.x += 0.0025 * (index + 1);
+          shape.rotation.y += 0.0035 * (index + 1);
+        });
+
+        renderer.render(scene, camera);
+      };
+
+      animateScene();
+    }
 
     const handleMouseMove = (event: MouseEvent) => {
-      mouseX = (event.clientX - window.innerWidth / 2) * 0.04;
-      mouseY = (event.clientY - window.innerHeight / 2) * 0.04;
+      if (isMobile || prefersReducedMotion) return;
+      mouseX = (event.clientX - window.innerWidth / 2) * 0.03;
+      mouseY = (event.clientY - window.innerHeight / 2) * 0.03;
     };
 
     const handleResize = () => {
@@ -201,12 +209,14 @@ export function ThreeBackground() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      if (prefersReducedMotion) {
+        renderer.render(scene, camera);
+      }
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('resize', handleResize);
-    animateScene();
 
     return () => {
       cancelAnimationFrame(animationFrameId);
@@ -224,5 +234,11 @@ export function ThreeBackground() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-70" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"
+    />
+  );
 }
