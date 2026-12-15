@@ -23,8 +23,8 @@ const PROJECT_CONTRIBUTIONS = [
   },
   {
     project: 'QuickBite (In Development)',
-    role: 'System Architecture & Backend',
-    detail: 'Designing multi-role tenant RBAC with default-deny NestJS guards, PostgreSQL/Prisma ACID workflows, and WebSocket KDS sync.',
+    role: 'Monorepo Architecture & Backend',
+    detail: 'Authored 235 post-reset commits across the 36-model Prisma schema, NestJS tenant guards, pg_advisory_xact_lock bookings, SVG floor plan, and Next.js 15 portals.',
     accent: 'text-cyan-300',
   },
 ];

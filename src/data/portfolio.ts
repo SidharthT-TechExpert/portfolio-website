@@ -38,64 +38,62 @@ export const FLAGSHIP_PROJECT: ProjectItem = {
   badge: 'FLAGSHIP · IN DEVELOPMENT',
   badgeClasses: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
   accentClass: 'card-accent-blue',
-  statusLabel: 'IN DEVELOPMENT · PREVIEW AVAILABLE',
+  statusLabel: 'IN DEVELOPMENT',
   statusColor: 'text-amber-300',
-  tagline: 'Multi-Role Restaurant Management Platform',
+  tagline: 'Destination Dining & Pre-Booking Platform',
   taglineColor: 'text-indigo-300',
   plainSummary:
-    'A restaurant operations platform designed to help owners, outlet managers, and kitchen teams coordinate menus, table bookings, live orders, and billing.',
+    'A multi-portal restaurant pre-booking platform that lets diners reserve arrival slots, tables, and limited daily dishes before traveling, paired with Admin, Owner, and Outlet portals.',
   description:
-    'Designing and building a multi-role restaurant management platform supporting Admin, Owner, Outlet Manager, and Kitchen/Billing staff with default-deny NestJS guards, tenant-scoped RBAC, and normalized PostgreSQL/Prisma workflows.',
+    'Turborepo/pnpm monorepo with Next.js 15 portals and a NestJS 11 API backed by a 36-model PostgreSQL/Prisma schema, Redis token revocation, advisory-locked slot reservations, interactive SVG floor plans, and 4-doc partner KYC.',
   roleSummary:
-    'Independently designing the multi-tenant domain model, NestJS authorization guards, PostgreSQL/Prisma transaction flows, and React client workflows.',
+    'Authored 100% of the 235 post-reset monorepo commits, designing the 36-model Prisma schema, NestJS RBAC/tenant security layer, advisory-locked booking transactions, interactive SVG floor-plan and calendar engines, and Next.js portals.',
   problemSolved:
-    'Restaurants juggling separate tools for bookings, floor tables, kitchen queues, and billing risk double-bookings and tenant data leaks across outlets.',
+    'Eliminated sold-out signature dishes and long walk-in wait queues at high-demand destination restaurants by locking table capacity and dish portion quotas ahead of arrival.',
   businessImpact:
-    'Keeps customer table reservations, outlet availability, kitchen preparation queues, and final settlements synchronized under one role-isolated system.',
+    'Keeps outlet availability rules, dual-admin verified floor plans, menu portion quotas, and pre-paid booking slots consistent inside one multi-tenant PostgreSQL database.',
   testingNotes: [
-    'Jest security regression tests verifying default-deny NestJS guards reject cross-tenant access and unauthorized role mutations',
-    'Transaction edge-case checks for concurrent table-slot bookings and settlement rollback behavior',
+    'NestJS Jest security suites: 9/9 suites (57/57 tests passing) covering pg_advisory_xact_lock booking concurrency, JWT revocation, IDOR/cross-outlet guards, SSRF allowlists, and 2-admin floor-plan review (mocked Prisma/Redis)',
+    'Workspace checks: pnpm typecheck passes across @quickbite/api, @quickbite/web, and @quickbite/mobile; Next.js lint passes with 0 errors',
   ],
   architectureFlow: [
-    { title: 'React Clients', detail: '4 Role Portals', toneClass: 'text-cyan-300' },
-    { title: 'NestJS API', detail: 'Default-Deny RBAC', toneClass: 'text-indigo-300' },
-    { title: 'PostgreSQL + Prisma', detail: 'ACID + Redis TTL', toneClass: 'text-emerald-300' },
+    { title: 'Next.js 15 Edge', detail: 'Subdomain Portals', toneClass: 'text-cyan-300' },
+    { title: 'NestJS 11 API', detail: 'RBAC + Tenant Guards', toneClass: 'text-indigo-300' },
+    { title: 'Postgres + Redis', detail: 'Advisory Locks + JTI', toneClass: 'text-emerald-300' },
   ],
   features: [
-    'Default-deny NestJS authorization guards & tenant-scoped multi-role RBAC',
-    'Normalized PostgreSQL/Prisma workflows for menus, availability calendars & bookings',
-    'ACID-compliant billing & settlements paired with Redis cache invalidation',
+    'Global Throttler, JWT, Roles & TenantScope guards with Redis jti revocation & brute-force lockouts',
+    'Atomic booking transactions via PostgreSQL pg_advisory_xact_lock & HMAC-SHA256 Digital VIP Pass QR',
+    'Interactive SVG Floor Plan (2-admin review), Portion Menu Studio, Availability Calendar & R2 KYC Vault',
   ],
   allHighlights: [
-    'Implemented: Multi-role authorization supporting Admin, Owner, Outlet Manager, and Kitchen/Billing staff with default-deny NestJS guards and tenant-scoped RBAC.',
-    'Implemented: Normalized PostgreSQL/Prisma workflows for restaurant menus, availability calendars, bookings, billing, and settlements using ACID transactions and Redis cache invalidation.',
-    'In active development: Real-time Kitchen Display System (KDS) and table-slot synchronization via WebSockets.',
-    'In active development: Expanded Jest security regression tests across outlet and tenant boundaries.',
+    'Implemented: Host-based subdomain rewrites and global NestJS guard stack (ThrottlerGuard -> JwtAuthGuard -> RolesGuard -> TenantScopeGuard) with Redis token revocation across 36 Prisma models.',
+    'Implemented: Atomic booking flow acquiring PostgreSQL pg_advisory_xact_lock per outlet slot, enforcing override/holiday availability precedence, cut-off times, and HMAC-SHA256 VIP Pass QR generation.',
+    'Implemented: Interactive SVG Floor Plan with dual-admin publish verification, Quarter/Half/Full menu portion studio, Availability Calendar engine, SSRF-protected geo lookups, and in-portal Outlet Kitchen Queue transitions.',
+    'In active development: Wiring standalone /billing and /kitchen routes, completing stubbed NestJS modules, live external payment gateway widget integration, and production domain launch.',
   ],
   bulletColor: 'text-indigo-400',
-  techStack: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'WebSockets'],
+  techStack: ['Next.js 15', 'React 19', 'TypeScript', 'NestJS 11', 'PostgreSQL', 'Prisma 6', 'Redis'],
   privateRepoNote: 'Private Repository',
-  demoUrl: 'https://qickbite.com',
-  demoLabel: 'Preview Site',
   delay: 0,
 };
 
 export const QUICKBITE_TIERS: { icon: PortfolioIconName; title: string; subtitle: string; highlight: boolean }[] = [
-  { icon: 'shield', title: '1. Admin & RBAC', subtitle: 'Default-deny guards', highlight: false },
-  { icon: 'bolt', title: '2. QuickBite Core', subtitle: 'NestJS & Prisma', highlight: true },
-  { icon: 'building', title: '3. Owner & Outlet', subtitle: 'Menus & Calendars', highlight: false },
-  { icon: 'utensils', title: '4. Kitchen/Billing', subtitle: 'KDS & Settlements', highlight: false },
+  { icon: 'shield', title: '1. Guard Stack', subtitle: 'JWT, Roles & Scope', highlight: false },
+  { icon: 'bolt', title: '2. Booking Locks', subtitle: 'Advisory Xact Lock', highlight: true },
+  { icon: 'building', title: '3. Outlet Portals', subtitle: 'Floor Plan & Menus', highlight: false },
+  { icon: 'utensils', title: '4. Queue & VIP', subtitle: 'In-Portal KDS + QR', highlight: false },
 ];
 
 export const QUICKBITE_IMPLEMENTED = [
-  'Default-deny NestJS authorization guards & tenant-scoped multi-role RBAC',
-  'Normalized PostgreSQL/Prisma schemas for menus, availability calendars, and bookings',
-  'ACID-compliant billing & settlement flows paired with Redis cache invalidation',
+  'Throttler, JWT, Roles & TenantScope guards with Redis jti revocation',
+  'PostgreSQL pg_advisory_xact_lock slot bookings + HMAC-SHA256 VIP Pass QR',
+  'Interactive SVG Floor Plan (2-admin review), Menu Studio & Calendar rules',
 ];
 
 export const QUICKBITE_IN_PROGRESS = [
-  'Real-time Kitchen Display System (KDS) and table-slot sync via WebSockets',
-  'Expanded Jest security regression test coverage across tenant boundaries',
+  'Completing empty Billing/Kitchen/Orders/Users module stubs & standalone portals',
+  'Live payment gateway widget integration & production domain deployment',
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -484,18 +482,18 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     problem:
       'Multi-role platforms (restaurant outlets in QuickBite; B2B, Admin, and Driver portals in HireD) fail if one tenant can mutate another’s records or stale tokens stay valid.',
     approach:
-      'Enforced default-deny NestJS guards with tenant-scoped RBAC, normalized PostgreSQL/Prisma ACID transactions with Redis cache invalidation, and Argon2id + rotating JWT refresh tokens.',
+      'Enforced default-deny NestJS guards with tenant-scoped RBAC and Redis jti revocation, advisory-locked Prisma slot bookings, PostgreSQL FOR UPDATE settlements, and Argon2id + rotating JWT refresh tokens.',
     outcome:
-      'Cleanly isolates tenant permissions across roles, preserves billing and audit consistency under concurrent updates, and revokes compromised refresh-token families.',
+      'Isolates tenant permissions across portals, prevents oversold booking slots or double-payout races under concurrent requests, and revokes compromised token families.',
     points: [
-      'Default-deny NestJS guards enforce tenant-scoped and 3/4-tier RBAC',
-      'ACID PostgreSQL FOR UPDATE transactions with dual-admin invoice sign-off',
+      'NestJS TenantScopeGuard & Redis jti revocation (36-model Prisma schema)',
+      'PostgreSQL pg_advisory_xact_lock bookings & FOR UPDATE trip-settlement transactions',
       'Dual-mode JWT refresh rotation (HttpOnly cookies + Expo SecureStore)',
     ],
     flow: [
-      { title: 'RBAC Guard', detail: 'Default-Deny', toneClass: 'text-indigo-300' },
-      { title: 'NestJS Domain', detail: 'ACID Txn', toneClass: 'text-purple-300' },
-      { title: 'PostgreSQL', detail: '+ Redis Sync', toneClass: 'text-emerald-300' },
+      { title: 'Guard Stack', detail: 'TenantScope + JTI', toneClass: 'text-indigo-300' },
+      { title: 'NestJS Domain', detail: 'Locks & ACID Txn', toneClass: 'text-purple-300' },
+      { title: 'PostgreSQL', detail: '+ Redis Cache', toneClass: 'text-emerald-300' },
     ],
     accentClass: 'card-accent-emerald',
     iconBoxClass: 'icon-box-emerald',

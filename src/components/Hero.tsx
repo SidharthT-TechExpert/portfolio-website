@@ -309,9 +309,9 @@ export function Hero() {
                   <pre className="p-4 sm:p-6 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto text-slate-300">
                     <code>
                       <span className="code-keyword">interface</span> <span className="code-var">QuickBitePlatform</span> {'{\n'}
-                      {'  '}<span className="code-prop">roles</span>:       [<span className="code-string">&quot;Admin&quot;</span>, <span className="code-string">&quot;Owner&quot;</span>, <span className="code-string">&quot;Manager&quot;</span>, <span className="code-string">&quot;Staff&quot;</span>];{'\n'}
-                      {'  '}<span className="code-prop">security</span>:    <span className="code-string">&quot;Default-Deny NestJS Guards + Tenant RBAC&quot;</span>;{'\n'}
-                      {'  '}<span className="code-prop">database</span>:    <span className="code-string">&quot;PostgreSQL + Prisma ACID + Redis TTL&quot;</span>;{'\n'}
+                      {'  '}<span className="code-prop">monorepo</span>:    <span className="code-string">&quot;Next.js 15 + NestJS 11 + Prisma (36 models)&quot;</span>;{'\n'}
+                      {'  '}<span className="code-prop">security</span>:    <span className="code-string">&quot;TenantScopeGuard + Redis JTI Revocation&quot;</span>;{'\n'}
+                      {'  '}<span className="code-prop">database</span>:    <span className="code-string">&quot;PostgreSQL pg_advisory_xact_lock + HMAC QR&quot;</span>;{'\n'}
                       {'  '}<span className="code-prop">status</span>:      <span className="code-string">&quot;In Development (Private Repo)&quot;</span>;{'\n'}
                       {'}'}
                     </code>
