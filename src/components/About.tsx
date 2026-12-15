@@ -6,7 +6,7 @@ const PROJECT_CONTRIBUTIONS = [
   {
     project: 'HireD TMS (BuildMatrix)',
     role: 'Team Lead · 5-Member Team',
-    detail: 'Led API contract alignment across 3 client apps and implemented core NestJS dispatch, KYC, wallet, and RBAC modules.',
+    detail: 'Authored 347 of 432 non-merge commits across 15 NestJS modules, 37 SQL migrations, 3 apps, atomic trip closure, and dual-admin billing.',
     accent: 'text-indigo-300',
   },
   {
