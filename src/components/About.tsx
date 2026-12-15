@@ -51,7 +51,7 @@ export function About() {
 
             <div className="space-y-4 text-slate-300 text-base leading-relaxed">
               <p>
-                My experience comes from independently building, leading, and deploying full-stack applications that solve real operational problems &mdash; spanning{' '}
+                My experience comes from independently building, leading, and deploying full-stack applications that solve real operational problems, spanning{' '}
                 <strong className="text-slate-100 font-semibold">
                   API architecture, PostgreSQL &amp; Redis data modeling, multi-tier RBAC security, payment verification, and cloud deployment
                 </strong>

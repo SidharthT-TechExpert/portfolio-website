@@ -55,8 +55,9 @@ export function Footer() {
           <div className="w-full max-w-xs h-px bg-white/[0.05]" />
 
           <div className="text-center">
-            <p className="text-xs text-slate-400 font-mono">&copy; {currentYear} Sidharth T. All rights reserved.</p>
-            <p className="text-xs text-slate-400 font-mono mt-1">Designed &amp; Built by Sidharth T</p>
+            <p className="text-xs text-slate-400 font-mono">
+              &copy; {currentYear} Sidharth T &middot; Full-Stack Developer &middot; Kannur, India
+            </p>
           </div>
         </div>
       </div>

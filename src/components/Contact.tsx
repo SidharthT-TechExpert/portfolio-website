@@ -218,7 +218,7 @@ export function Contact() {
                     </svg>
                   </div>
                   <span>
-                    Location: <strong className="text-slate-200 font-semibold">{PROFILE.location}</strong> &mdash; {PROFILE.availability}
+                    Location: <strong className="text-slate-200 font-semibold">{PROFILE.location}</strong> ({PROFILE.availability})
                   </span>
                 </div>
               </div>

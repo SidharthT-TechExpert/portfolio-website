@@ -71,8 +71,8 @@
   }
   .glass-card:hover {
     border-color: rgba(99, 102, 241, 0.45);
-    box-shadow: 0 18px 50px -10px rgba(99, 102, 241, 0.22), 0 0 0 1px rgba(99, 102, 241, 0.15), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
-    transform: translateY(-3px);
+    box-shadow: 0 16px 42px -10px rgba(99, 102, 241, 0.2), 0 0 0 1px rgba(99, 102, 241, 0.14), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+    transform: translateY(-2px);
   }
 
   /* ===== DYNAMIC MOUSE SPOTLIGHT ON CARDS ===== */
@@ -223,13 +223,13 @@
     border-radius: inherit;
   }
   .btn-primary:hover:not(:disabled) {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 0 45px rgba(99, 102, 241, 0.7), 0 8px 32px rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.65), 0 8px 28px rgba(0, 0, 0, 0.6);
     background-position: 100% 50%;
     border-color: rgba(255, 255, 255, 0.3);
   }
   .btn-primary:active:not(:disabled) {
-    transform: translateY(-1px) scale(0.99);
+    transform: translateY(0) scale(0.98);
   }
   .btn-primary:disabled {
     opacity: 0.7;
@@ -256,11 +256,11 @@
     border-color: rgba(99, 102, 241, 0.5);
     background: rgba(99, 102, 241, 0.12);
     color: #c7d2fe;
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 0 25px rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(99, 102, 241, 0.25);
   }
   .btn-secondary:active {
-    transform: translateY(-1px) scale(0.99);
+    transform: translateY(0) scale(0.98);
   }
 
   /* ===== STAT CARD ===== */

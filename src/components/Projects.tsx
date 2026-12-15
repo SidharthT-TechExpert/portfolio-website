@@ -333,14 +333,14 @@ function ProjectCard({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              strength={8}
-              className="flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all bg-white/[0.04] border border-white/[0.08]"
+              strength={6}
+              className="flex-1 min-w-[100px] min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all bg-white/[0.04] border border-white/[0.08]"
             >
               <GitHubIcon />
               <span>{project.githubLabel ?? 'GitHub'}</span>
             </MagneticLink>
           ) : (
-            <span className="flex-1 min-w-[140px] inline-flex items-center justify-center py-2 px-3 rounded-xl text-[11px] font-mono text-slate-400 bg-white/[0.03] border border-white/[0.08] text-center">
+            <span className="flex-1 min-w-[140px] min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl text-[11px] font-mono text-slate-400 bg-white/[0.03] border border-white/[0.08] text-center">
               {project.privateRepoNote ?? 'Private Repository'}
             </span>
           )}
@@ -349,8 +349,8 @@ function ProjectCard({
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              strength={8}
-              className={`flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold hover:text-white transition-all border ${
+              strength={6}
+              className={`flex-1 min-w-[100px] min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold hover:text-white transition-all border ${
                 project.demoClasses ?? 'text-indigo-300 bg-indigo-600/15 border-indigo-500/25 hover:bg-indigo-600/30'
               }`}
             >
@@ -362,7 +362,7 @@ function ProjectCard({
             type="button"
             onClick={() => onSelect(project)}
             aria-label={`View ${project.title} details`}
-            className="inline-flex items-center justify-center py-2 px-3 rounded-xl text-xs font-mono font-semibold text-indigo-300 hover:text-white bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 transition-all"
+            className="min-h-[44px] inline-flex items-center justify-center py-2.5 px-3.5 rounded-xl text-xs font-mono font-semibold text-indigo-300 hover:text-white bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 transition-all"
           >
             Details
           </button>
@@ -422,7 +422,7 @@ export function Projects() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 my-6 sm:my-8 items-start">
                 <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
                   <h3 className="font-heading text-2xl sm:text-4xl font-black text-white">
-                    {FLAGSHIP_PROJECT.title} &mdash;{' '}
+                    {FLAGSHIP_PROJECT.title}:{' '}
                     <span className="gradient-heading-blue">{FLAGSHIP_PROJECT.tagline}</span>
                   </h3>
                   <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-medium">
