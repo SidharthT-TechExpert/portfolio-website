@@ -50,7 +50,7 @@ export function Hero() {
   useEffect(() => {
     const counterObj = { projects: 0, apis: 0 };
     const anim = animate(counterObj, {
-      projects: 4,
+      projects: 6,
       apis: 20,
       duration: 2200,
       delay: 450,
@@ -290,7 +290,7 @@ export function Hero() {
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               <SpotlightCard className="glass-card p-3 sm:p-4 text-center border-indigo-500/20">
                 <div ref={projectCountRef} className="font-heading text-xl sm:text-2xl font-black text-white mb-0.5">
-                  4+
+                  6+
                 </div>
                 <div className="font-mono text-[9px] sm:text-[10px] text-indigo-400 uppercase tracking-wider">
                   Flagship Systems

@@ -1,5 +1,91 @@
-import { FLAGSHIP_PROJECT, PROJECTS } from '../data/portfolio';
+import { ADDITIONAL_PROJECTS, FLAGSHIP_PROJECT, PROJECTS } from '../data/portfolio';
+import type { ProjectItem } from '../types/portfolio';
 import { ExternalArrowIcon, GitHubIcon, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
+
+function ProjectCard({ project }: { project: ProjectItem }) {
+  return (
+    <ScrollReveal delay={project.delay} className="flex">
+      <SpotlightCard className={`glass-card ${project.accentClass} flex flex-col justify-between overflow-hidden w-full`}>
+        <div className="p-5 sm:p-7">
+          <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+            <span
+              className={`text-[11px] sm:text-xs font-mono font-semibold px-2.5 sm:px-3 py-1 rounded-full border truncate max-w-[70%] ${project.badgeClasses}`}
+            >
+              {project.badge}
+            </span>
+            <span className={`flex items-center gap-1.5 text-[10px] font-mono font-semibold flex-shrink-0 ${project.statusColor}`}>
+              {project.isLivePulse && (
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
+                  style={{ boxShadow: '0 0 6px #34d399' }}
+                />
+              )}
+              {project.statusLabel}
+            </span>
+          </div>
+
+          <h3 className="font-heading text-xl sm:text-2xl font-black text-white mb-1.5">{project.title}</h3>
+          <p className={`text-xs font-mono mb-4 ${project.taglineColor}`}>{project.tagline}</p>
+          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">{project.description}</p>
+
+          <div className="mb-5">
+            <div className={`text-[10px] font-mono uppercase tracking-widest mb-2.5 font-semibold ${project.taglineColor}`}>
+              Key Highlights
+            </div>
+            <ul className="space-y-1.5 text-xs text-slate-300">
+              {project.features.map((feat) => (
+                <li key={feat} className="flex items-start gap-2">
+                  <span className={`${project.bulletColor} font-bold mt-0.5 flex-shrink-0`}>&#10022;</span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {project.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-white/[0.04] border border-white/[0.08] text-slate-400"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="px-5 sm:px-7 pb-5 sm:pb-6 pt-4 border-t border-white/[0.06] flex items-center gap-2.5 sm:gap-3">
+          {project.githubUrl && (
+            <MagneticLink
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              strength={10}
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all bg-white/[0.04] border border-white/[0.08]"
+            >
+              <GitHubIcon />
+              <span>{project.githubLabel ?? 'GitHub'}</span>
+            </MagneticLink>
+          )}
+          {project.demoUrl && (
+            <MagneticLink
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              strength={10}
+              className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold hover:text-white transition-all border ${
+                project.demoClasses ?? 'text-indigo-300 bg-indigo-600/15 border-indigo-500/25 hover:bg-indigo-600/30'
+              }`}
+            >
+              <span>Live Demo</span>
+              <ExternalArrowIcon />
+            </MagneticLink>
+          )}
+        </div>
+      </SpotlightCard>
+    </ScrollReveal>
+  );
+}
 
 export function Projects() {
   return (
@@ -149,86 +235,17 @@ export function Projects() {
         {/* 2. OTHER FEATURED PROJECTS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {PROJECTS.map((project) => (
-            <ScrollReveal key={project.title} delay={project.delay} className="flex">
-              <SpotlightCard className={`glass-card ${project.accentClass} flex flex-col justify-between overflow-hidden w-full`}>
-                <div className="p-5 sm:p-7">
-                  <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
-                    <span
-                      className={`text-[11px] sm:text-xs font-mono font-semibold px-2.5 sm:px-3 py-1 rounded-full border truncate max-w-[70%] ${project.badgeClasses}`}
-                    >
-                      {project.badge}
-                    </span>
-                    <span className={`flex items-center gap-1.5 text-[10px] font-mono font-semibold flex-shrink-0 ${project.statusColor}`}>
-                      {project.isLivePulse && (
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
-                          style={{ boxShadow: '0 0 6px #34d399' }}
-                        />
-                      )}
-                      {project.statusLabel}
-                    </span>
-                  </div>
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
 
-                  <h3 className="font-heading text-xl sm:text-2xl font-black text-white mb-1.5">{project.title}</h3>
-                  <p className={`text-xs font-mono mb-4 ${project.taglineColor}`}>{project.tagline}</p>
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">{project.description}</p>
-
-                  <div className="mb-5">
-                    <div className={`text-[10px] font-mono uppercase tracking-widest mb-2.5 font-semibold ${project.taglineColor}`}>
-                      Key Highlights
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-slate-300">
-                      {project.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2">
-                          <span className={`${project.bulletColor} font-bold mt-0.5 flex-shrink-0`}>&#10022;</span>
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-white/[0.04] border border-white/[0.08] text-slate-400"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="px-5 sm:px-7 pb-5 sm:pb-6 pt-4 border-t border-white/[0.06] flex items-center gap-2.5 sm:gap-3">
-                  {project.githubUrl && (
-                    <MagneticLink
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      strength={10}
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all bg-white/[0.04] border border-white/[0.08]"
-                    >
-                      <GitHubIcon />
-                      <span>{project.githubLabel ?? 'GitHub'}</span>
-                    </MagneticLink>
-                  )}
-                  {project.demoUrl && (
-                    <MagneticLink
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      strength={10}
-                      className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold hover:text-white transition-all border ${
-                        project.demoClasses ?? 'text-indigo-300 bg-indigo-600/15 border-indigo-500/25 hover:bg-indigo-600/30'
-                      }`}
-                    >
-                      <span>Live Demo</span>
-                      <ExternalArrowIcon />
-                    </MagneticLink>
-                  )}
-                </div>
-              </SpotlightCard>
-            </ScrollReveal>
+        {/* 3. ADDITIONAL PROJECTS */}
+        <ScrollReveal delay={80} className="mt-12 sm:mt-14 mb-6 text-center">
+          <span className="badge-tag">ADDITIONAL PROJECTS</span>
+        </ScrollReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {ADDITIONAL_PROJECTS.map((project) => (
+            <ProjectCard key={project.title} project={project} />
           ))}
         </div>
       </div>

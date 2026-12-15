@@ -38,7 +38,7 @@ export const FLAGSHIP_PROJECT = {
     'Default-deny NestJS authorization guards with strict tenant-scoped RBAC',
     'Normalized PostgreSQL & Prisma workflows for menus, availability calendars, and bookings',
     'ACID-compliant billing & settlements paired with Redis cache invalidation',
-    'Real-time kitchen & outlet synchronization powered by WebSockets and React',
+    'Real-time Kitchen Display System (KDS) & table-slot sync via WebSockets alongside Jest security tests',
   ],
   techStack: [
     { label: 'React', classes: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-300' },
@@ -50,13 +50,13 @@ export const FLAGSHIP_PROJECT = {
     { label: 'WebSockets', classes: 'bg-purple-500/10 border-purple-500/20 text-purple-300' },
   ],
   repoNote: 'Private Repo (WIP)',
-  demoUrl: 'https://sidhartht.online',
+  demoUrl: 'https://qickbite.com',
 };
 
 export const PROJECTS: ProjectItem[] = [
   {
     title: 'HireD TMS (BuildMatrix)',
-    badge: 'Team Lead · 5-Member Team',
+    badge: '5-Member Team Enterprise TMS',
     badgeClasses: 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300',
     accentClass: 'card-accent-indigo',
     statusLabel: 'ENTERPRISE TMS',
@@ -65,16 +65,15 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'NestJS Modular Monolith & 3 Client Apps',
     taglineColor: 'text-indigo-400',
     description:
-      'Served as Team Lead for a 5-member engineering team, building core backend modules for an enterprise Transportation Management System powered by NestJS, PostgreSQL (Neon), and 3 client apps (Admin Portal, B2B Company Portal, Expo Driver App).',
+      'Built core backend modules as part of a 5-member engineering team for an enterprise Transportation Management System powered by a NestJS modular monolith, PostgreSQL (Neon), and 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App).',
     features: [
-      'Architected B2B order intake and driver dispatch APIs across 3 client portals',
-      '5-step driver KYC onboarding with Cloudflare R2 presigned media uploads',
-      'OTP-verified trip closure flows with strict state validation',
-      'Led sprint planning, code reviews, and API contract alignment across 5 engineers',
+      'B2B order intake & driver dispatch APIs with 5-step KYC onboarding via Cloudflare R2 presigned uploads & OTP trip closure',
+      'Automated revenue-split wallets, driver payroll calculation, dual-admin invoice verification & immutable JSONB audit snapshots',
+      'Argon2id hashing, dual-mode JWT rotation (HttpOnly cookies + SecureStore) & strict 3-tier RBAC across tenant portals',
     ],
     bulletColor: 'text-indigo-400',
     techStack: ['TypeScript', 'NestJS', 'PostgreSQL (Neon)', 'React', 'Expo', 'Tailwind CSS', 'Cloudflare R2'],
-    githubUrl: 'https://github.com/SidharthT-TechExpert',
+    githubUrl: 'https://github.com/SidharthT-TechExpert/BuildMatrix',
     githubLabel: 'GitHub Repository',
     delay: 80,
   },
@@ -91,10 +90,9 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'AI-powered speaking practice platform integrating WhatsApp/Twilio automation workflows for daily prompts, video submission reminders, and automated follow-ups with hardened media upload pipelines.',
     features: [
-      'Client-side 16-frame extraction reducing server RAM usage by 93%',
-      'Magic-byte video validation & SSRF-protected media fetches',
-      'Cloudflare R2 presigned uploads with Redis session caching',
-      'WhatsApp/Twilio automation workflows & Groq AI conversational feedback',
+      'Client-side 16-frame extraction (reducing server RAM usage by 93%), magic-byte validation & SSRF-protected Cloudflare R2 uploads',
+      'Real-time Socket.io rooms, Redis rate limiting & 7-day scan caching with Groq Vision/Whisper/Llama AI feedback',
+      'JWT access/refresh rotation with reuse detection, 4-role RBAC & strict Helmet CSP/HSTS on Railway',
     ],
     bulletColor: 'text-purple-400',
     techStack: ['Node.js', 'React', 'MongoDB', 'Redis', 'Socket.io', 'WhatsApp / Twilio', 'Groq AI', 'Cloudflare R2'],
@@ -114,19 +112,67 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Razorpay Verification & Proportional Refunds',
     taglineColor: 'text-emerald-400',
     description:
-      'Full-stack e-commerce and payment platform built with concurrent stock protection, verified Razorpay signature flows, proportional coupon-refund calculations, and referral wallet credits.',
+      'Full-stack e-commerce and payment platform built with concurrent stock protection, verified Razorpay signature flows, proportional coupon-refund calculations, referral wallet credits, and admin reporting.',
     features: [
-      'Multi-variant catalog, cart, checkout, order & end-to-end return lifecycle',
-      'Redis-backed inventory reservation with 15-minute TTL preventing overselling',
-      'Razorpay payment signature verification & proportional coupon refunds',
-      'Referral wallet credits & automated order status processing on GCP',
+      '15-minute Redis-backed stock reservation lock preventing checkout overselling across a multi-variant catalog',
+      'Razorpay payment signature verification, smart coupon proportional refunds, referral wallet & return lifecycle',
+      'Admin operations dashboard with dynamic PDF & Excel sales report generation deployed on GCP',
     ],
     bulletColor: 'text-emerald-400',
     techStack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Tailwind CSS', 'Razorpay', 'GCP'],
     githubUrl: 'https://github.com/SidharthT-TechExpert',
-    demoUrl: 'https://sidhartht.online',
+    demoUrl: 'https://electro.sidhartht.online',
     demoClasses: 'text-emerald-300 bg-emerald-600/15 border-emerald-500/25 hover:bg-emerald-600/30',
     delay: 200,
+  },
+];
+
+export const ADDITIONAL_PROJECTS: ProjectItem[] = [
+  {
+    title: 'Doka (Spotify Clone)',
+    badge: 'Ad-Free Music Streaming',
+    badgeClasses: 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300',
+    accentClass: 'card-accent-cyan',
+    statusLabel: 'MOBILE & API',
+    statusColor: 'text-cyan-300',
+    isLivePulse: false,
+    tagline: 'NestJS Byte-Range Streaming & Expo Player',
+    taglineColor: 'text-cyan-400',
+    description:
+      'Ad-free music streaming platform featuring a NestJS streaming backend with a sandboxed Node VM deciphering engine, HTTP 206 Partial Content byte-range audio proxy for instant seeking, and an Expo mobile player.',
+    features: [
+      'NestJS YouTube InnerTube streaming backend with sandboxed Node VM deciphering & HTTP 206 byte-range audio proxy',
+      'MongoDB track/playlist caching, listening history sessions, Swagger OpenAPI docs & Docker/Nginx reverse proxy',
+      'React Native (expo-av) mobile player with Zustand state management and synced lyrics',
+    ],
+    bulletColor: 'text-cyan-400',
+    techStack: ['TypeScript', 'NestJS', 'MongoDB', 'React Native (Expo)', 'Zustand', 'Swagger', 'Docker', 'Nginx'],
+    githubUrl: 'https://github.com/SidharthT-TechExpert',
+    githubLabel: 'GitHub Repository',
+    delay: 100,
+  },
+  {
+    title: 'Attendance Tracker',
+    badge: 'Student Attendance & RBAC',
+    badgeClasses: 'bg-amber-500/10 border-amber-500/25 text-amber-300',
+    accentClass: 'card-accent-amber',
+    statusLabel: 'VERCEL LIVE',
+    statusColor: 'text-emerald-400',
+    isLivePulse: true,
+    tagline: 'Real-Time Role-Based Attendance Web App',
+    taglineColor: 'text-amber-400',
+    description:
+      'Full-stack Node.js/Express and Firebase web application enabling real-time student attendance tracking with strict role-based access control and responsive Bootstrap views deployed on Vercel.',
+    features: [
+      'Real-time student attendance tracking with strict role-based access control',
+      'Real-time Firebase database synchronization and responsive Bootstrap views',
+      'Production deployment configured and hosted on Vercel',
+    ],
+    bulletColor: 'text-amber-400',
+    techStack: ['Node.js', 'Express.js', 'Firebase', 'Bootstrap'],
+    githubUrl: 'https://github.com/SidharthT-TechExpert',
+    githubLabel: 'GitHub Repository',
+    delay: 160,
   },
 ];
 

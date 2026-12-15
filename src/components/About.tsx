@@ -145,7 +145,7 @@ export function About() {
                     Education &middot; 2023
                   </div>
                   <div className="font-heading text-sm font-bold text-white mt-0.5">
-                    Higher Secondary Certificate (Plus Two) &ndash; Computer Science
+                    Higher Secondary Certificate (Plus Two) &ndash; Science
                   </div>
                   <div className="text-xs text-slate-400 mt-1">
                     E.K. Nayanar Smaraka Govt. HSS, Vengad, Kannur, Kerala
