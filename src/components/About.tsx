@@ -17,8 +17,8 @@ const PROJECT_CONTRIBUTIONS = [
   },
   {
     project: 'Electro',
-    role: 'Checkout & Payment Engineering',
-    detail: 'Implemented 15-minute Redis stock reservations, Razorpay signature verification, proportional coupon refunds, and GCP deployment.',
+    role: 'Solo Full-Stack · 360 Commits',
+    detail: 'Implemented atomic MongoDB 15-minute stock reservations + cron expiry, Razorpay HMAC verification, proportional item refunds, Redis caching, and PDF/Excel reports.',
     accent: 'text-emerald-300',
   },
   {

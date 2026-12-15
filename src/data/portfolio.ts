@@ -206,42 +206,42 @@ export const PROJECTS: ProjectItem[] = [
     badge: 'Full-Stack E-Commerce',
     badgeClasses: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300',
     accentClass: 'card-accent-emerald',
-    statusLabel: 'DEPLOYED · GCP',
+    statusLabel: 'LIVE',
     statusColor: 'text-emerald-400',
     isLivePulse: true,
-    tagline: 'Redis Stock Locks & Razorpay Refund Math',
+    tagline: 'Atomic Stock Locks & Proportional Refunds',
     taglineColor: 'text-emerald-400',
     plainSummary:
-      'An online electronics store platform built to prevent overselling during busy checkouts, verify online payments, and handle partial-order refunds accurately.',
+      'A solo-built electronics e-commerce storefront and admin operations platform (360 commits) handling multi-variant stock locks, Razorpay verification, item returns, and PDF/Excel reports.',
     description:
-      'Deployed e-commerce platform with 15-minute Redis stock reservations, Razorpay signature verification, proportional coupon refunds, and sales reports.',
+      'Express 5 / MongoDB / Redis / EJS storefront featuring atomic MongoDB 15-minute stock reservations with 1-minute node-cron expiry, Razorpay HMAC verification, proportional coupon/delivery refunds, and Socket.io stock sync.',
     roleSummary:
-      'Independently engineered the full-stack storefront, checkout reservation pipeline, Razorpay signature verification, return/refund calculation engine, and GCP deployment.',
+      'Solely built all 360 commits across the Express 5 MVC service architecture, two-phase MongoDB inventory lock + node-cron expiry job, Redis session/catalog cache, Razorpay payment/refund math, and Admin returns/analytics dashboard.',
     problemSolved:
-      'Concurrent shoppers buying limited-stock variants risked overselling, and partial returns on coupon-discounted orders caused inaccurate refund amounts.',
+      'Prevents overselling during async online payments and eliminates compounding coupon or delivery-fee drift across sequential partial order cancellations and returns.',
     businessImpact:
-      'Temporary inventory reservations reduce overselling risk during checkout, while automated proportional math guarantees exact refund and referral wallet credits.',
+      'Enforces a 15-minute payment/retry lock with automatic release, item-level restock vs. damaged inspection routing, and proportional Wallet/WalletTransaction credits with PDFKit/ExcelJS exports.',
     testingNotes: [
-      'Verified expired 15-minute Redis TTL keys automatically release reserved stock back to available inventory',
-      'Validated Razorpay HMAC signature mismatch rejection and partial-return proportional coupon deduction math',
+      'ESLint checks (eslint ., excluding EJS views) pass with 0 errors and Tailwind user/admin CSS builds compile cleanly',
+      'Automated unit tests are not yet added; stock reservation atomicity, expiry cron, Razorpay HMAC, and proportional refund logic are verified in service source code',
     ],
     architectureFlow: [
-      { title: 'Checkout UI', detail: 'Variant Cart', toneClass: 'text-cyan-300' },
-      { title: 'Express + Redis', detail: '15m TTL Stock Lock', toneClass: 'text-indigo-300' },
-      { title: 'Razorpay + Mongo', detail: 'HMAC + Refund Math', toneClass: 'text-emerald-300' },
+      { title: 'Checkout + Redis', detail: 'Buy-Now TTL Cart', toneClass: 'text-cyan-300' },
+      { title: 'MongoDB + Cron', detail: '15m Reserved Lock', toneClass: 'text-indigo-300' },
+      { title: 'Razorpay + Wallet', detail: 'HMAC + Refund Math', toneClass: 'text-emerald-300' },
     ],
     features: [
-      '15-minute Redis stock reservation lock across a multi-variant product catalog',
-      'Razorpay signature verification, proportional coupon refunds & referral wallet',
-      'Implemented return lifecycle & admin PDF/Excel sales reporting on GCP',
+      'Atomic MongoDB variants.$.reserved 15-min lock, 1-min node-cron release & Socket.io stockUpdated sync',
+      'Razorpay HMAC-SHA256 verification (auto-refund if expired) & proportional item coupon/delivery refunds',
+      'Redis Buy-Now session & pattern cache, Argon2/Google OAuth, Magic-Byte Cloudinary & PDFKit/ExcelJS reports',
     ],
     allHighlights: [
-      'Designed temporary 15-minute Redis-backed inventory reservations during checkout to reduce the risk of multiple customers purchasing the same available stock.',
-      'Integrated Razorpay payments with HMAC signature verification, proportional coupon-refund calculations on partial returns, a referral wallet system, and full return lifecycle management.',
-      'Built an admin operations dashboard with dynamic PDF and Excel sales report generation, deployed and live on Google Cloud Platform (GCP).',
+      'Implemented atomic MongoDB inventory reservation (variants.$.reserved <= stock - qty) with a 15-minute payment/retry window, a 1-minute node-cron expiry release job, and Socket.io stockUpdated broadcasts.',
+      'Integrated Razorpay HMAC-SHA256 signature verification, late/out-of-stock auto-refunds, proportional item refund calculations using immutable originalCouponDiscount and deliveryCharge, and referral wallet credits.',
+      'Added Redis caching (buynow:{userId} sessions, OTP rate limits, pattern-invalidated listings), Argon2/JWT + Google OAuth 2.0, magic-byte Cloudinary uploads, and an Admin returns/inspection workflow with PDFKit & ExcelJS reporting.',
     ],
     bulletColor: 'text-emerald-400',
-    techStack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Tailwind CSS', 'Razorpay', 'GCP'],
+    techStack: ['Node.js', 'Express 5', 'MongoDB', 'Redis', 'EJS', 'Razorpay', 'Socket.io', 'Tailwind CSS'],
     screenshot: {
       src: '/projects/electro.webp',
       alt: 'Electro live e-commerce storefront showing hero banner, navigation, and featured deals',
@@ -423,18 +423,18 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     problem:
       'Concurrent shoppers checking out limited-stock product variants risk overselling, and partial returns on coupon-discounted orders easily cause incorrect refunds.',
     approach:
-      'Added a 15-minute Redis-backed inventory reservation lock per checkout session, verified Razorpay HMAC signatures before order confirmation, and implemented proportional coupon-refund calculations.',
+      'Atomically incremented MongoDB variants.$.reserved with a 15-minute payment expiry cleared every minute by node-cron, enforced Razorpay HMAC-SHA256 verification with late-capture auto-refunds, and calculated proportional refunds using immutable originalCouponDiscount values.',
     outcome:
-      'Checkout reservations expire automatically if unpaid, payments are confirmed only after signature verification, and partial-return refunds + wallet credits calculate consistently.',
+      'Prevents concurrent over-reservation across payment attempts, auto-releases unpaid holds via cron + Socket.io, and keeps partial-return WalletTransaction credits mathematically consistent.',
     points: [
-      'Redis TTL lock reserves variant stock during active checkout windows',
-      'Razorpay HMAC signature verification guards order confirmation',
-      'Proportional coupon-refund math handles multi-item partial returns',
+      'Atomic MongoDB reserved counter + 1-min node-cron expiry & Socket.io sync',
+      'Razorpay HMAC-SHA256 verify + automatic refund on expired/out-of-stock capture',
+      'Proportional refund math using immutable originalCouponDiscount & deliveryCharge',
     ],
     flow: [
-      { title: 'Checkout', detail: 'Express + Redis TTL', toneClass: 'text-indigo-300' },
+      { title: 'Checkout + Cron', detail: '15m Reserved Lock', toneClass: 'text-indigo-300' },
       { title: 'Razorpay', detail: 'HMAC Verify', toneClass: 'text-purple-300' },
-      { title: 'MongoDB', detail: 'Orders & Refunds', toneClass: 'text-emerald-300' },
+      { title: 'MongoDB', detail: 'Stock & Refunds', toneClass: 'text-emerald-300' },
     ],
     accentClass: 'card-accent-blue',
     iconBoxClass: 'icon-box-indigo',
@@ -551,7 +551,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     num: '02',
     title: 'Architect',
     projectExample: 'Electro & QuickBite',
-    desc: 'Design normalized schemas, ACID transactions, and concurrency guards, including Electro’s 15-minute Redis stock lock and QuickBite’s default-deny RBAC.',
+    desc: 'Design normalized schemas, ACID transactions, and concurrency guards, including Electro’s atomic MongoDB stock reservation and QuickBite’s pg_advisory_xact_lock bookings.',
     icon: 'layers',
   },
   {
