@@ -16,7 +16,7 @@ export function Integrations() {
             Engineering <span className="gradient-heading">Highlights &amp; Case Studies</span>
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
-            Deep dives into payment integrity, client-side media optimization, multi-tenant RBAC, and automated messaging workflows.
+            How specific reliability, concurrency, security, and automation challenges were solved across each project.
           </p>
         </ScrollReveal>
 
@@ -57,20 +57,25 @@ export function Integrations() {
                   </ul>
                 </div>
 
-                <div className="p-3.5 sm:p-4 rounded-xl font-mono text-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-white/[0.03] border border-white/[0.07]">
-                  {study.flow.map((node, idx) => (
-                    <div key={node.title} className="contents">
-                      <div className="text-center flex-1 min-w-[70px]">
-                        <div className={`${node.toneClass} font-bold text-[11px] sm:text-xs`}>{node.title}</div>
-                        <div className="text-slate-500 text-[9px] sm:text-[10px]">{node.detail}</div>
+                <div className="p-3.5 sm:p-4 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+                  <div className="font-mono text-[9px] uppercase tracking-widest text-slate-500 mb-2 text-center">
+                    Illustrative System Flow
+                  </div>
+                  <div className="font-mono text-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                    {study.flow.map((node, idx) => (
+                      <div key={node.title} className="contents">
+                        <div className="text-center flex-1 min-w-[70px]">
+                          <div className={`${node.toneClass} font-bold text-[11px] sm:text-xs`}>{node.title}</div>
+                          <div className="text-slate-500 text-[9px] sm:text-[10px]">{node.detail}</div>
+                        </div>
+                        {idx < study.flow.length - 1 && (
+                          <span className="text-slate-500 text-sm sm:text-base" aria-hidden="true">
+                            &rarr;
+                          </span>
+                        )}
                       </div>
-                      {idx < study.flow.length - 1 && (
-                        <span className="text-slate-500 text-sm sm:text-base" aria-hidden="true">
-                          &rarr;
-                        </span>
-                      )}
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </SpotlightCard>
             </ScrollReveal>

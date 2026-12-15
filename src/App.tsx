@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { CustomCursor } from './components/CustomCursor';
@@ -8,11 +8,15 @@ import { Integrations } from './components/Integrations';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
-import { ThreeBackground } from './components/ThreeBackground';
 import { Workflow } from './components/Workflow';
+
+const ThreeBackground = lazy(() =>
+  import('./components/ThreeBackground').then((mod) => ({ default: mod.ThreeBackground })),
+);
 
 export function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [loadBackdrop, setLoadBackdrop] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -21,6 +25,24 @@ export function App() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => setLoadBackdrop(true), { timeout: 1500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+
+    const timer = setTimeout(() => setLoadBackdrop(true), 400);
+    return () => clearTimeout(timer);
   }, []);
 
   const scrollToTop = () => {
@@ -39,7 +61,11 @@ export function App() {
 
       <CustomCursor />
       <Navbar />
-      <ThreeBackground />
+      {loadBackdrop && (
+        <Suspense fallback={null}>
+          <ThreeBackground />
+        </Suspense>
+      )}
       <div className="ambient-mesh" aria-hidden="true" />
 
       <main id="main-content" className="relative z-10">

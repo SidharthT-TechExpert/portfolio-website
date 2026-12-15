@@ -10,6 +10,12 @@ export interface ContactResponse {
   errors?: string[];
 }
 
+export interface ArchitectureNode {
+  title: string;
+  detail: string;
+  toneClass: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -21,9 +27,14 @@ export interface ProjectItem {
   isLivePulse?: boolean;
   tagline: string;
   taglineColor: string;
+  plainSummary: string;
   description: string;
   roleSummary: string;
   problemSolved: string;
+  businessImpact: string;
+  testingNotes: string[];
+  architectureFlow?: ArchitectureNode[];
+  complianceNote?: string;
   features: string[];
   allHighlights: string[];
   bulletColor: string;
@@ -61,7 +72,7 @@ export interface EngineeringCaseStudy {
   subtitle: string;
   summary: string;
   points: string[];
-  flow: Array<{ title: string; detail: string; toneClass: string }>;
+  flow: ArchitectureNode[];
   accentClass: string;
   iconBoxClass: string;
   badgeStyle: { background: string; borderColor: string; color: string };

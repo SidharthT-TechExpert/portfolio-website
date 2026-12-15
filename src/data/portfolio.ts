@@ -9,15 +9,17 @@ import type {
 export const PROFILE = {
   name: 'Sidharth T',
   role: 'Full-Stack Developer',
-  subRole: 'MERN Stack · Node.js · NestJS · TypeScript',
+  subRole: 'MERN Stack | Node.js | NestJS | TypeScript',
+  focusLine: 'Backend engineering and API architecture focus',
   headlineRoles: [
     'Full-Stack Developer',
     'MERN Stack & NestJS Developer',
-    'Backend & API Architect',
-    'React & TypeScript Developer',
+    'Backend & API Developer',
   ],
+  heroPlainSummary:
+    'I build web applications that help businesses manage operations, automate workflows, process online payments, and run reliable backend systems.',
   heroBio:
-    'Full-Stack Developer focused on building practical web applications, reliable backend systems, REST APIs, and scalable application architectures.',
+    'Project-driven developer building practical React interfaces, Node.js & NestJS backends, and PostgreSQL/MongoDB/Redis architectures.',
   email: 'sidhartht900@gmail.com',
   phone: '+91 8848096746',
   location: 'Kannur, Kerala, India',
@@ -29,44 +31,71 @@ export const PROFILE = {
   resumeFileName: 'Sidharth_T_Resume.pdf',
 };
 
-export const FLAGSHIP_PROJECT = {
+export const FLAGSHIP_PROJECT: ProjectItem = {
   id: 'quickbite',
   title: 'QuickBite',
-  subtitle: 'Multi-Role Restaurant Management Platform',
   badge: 'FLAGSHIP · IN DEVELOPMENT',
-  status: 'IN DEVELOPMENT · PREVIEW AVAILABLE',
-  tagline: 'Multi-Role RBAC, PostgreSQL ACID Transactions & Real-Time Kitchen Operations',
+  badgeClasses: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
+  accentClass: 'card-accent-blue',
+  statusLabel: 'IN DEVELOPMENT · PREVIEW AVAILABLE',
+  statusColor: 'text-amber-300',
+  tagline: 'Multi-Role Restaurant Management Platform',
+  taglineColor: 'text-indigo-300',
+  plainSummary:
+    'A restaurant operations platform designed to help owners, outlet managers, and kitchen teams coordinate menus, table bookings, live orders, and billing.',
   description:
     'Designing and building a multi-role restaurant management platform supporting Admin, Owner, Outlet Manager, and Kitchen/Billing staff with default-deny NestJS guards, tenant-scoped RBAC, and normalized PostgreSQL/Prisma workflows.',
-  tiers: [
-    { icon: '🛡️', title: '1. Admin & RBAC', subtitle: 'Default-deny guards', highlight: false },
-    { icon: '⚡', title: '2. QuickBite Core', subtitle: 'NestJS & Prisma', highlight: true },
-    { icon: '🏨', title: '3. Owner & Outlet', subtitle: 'Menus & Calendars', highlight: false },
-    { icon: '👨‍🍳', title: '4. Kitchen/Billing', subtitle: 'KDS & Settlements', highlight: false },
+  roleSummary:
+    'Independently designing the multi-tenant domain model, NestJS authorization guards, PostgreSQL/Prisma transaction flows, and React client workflows.',
+  problemSolved:
+    'Restaurants juggling separate tools for bookings, floor tables, kitchen queues, and billing risk double-bookings and tenant data leaks across outlets.',
+  businessImpact:
+    'Keeps customer table reservations, outlet availability, kitchen preparation queues, and final settlements synchronized under one role-isolated system.',
+  testingNotes: [
+    'Jest security regression tests verifying default-deny NestJS guards reject cross-tenant access and unauthorized role mutations',
+    'Transaction edge-case checks for concurrent table-slot bookings and settlement rollback behavior',
   ],
-  implementedFeatures: [
+  architectureFlow: [
+    { title: 'React Clients', detail: '4 Role Portals', toneClass: 'text-cyan-300' },
+    { title: 'NestJS API', detail: 'Default-Deny RBAC', toneClass: 'text-indigo-300' },
+    { title: 'PostgreSQL + Prisma', detail: 'ACID + Redis TTL', toneClass: 'text-emerald-300' },
+  ],
+  features: [
     'Default-deny NestJS authorization guards & tenant-scoped multi-role RBAC',
-    'Normalized PostgreSQL/Prisma schemas for menus, availability calendars, and bookings',
-    'ACID-compliant billing & settlement flows paired with Redis cache invalidation',
+    'Normalized PostgreSQL/Prisma workflows for menus, availability calendars & bookings',
+    'ACID-compliant billing & settlements paired with Redis cache invalidation',
   ],
-  inProgressFeatures: [
-    'Real-time Kitchen Display System (KDS) and table-slot sync via WebSockets',
-    'Expanded Jest security regression test coverage across tenant boundaries',
+  allHighlights: [
+    'Implemented: Multi-role authorization supporting Admin, Owner, Outlet Manager, and Kitchen/Billing staff with default-deny NestJS guards and tenant-scoped RBAC.',
+    'Implemented: Normalized PostgreSQL/Prisma workflows for restaurant menus, availability calendars, bookings, billing, and settlements using ACID transactions and Redis cache invalidation.',
+    'In active development: Real-time Kitchen Display System (KDS) and table-slot synchronization via WebSockets.',
+    'In active development: Expanded Jest security regression tests across outlet and tenant boundaries.',
   ],
-  techStack: [
-    { label: 'React', classes: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-300' },
-    { label: 'TypeScript', classes: 'bg-sky-500/10 border-sky-500/20 text-sky-400' },
-    { label: 'NestJS', classes: 'bg-rose-500/10 border-rose-500/20 text-rose-300' },
-    { label: 'PostgreSQL', classes: 'bg-blue-500/10 border-blue-500/20 text-blue-300' },
-    { label: 'Prisma', classes: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-300' },
-    { label: 'Redis', classes: 'bg-red-500/10 border-red-500/20 text-red-300' },
-    { label: 'WebSockets', classes: 'bg-purple-500/10 border-purple-500/20 text-purple-300' },
-  ],
-  repoNote: 'Private Repository',
-  repoSubNote: 'Source available on request',
+  bulletColor: 'text-indigo-400',
+  techStack: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'WebSockets'],
+  privateRepoNote: 'Private Repository',
   demoUrl: 'https://qickbite.com',
   demoLabel: 'Preview Site',
+  delay: 0,
 };
+
+export const QUICKBITE_TIERS = [
+  { icon: '🛡️', title: '1. Admin & RBAC', subtitle: 'Default-deny guards', highlight: false },
+  { icon: '⚡', title: '2. QuickBite Core', subtitle: 'NestJS & Prisma', highlight: true },
+  { icon: '🏨', title: '3. Owner & Outlet', subtitle: 'Menus & Calendars', highlight: false },
+  { icon: '👨‍🍳', title: '4. Kitchen/Billing', subtitle: 'KDS & Settlements', highlight: false },
+];
+
+export const QUICKBITE_IMPLEMENTED = [
+  'Default-deny NestJS authorization guards & tenant-scoped multi-role RBAC',
+  'Normalized PostgreSQL/Prisma schemas for menus, availability calendars, and bookings',
+  'ACID-compliant billing & settlement flows paired with Redis cache invalidation',
+];
+
+export const QUICKBITE_IN_PROGRESS = [
+  'Real-time Kitchen Display System (KDS) and table-slot sync via WebSockets',
+  'Expanded Jest security regression test coverage across tenant boundaries',
+];
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -75,24 +104,37 @@ export const PROJECTS: ProjectItem[] = [
     badge: 'Team Project · Team Lead',
     badgeClasses: 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300',
     accentClass: 'card-accent-indigo',
-    statusLabel: 'TEAM PROJECT',
+    statusLabel: 'TEAM PROJECT · LIVE N/A',
     statusColor: 'text-indigo-300',
     isLivePulse: false,
     tagline: 'NestJS Modular Monolith & 3 Client Apps',
     taglineColor: 'text-indigo-400',
+    plainSummary:
+      'A logistics and fleet dispatch platform coordinating B2B freight orders, driver onboarding, trip verification, and payout calculations across three apps.',
     description:
       'Collaborative 5-member engineering project where I served as Team Lead and built core backend modules for an enterprise Transportation Management System.',
     roleSummary:
-      'Served as Team Lead for a 5-member team: coordinated API contracts across 3 client apps (Admin Portal, B2B Company Portal, Expo Driver App) and engineered core NestJS modules, wallets, payroll, and security.',
+      'As Team Lead for a 5-member team, I divided domain modules across engineers, aligned shared REST API contracts across the Admin Portal, B2B Company Portal, and Expo Driver Mobile App, and personally implemented core dispatch, KYC, wallet, payroll, and Argon2id/JWT security modules.',
     problemSolved:
-      'Unified multi-party B2B freight intake, driver KYC verification, trip closure, and automated revenue splits under a single modular monolith with strict tenant isolation.',
+      'Logistics operators needed a unified flow connecting B2B shipment requests, driver KYC verification, OTP trip completion, and dispute-free payout audits.',
+    businessImpact:
+      'Prevented payout disputes with immutable JSONB company/driver audit snapshots and automated revenue-split wallets.',
+    testingNotes: [
+      'Postman & integration checks validating B2B order state transitions, OTP trip closure rules, and dual-admin invoice verification',
+      'Auth boundary tests for 3-tier RBAC across web HttpOnly cookies and Expo SecureStore tokens',
+    ],
+    architectureFlow: [
+      { title: '3 Client Apps', detail: 'Admin · B2B · Expo', toneClass: 'text-cyan-300' },
+      { title: 'NestJS Monolith', detail: 'Dispatch · KYC · Auth', toneClass: 'text-indigo-300' },
+      { title: 'PostgreSQL + R2', detail: 'Neon + KYC Media', toneClass: 'text-emerald-300' },
+    ],
     features: [
       'B2B order intake, dispatch APIs, 5-step R2 KYC onboarding & OTP trip closure',
       'Automated revenue-split wallets, driver payroll & immutable JSONB audit snapshots',
       'Argon2id hashing, dual-mode JWT rotation (HttpOnly + SecureStore) & 3-tier RBAC',
     ],
     allHighlights: [
-      'Led a 5-member engineering team across a NestJS modular monolith, PostgreSQL (Neon), and 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App).',
+      'Led a 5-member engineering team: split backend/frontend ownership, reviewed PRs, and maintained consistent API contracts across 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App).',
       'Implemented B2B order intake and driver dispatch APIs, 5-step driver KYC onboarding with Cloudflare R2 presigned uploads, and OTP-verified trip closure flows.',
       'Engineered automated revenue-split wallets, driver payroll calculation, dual-admin invoice verification, and immutable JSONB company/driver audit snapshots.',
       'Implemented Argon2id password hashing, dual-mode JWT rotation (HttpOnly cookies for web + SecureStore for mobile), and strict 3-tier RBAC across tenant portals.',
@@ -114,12 +156,25 @@ export const PROJECTS: ProjectItem[] = [
     isLivePulse: true,
     tagline: 'WhatsApp Automation & Groq AI Practice',
     taglineColor: 'text-purple-400',
+    plainSummary:
+      'A daily speaking-practice app with automated WhatsApp prompts, video upload validation, and AI-assisted fluency feedback.',
     description:
-      'AI-powered spoken English coaching platform combining WhatsApp/Twilio daily prompts, hardened media uploads, Socket.io rooms, and Groq AI feedback.',
+      'AI-powered spoken English coaching platform combining WhatsApp/Twilio reminders, hardened media uploads, Socket.io rooms, and Groq AI feedback.',
     roleSummary:
-      'Designed and built the full-stack platform, focusing on memory-safe client-side frame extraction, upload security, WhatsApp automation, and JWT reuse detection.',
+      'Independently built and deployed the React dashboard, Node.js/Express backend, WhatsApp automation workflows, client-side frame sampler, and JWT rotation security.',
     problemSolved:
-      'Eliminated server-side video decoding memory spikes and unsafe media ingestion while automating daily practice streaks and AI coaching feedback.',
+      'Server-side video decoding caused high memory usage during concurrent submissions, while daily learner consistency dropped without automated reminders.',
+    businessImpact:
+      'Offloaded frame sampling to the browser to protect server stability and used WhatsApp prompts + streak tracking to keep learners engaged daily.',
+    testingNotes: [
+      'Verified magic-byte header checks reject renamed non-video files and SSRF URL filters block internal network targets',
+      'Tested JWT refresh-token rotation reuse detection revoking compromised token families',
+    ],
+    architectureFlow: [
+      { title: 'Browser + WA', detail: '16-Frame + Prompts', toneClass: 'text-cyan-300' },
+      { title: 'Node API', detail: 'Magic-Byte + JWT', toneClass: 'text-purple-300' },
+      { title: 'R2 + Groq + Redis', detail: 'Media · AI · Cache', toneClass: 'text-emerald-300' },
+    ],
     features: [
       'Client-side 16-frame extraction, magic-byte validation & SSRF-protected R2 uploads',
       'WhatsApp/Twilio daily prompt workflows, Socket.io rooms & Groq AI moderation',
@@ -136,8 +191,8 @@ export const PROJECTS: ProjectItem[] = [
     screenshot: {
       src: '/projects/speak-shine.png',
       alt: 'Speak & Shine AI Fluency Lab dashboard showing daily mission status and streak tracking',
-      width: 1919,
-      height: 971,
+      width: 1280,
+      height: 800,
     },
     githubUrl: 'https://github.com/SidharthT-TechExpert/Speak-Shine-',
     githubLabel: 'GitHub Repo',
@@ -157,24 +212,43 @@ export const PROJECTS: ProjectItem[] = [
     isLivePulse: true,
     tagline: 'Redis Stock Locks & Razorpay Refund Math',
     taglineColor: 'text-emerald-400',
+    plainSummary:
+      'An online electronics store platform built to prevent overselling during busy checkouts, verify online payments, and handle partial-order refunds accurately.',
     description:
-      'Production e-commerce platform with implemented concurrent stock protection, Razorpay signature verification, proportional coupon refunds, and sales reporting.',
+      'Deployed e-commerce platform with 15-minute Redis stock reservations, Razorpay signature verification, proportional coupon refunds, and sales reports.',
     roleSummary:
-      'Built the full-stack e-commerce engine, implementing concurrent checkout reservation locks, payment webhook/signature checks, and proportional refund logic.',
+      'Independently engineered the full-stack storefront, checkout reservation pipeline, Razorpay signature verification, return/refund calculation engine, and GCP deployment.',
     problemSolved:
-      'Prevented overselling during concurrent checkouts and eliminated manual refund calculation errors on partially returned coupon-discounted orders.',
+      'Concurrent shoppers buying limited-stock variants risked overselling, and partial returns on coupon-discounted orders caused inaccurate refund amounts.',
+    businessImpact:
+      'Temporary inventory reservations reduce overselling risk during checkout, while automated proportional math guarantees exact refund and referral wallet credits.',
+    testingNotes: [
+      'Verified expired 15-minute Redis TTL keys automatically release reserved stock back to available inventory',
+      'Validated Razorpay HMAC signature mismatch rejection and partial-return proportional coupon deduction math',
+    ],
+    architectureFlow: [
+      { title: 'Checkout UI', detail: 'Variant Cart', toneClass: 'text-cyan-300' },
+      { title: 'Express + Redis', detail: '15m TTL Stock Lock', toneClass: 'text-indigo-300' },
+      { title: 'Razorpay + Mongo', detail: 'HMAC + Refund Math', toneClass: 'text-emerald-300' },
+    ],
     features: [
       '15-minute Redis stock reservation lock across a multi-variant product catalog',
       'Razorpay signature verification, proportional coupon refunds & referral wallet',
       'Implemented return lifecycle & admin PDF/Excel sales reporting on GCP',
     ],
     allHighlights: [
-      'Prevented checkout overselling under concurrent traffic by implementing a 15-minute Redis-backed stock reservation lock across a multi-variant product catalog.',
-      'Integrated Razorpay payments with cryptographic signature verification, proportional coupon-refund calculations on partial returns, a referral wallet system, and full return lifecycle management.',
-      'Built an admin operations dashboard with dynamic PDF and Excel sales report generation, deployed on Google Cloud Platform (GCP).',
+      'Designed temporary 15-minute Redis-backed inventory reservations during checkout to reduce the risk of multiple customers purchasing the same available stock.',
+      'Integrated Razorpay payments with HMAC signature verification, proportional coupon-refund calculations on partial returns, a referral wallet system, and full return lifecycle management.',
+      'Built an admin operations dashboard with dynamic PDF and Excel sales report generation, deployed and live on Google Cloud Platform (GCP).',
     ],
     bulletColor: 'text-emerald-400',
     techStack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Tailwind CSS', 'Razorpay', 'GCP'],
+    screenshot: {
+      src: '/projects/electro.png',
+      alt: 'Electro live e-commerce storefront showing hero banner, navigation, and featured deals',
+      width: 1280,
+      height: 655,
+    },
     githubUrl: 'https://github.com/SidharthT-TechExpert/Electro.V2',
     githubLabel: 'GitHub Repo',
     demoUrl: 'https://electro.sidhartht.online',
@@ -186,8 +260,8 @@ export const PROJECTS: ProjectItem[] = [
 
 export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   {
-    id: 'doka',
-    title: 'Doka (Spotify Clone)',
+    id: 'doga',
+    title: 'Doga',
     badge: 'Music Streaming · API & Mobile',
     badgeClasses: 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300',
     accentClass: 'card-accent-cyan',
@@ -196,14 +270,23 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     isLivePulse: true,
     tagline: 'NestJS Byte-Range Audio Proxy & Expo Player',
     taglineColor: 'text-cyan-400',
+    plainSummary:
+      'A personal streaming architecture project built to explore byte-range audio seeking, playlist caching, and mobile audio playback.',
     description:
-      'Ad-free music streaming platform featuring a NestJS InnerTube deciphering proxy with HTTP 206 byte-range seeking and an Expo mobile player.',
+      'Music streaming platform (repo: Doka-) featuring a NestJS byte-range audio proxy, MongoDB track caching, Docker/Nginx deployment, and a React Native Expo player.',
     roleSummary:
-      'Built the NestJS streaming API, sandboxed VM deciphering layer, Docker/Nginx proxy, and React Native Expo client.',
+      'Built the NestJS streaming API, sandboxed Node VM deciphering module, Swagger OpenAPI docs, Docker/Nginx reverse proxy, and React Native Expo client.',
     problemSolved:
-      'Enabled instant audio seeking and ad-free playback across web and mobile with MongoDB playlist caching and synced lyrics.',
+      'Standard audio streams stall during seek operations without proper HTTP 206 Partial Content range handling and metadata caching.',
+    businessImpact:
+      'Enabled instant track seeking via byte-range headers and unified listening history across web and Expo mobile clients.',
+    testingNotes: [
+      'Verified HTTP 206 Partial Content range responses for seek offsets and Swagger OpenAPI endpoint schemas',
+    ],
+    complianceNote:
+      'Educational engineering project exploring HTTP 206 byte-range streaming and media caching architecture; not intended for commercial media redistribution.',
     features: [
-      'NestJS InnerTube backend with sandboxed Node VM & HTTP 206 byte-range audio proxy',
+      'NestJS streaming backend with sandboxed Node VM & HTTP 206 byte-range audio proxy',
       'MongoDB track/playlist caching, Swagger OpenAPI docs & Docker/Nginx reverse proxy',
       'React Native (expo-av) player with Zustand state management & synced lyrics',
     ],
@@ -215,7 +298,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     techStack: ['TypeScript', 'NestJS', 'MongoDB', 'React Native (Expo)', 'Zustand', 'Swagger', 'Docker', 'Nginx'],
     screenshot: {
       src: '/projects/doka.png',
-      alt: 'Doka ad-free music streaming web player showing playlists, mixes, and audio controls',
+      alt: 'Doga music streaming web player showing playlists, mixes, and playback controls',
       width: 1280,
       height: 800,
     },
@@ -237,12 +320,19 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     isLivePulse: true,
     tagline: 'Real-Time Role-Based Attendance Web App',
     taglineColor: 'text-amber-400',
+    plainSummary:
+      'A classroom attendance tool that lets instructors record batches, sync attendance logs in real time, and export session reports.',
     description:
       'Full-stack Node.js/Express and Firebase web application enabling real-time student attendance tracking with role-based access control.',
     roleSummary:
-      'Built the Express/Firebase backend, role-based views, and Vercel production deployment.',
+      'Built the Express/Firebase backend, role-based access views, and Vercel production deployment.',
     problemSolved:
-      'Streamlined batch-wise student attendance recording and session reporting with real-time database updates.',
+      'Replaced manual spreadsheet attendance logs with real-time batch sync and instant session output generation.',
+    businessImpact:
+      'Speeds up daily roll-call tracking across batches with clean role separation.',
+    testingNotes: [
+      'Verified role-based view restrictions and live Firebase batch synchronization on Vercel',
+    ],
     features: [
       'Real-time student attendance tracking with role-based access control',
       'Real-time Firebase synchronization and responsive Bootstrap views',
@@ -326,19 +416,19 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     badge: 'PAYMENT ENGINEERING',
     projectRef: 'Electro',
     projectAnchor: 'projects',
-    title: 'Razorpay Verification, Refunds & Stock Locks',
-    subtitle: 'Concurrency & Financial Accuracy',
+    title: 'Checkout Concurrency, Razorpay & Refunds',
+    subtitle: 'Preventing Overselling & Refund Drift',
     summary:
-      'Engineered concurrent checkout protection and automated financial reconciliation in Electro so coupon-discounted partial returns never miscalculate refunds or oversell stock.',
+      'Designed temporary 15-minute inventory locks during checkout and automated proportional coupon-refund math in Electro so partial returns stay financially exact.',
     points: [
-      '15-minute Redis-backed inventory reservation lock per checkout session',
-      'HMAC signature verification before confirming order and wallet state',
-      'Proportional coupon-refund calculations across multi-item return flows',
+      'Redis TTL lock reserves variant stock during active checkout windows',
+      'HMAC signature verification guards order confirmation & wallet credits',
+      'Proportional coupon-refund math handles multi-item partial returns',
     ],
     flow: [
-      { title: 'Redis Lock', detail: '15m TTL Hold', toneClass: 'text-indigo-300' },
+      { title: 'Checkout', detail: 'Redis 15m TTL', toneClass: 'text-indigo-300' },
       { title: 'Razorpay', detail: 'HMAC Verify', toneClass: 'text-purple-300' },
-      { title: 'Order / Refund', detail: 'Proportional Math', toneClass: 'text-emerald-300' },
+      { title: 'MongoDB', detail: 'Orders & Refunds', toneClass: 'text-emerald-300' },
     ],
     accentClass: 'card-accent-blue',
     iconBoxClass: 'icon-box-indigo',
@@ -353,14 +443,14 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     badge: 'MEDIA PROCESSING',
     projectRef: 'Speak & Shine',
     projectAnchor: 'projects',
-    title: 'Client Frame Extraction & Hardened R2 Uploads',
+    title: 'Browser Frame Sampling & Hardened R2 Uploads',
     subtitle: 'Memory Safety & SSRF Defense',
     summary:
-      'Moved video frame sampling to the browser and gated every media upload behind magic-byte validation, SSRF protection, and direct Cloudflare R2 presigned URLs.',
+      'Extracted 16 video frames client-side before upload and enforced magic-byte validation, SSRF URL guards, and Cloudflare R2 presigned uploads on the backend.',
     points: [
-      'Client-side 16-frame extraction avoids heavy server-side video decoding',
-      'Magic-byte inspection + SSRF-aware fetches block spoofed or internal URLs',
-      'Direct Cloudflare R2 presigned uploads offload binary traffic from Node.js',
+      'Client-side 16-frame extraction avoids decoding full videos on Node.js',
+      'Magic-byte inspection + SSRF guards block spoofed or internal fetches',
+      'Direct Cloudflare R2 presigned uploads keep binary payloads off the API',
     ],
     flow: [
       { title: 'Browser', detail: '16-Frame Sample', toneClass: 'text-cyan-300' },
@@ -383,11 +473,11 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     title: 'NestJS Modular Monolith, RBAC & ACID Workflows',
     subtitle: 'Tenant Isolation & Token Security',
     summary:
-      'Structured multi-role enterprise and SaaS backends using NestJS default-deny guards, PostgreSQL/Prisma transactions, Redis invalidation, and Argon2id + rotating JWTs.',
+      'Structured multi-role backends using default-deny NestJS guards, PostgreSQL/Prisma ACID transactions, Redis invalidation, and Argon2id + rotating JWTs.',
     points: [
-      'Default-deny NestJS guards enforcing tenant-scoped and 3/4-tier RBAC',
-      'ACID PostgreSQL/Prisma workflows with Redis cache invalidation & audit snapshots',
-      'Dual-mode JWT access/refresh rotation (HttpOnly cookies + SecureStore)',
+      'Default-deny NestJS guards enforce tenant-scoped and 3/4-tier RBAC',
+      'ACID PostgreSQL/Prisma workflows with immutable JSONB audit snapshots',
+      'Dual-mode JWT refresh rotation (HttpOnly cookies + Expo SecureStore)',
     ],
     flow: [
       { title: 'RBAC Guard', detail: 'Default-Deny', toneClass: 'text-indigo-300' },
@@ -408,16 +498,16 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     projectRef: 'Speak & Shine & Portfolio',
     projectAnchor: 'contact',
     title: 'WhatsApp / Twilio Prompts & Serverless SMTP',
-    subtitle: 'Reliable Messaging Pipelines',
+    subtitle: 'Automated Messaging Pipelines',
     summary:
-      'Automated recurring user engagement with WhatsApp/Twilio workflows in Speak & Shine and built this portfolio’s rate-limited Vercel Serverless Gmail SMTP flow.',
+      'Built scheduled WhatsApp/Twilio speaking reminders in Speak & Shine and this portfolio’s rate-limited Vercel serverless Gmail SMTP contact workflow.',
     points: [
-      'Scheduled WhatsApp daily prompts, video reminders & automated follow-ups',
-      'Vercel serverless /api/contact handler with input sanitization & rate limits',
+      'Scheduled WhatsApp daily prompts, reminders & automated follow-ups',
+      'Vercel serverless /api/contact handler with validation & IP rate limits',
       'Nodemailer Gmail SMTP delivery with automatic sender confirmation email',
     ],
     flow: [
-      { title: 'Trigger', detail: 'Cron / Form', toneClass: 'text-purple-300' },
+      { title: 'Trigger', detail: 'Schedule / Form', toneClass: 'text-purple-300' },
       { title: 'Serverless', detail: 'Validate & Rate', toneClass: 'text-indigo-300' },
       { title: 'Delivered', detail: 'WhatsApp / SMTP', toneClass: 'text-emerald-300' },
     ],
@@ -436,7 +526,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     num: '01',
     title: 'Understand',
     projectExample: 'QuickBite & HireD TMS',
-    desc: 'Map domain rules, role boundaries, and failure modes first — such as tenant isolation in QuickBite and 3-portal dispatch handoffs in HireD.',
+    desc: 'Clarify domain workflows, role boundaries, and edge cases first — such as outlet isolation in QuickBite and 3-portal dispatch handoffs in HireD.',
     icon: '🎯',
   },
   {
@@ -449,15 +539,15 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     num: '03',
     title: 'Build',
-    projectExample: 'Speak & Shine & Doka',
-    desc: 'Implement React/Expo clients alongside hardened NestJS/Express APIs — from client-side frame extraction in Speak & Shine to HTTP 206 proxies in Doka.',
+    projectExample: 'Speak & Shine & Doga',
+    desc: 'Develop React/Expo interfaces alongside hardened NestJS/Express APIs — from client-side frame sampling in Speak & Shine to HTTP 206 proxies in Doga.',
     icon: '⚙️',
   },
   {
     num: '04',
     title: 'Deploy',
     projectExample: 'GCP, Railway & Vercel',
-    desc: 'Ship with reverse-proxy security headers, environment isolation, and storage separation across GCP, Railway, Vercel, Docker/Nginx, and Cloudflare R2.',
+    desc: 'Deploy with reverse-proxy security headers, environment isolation, and storage separation across GCP, Railway, Vercel, Docker/Nginx, and Cloudflare R2.',
     icon: '🚀',
   },
 ];

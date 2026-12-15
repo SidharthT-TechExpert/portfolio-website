@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { PROFILE } from '../data/portfolio';
 import { HERO_GLOW_STYLES, scrollToSection } from '../hooks/usePortfolioEffects';
-import { MagneticButton, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
+import { GitHubIcon, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
 
 type TerminalTab = 'profile' | 'stack' | 'quickbite';
 
@@ -49,6 +49,11 @@ export function Hero() {
     return () => clearTimeout(timeoutId);
   }, []);
 
+  const handleScrollLink = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    scrollToSection(targetId);
+  };
+
   return (
     <section
       id="hero"
@@ -69,7 +74,7 @@ export function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
-          {/* LEFT: Identity, Positioning & CTAs */}
+          {/* LEFT: Identity, Plain-English Value & Recruiter CTAs */}
           <div className="flex flex-col items-start w-full">
             <ScrollReveal delay={0}>
               <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-5 sm:mb-7 relative overflow-hidden bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 max-w-full">
@@ -81,13 +86,13 @@ export function Hero() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={60}>
+            <ScrollReveal delay={40}>
               <h1 className="font-heading text-4xl sm:text-6xl lg:text-[4.25rem] font-black text-white tracking-tight leading-[1.08] mb-3 sm:mb-4 glow-text">
                 Hi, I&apos;m <span className="gradient-heading block sm:inline">{PROFILE.name}</span>
               </h1>
             </ScrollReveal>
 
-            <ScrollReveal delay={120}>
+            <ScrollReveal delay={80}>
               <div className="mb-4 sm:mb-5 space-y-1.5">
                 <div className="min-h-[2rem] sm:min-h-[2.5rem] flex items-center gap-2 text-lg sm:text-2xl font-mono text-slate-200 font-semibold">
                   <span className="text-indigo-400 font-bold" aria-hidden="true">
@@ -99,23 +104,28 @@ export function Hero() {
                     aria-hidden="true"
                   />
                 </div>
-                <p className="font-mono text-xs sm:text-sm text-slate-400 tracking-wide">{PROFILE.subRole}</p>
+                <p className="font-mono text-xs sm:text-sm text-slate-400 tracking-wide">
+                  {PROFILE.subRole} &middot; {PROFILE.focusLine}
+                </p>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={160}>
-              <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-xl mb-7 sm:mb-9">
-                {PROFILE.heroBio}
-              </p>
+            <ScrollReveal delay={120}>
+              <div className="space-y-2 max-w-xl mb-7 sm:mb-8">
+                <p className="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
+                  {PROFILE.heroPlainSummary}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{PROFILE.heroBio}</p>
+              </div>
             </ScrollReveal>
 
-            {/* Primary Recruiter CTAs */}
-            <ScrollReveal delay={200} className="w-full">
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full mb-10 sm:mb-12">
-                <MagneticButton
-                  type="button"
-                  onClick={() => scrollToSection('projects')}
-                  strength={14}
+            {/* Primary Recruiter CTAs (Semantic Anchors) */}
+            <ScrollReveal delay={160} className="w-full">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full mb-5">
+                <MagneticLink
+                  href="#projects"
+                  onClick={(e) => handleScrollLink(e, 'projects')}
+                  strength={12}
                   className="btn-primary group justify-center"
                 >
                   <span className="relative z-10">View Featured Projects</span>
@@ -129,12 +139,12 @@ export function Hero() {
                   >
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
-                </MagneticButton>
+                </MagneticLink>
 
                 <MagneticLink
                   href={PROFILE.resumeUrl}
                   download={PROFILE.resumeFileName}
-                  strength={14}
+                  strength={12}
                   className="btn-secondary justify-center border-indigo-400/35 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-100"
                 >
                   <svg
@@ -152,19 +162,43 @@ export function Hero() {
                   <span>Download Resume</span>
                 </MagneticLink>
 
-                <MagneticButton
-                  type="button"
-                  onClick={() => scrollToSection('contact')}
-                  strength={14}
+                <MagneticLink
+                  href="#contact"
+                  onClick={(e) => handleScrollLink(e, 'contact')}
+                  strength={12}
                   className="btn-secondary justify-center"
                 >
                   Let&apos;s Connect
-                </MagneticButton>
+                </MagneticLink>
+              </div>
+
+              {/* Direct Recruiter Profile Links */}
+              <div className="flex flex-wrap items-center gap-3 mb-9 text-xs font-mono">
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white hover:border-indigo-400/40 transition-colors"
+                >
+                  <span className="text-sky-400 font-bold" aria-hidden="true">
+                    in
+                  </span>
+                  <span>LinkedIn Profile</span>
+                </a>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white hover:border-indigo-400/40 transition-colors"
+                >
+                  <GitHubIcon className="w-3.5 h-3.5 text-slate-300" />
+                  <span>GitHub</span>
+                </a>
               </div>
             </ScrollReveal>
 
             {/* Snapshot Cards */}
-            <ScrollReveal delay={240} className="w-full">
+            <ScrollReveal delay={200} className="w-full">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full pt-6 border-t border-white/[0.07]">
                 <SpotlightCard className="stat-card p-3 sm:p-4">
                   <div className="font-mono text-[10px] text-indigo-400 font-semibold uppercase tracking-widest mb-1">
@@ -174,7 +208,7 @@ export function Hero() {
                 </SpotlightCard>
                 <SpotlightCard className="stat-card p-3 sm:p-4">
                   <div className="font-mono text-[10px] text-cyan-400 font-semibold uppercase tracking-widest mb-1">
-                    Specialization
+                    Focus Area
                   </div>
                   <div className="text-slate-100 font-bold text-xs sm:text-sm font-heading">Backend &amp; APIs</div>
                 </SpotlightCard>
@@ -195,7 +229,7 @@ export function Hero() {
           </div>
 
           {/* RIGHT: Interactive Multi-Tab Terminal & Verifiable Metrics */}
-          <ScrollReveal delay={140} className="flex flex-col gap-4 w-full">
+          <ScrollReveal delay={120} className="flex flex-col gap-4 w-full">
             <SpotlightCard
               className="glass-card overflow-hidden relative shadow-2xl"
               style={{
@@ -252,7 +286,7 @@ export function Hero() {
                       {'  '}<span className="code-prop">name</span>:        <span className="code-string">&quot;{PROFILE.name}&quot;</span>,{'\n'}
                       {'  '}<span className="code-prop">role</span>:        <span className="code-string">&quot;{PROFILE.role}&quot;</span>,{'\n'}
                       {'  '}<span className="code-prop">focus</span>:       <span className="code-string">&quot;MERN, NestJS &amp; API Architecture&quot;</span>,{'\n'}
-                      {'  '}<span className="code-prop">building</span>:    <span className="code-string">&quot;QuickBite (Multi-Role SaaS)&quot;</span>,{'\n'}
+                      {'  '}<span className="code-prop">building</span>:    <span className="code-string">&quot;QuickBite (In Development)&quot;</span>,{'\n'}
                       {'  '}<span className="code-prop">location</span>:    <span className="code-string">&quot;Kannur, India · Remote Ready&quot;</span>,{'\n'}
                       {'  '}<span className="code-prop">email</span>:       <span className="code-string">&quot;{PROFILE.email}&quot;</span>{'\n'}
                       {'}'};
@@ -306,7 +340,7 @@ export function Hero() {
               <SpotlightCard className="glass-card p-3 sm:p-4 text-center border-indigo-500/20">
                 <div className="font-heading text-lg sm:text-2xl font-black text-white mb-0.5">6</div>
                 <div className="font-mono text-[9px] sm:text-[10px] text-indigo-300 uppercase tracking-wider">
-                  Built Projects
+                  Featured Projects
                 </div>
               </SpotlightCard>
               <SpotlightCard className="glass-card p-3 sm:p-4 text-center border-purple-500/20">
@@ -326,18 +360,18 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <button
-        type="button"
-        onClick={() => scrollToSection('about')}
+      {/* Semantic Anchor Scroll Indicator */}
+      <a
+        href="#about"
+        onClick={(e) => handleScrollLink(e, 'about')}
         aria-label="Scroll to about section"
-        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-opacity cursor-pointer group"
+        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-opacity group"
       >
         <span className="font-mono text-[10px] text-slate-400 tracking-widest">SCROLL</span>
         <div className="w-5 h-8 rounded-full border border-slate-500/50 flex items-start justify-center pt-1.5 group-hover:border-indigo-500/60 transition-colors">
           <div className="w-1 h-2 rounded-full bg-indigo-400 motion-safe:animate-bounce" />
         </div>
-      </button>
+      </a>
     </section>
   );
 }

@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ADDITIONAL_PROJECTS, FLAGSHIP_PROJECT, PROJECTS } from '../data/portfolio';
+import {
+  ADDITIONAL_PROJECTS,
+  FLAGSHIP_PROJECT,
+  PROJECTS,
+  QUICKBITE_IMPLEMENTED,
+  QUICKBITE_IN_PROGRESS,
+  QUICKBITE_TIERS,
+} from '../data/portfolio';
 import type { ProjectItem } from '../types/portfolio';
 import { ExternalArrowIcon, GitHubIcon, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
 
@@ -37,7 +44,7 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close project details"
+            aria-label={`Close ${project.title} details`}
             className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center flex-shrink-0"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
@@ -59,16 +66,43 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
             </div>
           )}
 
+          {project.architectureFlow && (
+            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h4 className="font-mono text-[10px] uppercase tracking-widest text-indigo-300 font-semibold">
+                  System Architecture Overview
+                </h4>
+                <span className="font-mono text-[10px] text-slate-500">Illustrative flow</span>
+              </div>
+              <div className="font-mono text-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                {project.architectureFlow.map((node, idx) => (
+                  <div key={node.title} className="contents">
+                    <div className="text-center flex-1 min-w-[85px] p-2 rounded-lg bg-black/30 border border-white/[0.06]">
+                      <div className={`${node.toneClass} font-bold text-xs`}>{node.title}</div>
+                      <div className="text-slate-400 text-[10px] mt-0.5">{node.detail}</div>
+                    </div>
+                    {idx < project.architectureFlow!.length - 1 && (
+                      <span className="text-slate-500 text-sm" aria-hidden="true">
+                        &rarr;
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div>
             <h4 className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold mb-1.5">
-              Problem &amp; Context
+              What It Solves
             </h4>
-            <p className="text-sm text-slate-300 leading-relaxed">{project.problemSolved}</p>
+            <p className="text-sm text-slate-200 leading-relaxed mb-2">{project.plainSummary}</p>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{project.businessImpact}</p>
           </div>
 
           <div>
             <h4 className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold mb-1.5">
-              My Engineering Contribution
+              My Engineering Ownership
             </h4>
             <p className="text-sm text-slate-300 leading-relaxed">{project.roleSummary}</p>
           </div>
@@ -88,6 +122,30 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
               ))}
             </ul>
           </div>
+
+          {project.testingNotes.length > 0 && (
+            <div>
+              <h4 className="font-mono text-[11px] uppercase tracking-widest text-emerald-300 font-semibold mb-2">
+                Verification &amp; Edge-Case Testing
+              </h4>
+              <ul className="space-y-1.5 text-xs text-slate-300">
+                {project.testingNotes.map((note) => (
+                  <li key={note} className="flex items-start gap-2">
+                    <span className="text-emerald-400 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.complianceNote && (
+            <p className="text-xs text-slate-400 bg-white/[0.03] border border-white/[0.07] rounded-lg p-3 leading-relaxed">
+              {project.complianceNote}
+            </p>
+          )}
 
           <div>
             <h4 className="font-mono text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-2">
@@ -120,7 +178,7 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
             </MagneticLink>
           ) : (
             <span className="flex-1 min-w-[140px] inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-mono text-slate-400 bg-white/[0.03] border border-white/[0.08]">
-              {project.privateRepoNote ?? 'Private Repository'}
+              {project.privateRepoNote ?? 'Private Repository'} &middot; Source available on request
             </span>
           )}
           {project.demoUrl && (
@@ -158,7 +216,7 @@ function ProjectCard({
         <div className={compact ? 'p-5' : 'p-5 sm:p-6'}>
           <div className="flex items-center justify-between gap-2 mb-3.5">
             <span
-              className={`text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full border truncate max-w-[70%] ${project.badgeClasses}`}
+              className={`text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full border truncate max-w-[66%] ${project.badgeClasses}`}
             >
               {project.badge}
             </span>
@@ -174,7 +232,7 @@ function ProjectCard({
             </span>
           </div>
 
-          {project.screenshot && (
+          {project.screenshot ? (
             <div className="mb-4 rounded-xl overflow-hidden border border-white/[0.08] bg-black/40 aspect-[16/10]">
               <img
                 src={project.screenshot.src}
@@ -185,13 +243,36 @@ function ProjectCard({
                 className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
               />
             </div>
+          ) : (
+            project.architectureFlow && (
+              <div className="mb-4 p-3 rounded-xl bg-white/[0.025] border border-white/[0.07]">
+                <div className="font-mono text-[9px] uppercase tracking-widest text-slate-400 mb-2">
+                  Illustrative Architecture
+                </div>
+                <div className="font-mono text-[10px] flex items-center justify-between gap-1.5">
+                  {project.architectureFlow.map((node, idx) => (
+                    <div key={node.title} className="contents">
+                      <div className="text-center flex-1 p-1.5 rounded-lg bg-black/30 border border-white/[0.06] min-w-0">
+                        <div className={`${node.toneClass} font-bold truncate`}>{node.title}</div>
+                        <div className="text-slate-500 text-[9px] truncate">{node.detail}</div>
+                      </div>
+                      {idx < project.architectureFlow!.length - 1 && (
+                        <span className="text-slate-600 flex-shrink-0" aria-hidden="true">
+                          &rarr;
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
           )}
 
           <h3 className={`font-heading font-black text-white mb-1 ${compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'}`}>
             {project.title}
           </h3>
-          <p className={`text-xs font-mono mb-3 ${project.taglineColor}`}>{project.tagline}</p>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">{project.description}</p>
+          <p className={`text-xs font-mono mb-2.5 ${project.taglineColor}`}>{project.tagline}</p>
+          <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-3.5">{project.plainSummary}</p>
 
           <ul className="space-y-1.5 text-xs text-slate-300 mb-4">
             {project.features.slice(0, compact ? 2 : 3).map((feat) => (
@@ -246,6 +327,7 @@ function ProjectCard({
           <button
             type="button"
             onClick={() => onSelect(project)}
+            aria-label={`View ${project.title} details`}
             className="inline-flex items-center justify-center py-2 px-3 rounded-xl text-xs font-mono font-semibold text-indigo-300 hover:text-white bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 transition-all"
           >
             Details
@@ -268,7 +350,7 @@ export function Projects() {
             Featured <span className="gradient-heading">Projects &amp; Systems</span>
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
-            Full-stack platforms, multi-role backend systems, AI-assisted workflows, and payment pipelines &mdash; with verified repositories and live previews.
+            Explore selected projects with source repositories and live previews where available.
           </p>
         </ScrollReveal>
 
@@ -287,7 +369,7 @@ export function Projects() {
                     {FLAGSHIP_PROJECT.badge}
                   </span>
                   <span className="text-xs font-mono text-slate-400">
-                    {FLAGSHIP_PROJECT.repoNote} &middot; {FLAGSHIP_PROJECT.repoSubNote}
+                    {FLAGSHIP_PROJECT.privateRepoNote} &middot; Source available on request
                   </span>
                 </div>
 
@@ -298,7 +380,7 @@ export function Projects() {
                       style={{ boxShadow: '0 0 8px #f59e0b' }}
                       aria-hidden="true"
                     />
-                    {FLAGSHIP_PROJECT.status}
+                    {FLAGSHIP_PROJECT.statusLabel}
                   </span>
                 </div>
               </div>
@@ -307,17 +389,17 @@ export function Projects() {
                 <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
                   <h3 className="font-heading text-2xl sm:text-4xl font-black text-white">
                     {FLAGSHIP_PROJECT.title} &mdash;{' '}
-                    <span className="gradient-heading-blue">{FLAGSHIP_PROJECT.subtitle}</span>
+                    <span className="gradient-heading-blue">{FLAGSHIP_PROJECT.tagline}</span>
                   </h3>
-                  <p className="font-mono text-xs sm:text-sm text-indigo-300 font-semibold">
-                    {FLAGSHIP_PROJECT.tagline}
+                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-medium">
+                    {FLAGSHIP_PROJECT.plainSummary}
                   </p>
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                     {FLAGSHIP_PROJECT.description}
                   </p>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 pt-2">
-                    {FLAGSHIP_PROJECT.tiers.map((tier) => (
+                    {QUICKBITE_TIERS.map((tier) => (
                       <div
                         key={tier.title}
                         className={`p-2 sm:p-2.5 rounded-xl text-center ${
@@ -355,7 +437,7 @@ export function Projects() {
                       Implemented Core
                     </div>
                     <ul className="space-y-1.5 text-xs text-slate-300">
-                      {FLAGSHIP_PROJECT.implementedFeatures.map((cap) => (
+                      {QUICKBITE_IMPLEMENTED.map((cap) => (
                         <li key={cap} className="flex items-start gap-2">
                           <span className="text-emerald-400 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">
                             ✓
@@ -371,7 +453,7 @@ export function Projects() {
                       In Active Development
                     </div>
                     <ul className="space-y-1.5 text-xs text-slate-400">
-                      {FLAGSHIP_PROJECT.inProgressFeatures.map((cap) => (
+                      {QUICKBITE_IN_PROGRESS.map((cap) => (
                         <li key={cap} className="flex items-start gap-2">
                           <span className="text-amber-400 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">
                             &bull;
@@ -388,33 +470,43 @@ export function Projects() {
                 <div className="flex flex-wrap gap-1.5">
                   {FLAGSHIP_PROJECT.techStack.map((tech) => (
                     <span
-                      key={tech.label}
-                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-semibold border ${tech.classes}`}
+                      key={tech}
+                      className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-semibold border bg-indigo-500/10 border-indigo-500/20 text-indigo-200"
                     >
-                      {tech.label}
+                      {tech}
                     </span>
                   ))}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
                   <span className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-mono font-semibold text-slate-400 bg-white/[0.03] border border-white/[0.08]">
-                    {FLAGSHIP_PROJECT.repoNote}
+                    {FLAGSHIP_PROJECT.privateRepoNote}
                   </span>
-                  <MagneticLink
-                    href={FLAGSHIP_PROJECT.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    strength={10}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white transition-all shadow-md"
-                    style={{
-                      background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-                      border: '1px solid rgba(255,255,255,0.18)',
-                      boxShadow: '0 0 20px rgba(99,102,241,0.4)',
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(FLAGSHIP_PROJECT)}
+                    aria-label="View QuickBite details"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-mono font-semibold text-indigo-300 hover:text-white bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 transition-all"
                   >
-                    <span>{FLAGSHIP_PROJECT.demoLabel}</span>
-                    <ExternalArrowIcon />
-                  </MagneticLink>
+                    Details
+                  </button>
+                  {FLAGSHIP_PROJECT.demoUrl && (
+                    <MagneticLink
+                      href={FLAGSHIP_PROJECT.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      strength={10}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white transition-all shadow-md"
+                      style={{
+                        background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+                        border: '1px solid rgba(255,255,255,0.18)',
+                        boxShadow: '0 0 20px rgba(99,102,241,0.4)',
+                      }}
+                    >
+                      <span>{FLAGSHIP_PROJECT.demoLabel}</span>
+                      <ExternalArrowIcon />
+                    </MagneticLink>
+                  )}
                 </div>
               </div>
             </div>
@@ -428,10 +520,10 @@ export function Projects() {
           ))}
         </div>
 
-        {/* 3. ADDITIONAL PROJECTS (Lower Visual Prominence) */}
+        {/* 3. ADDITIONAL PROJECTS */}
         <ScrollReveal delay={60} className="mt-12 sm:mt-14 mb-6 text-center">
           <span className="badge-tag">ADDITIONAL PROJECTS</span>
-          <p className="text-xs text-slate-400 mt-2">Supporting full-stack builds with verified code and live deployments</p>
+          <p className="text-xs text-slate-400 mt-2">Supporting full-stack builds with source code and live demos</p>
         </ScrollReveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {ADDITIONAL_PROJECTS.map((project) => (
