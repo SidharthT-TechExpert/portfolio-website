@@ -11,8 +11,8 @@ const PROJECT_CONTRIBUTIONS = [
   },
   {
     project: 'Speak & Shine',
-    role: 'Full-Stack & Media Security',
-    detail: 'Built client-side frame extraction, magic-byte/SSRF upload guards, WhatsApp prompts, Redis rate limiting, and JWT reuse detection.',
+    role: 'Lead Architect · 1,299 Commits',
+    detail: 'Built the Express 5 async video queue, 12-frame Canvas extractor, R2 Range magic-byte + SSRF guards, Baileys WhatsApp crons, and 60s JWT refresh-grace revocation.',
     accent: 'text-purple-300',
   },
   {

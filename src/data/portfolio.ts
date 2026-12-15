@@ -153,40 +153,40 @@ export const PROJECTS: ProjectItem[] = [
     statusLabel: 'LIVE',
     statusColor: 'text-emerald-400',
     isLivePulse: true,
-    tagline: 'WhatsApp Automation & Groq AI Practice',
+    tagline: 'Baileys WhatsApp & Groq AI Fluency Lab',
     taglineColor: 'text-purple-400',
     plainSummary:
-      'A daily speaking-practice app with automated WhatsApp prompts, video upload validation, and AI-assisted fluency feedback.',
+      'A daily English speaking platform with automated Baileys WhatsApp group prompts, browser frame extraction, LiveKit trainer sessions, and Groq AI speech feedback.',
     description:
-      'AI-powered spoken English coaching platform combining WhatsApp/Twilio reminders, hardened media uploads, Socket.io rooms, and Groq AI feedback.',
+      'Lead-architected AI fluency lab (1,299 of 1,503 commits) combining Express 5 async video queues, Groq Whisper/Llama Vision analysis, LiveKit video rooms, Baileys WhatsApp automation, Razorpay billing, and MCP/OpenAPI 3.1 tooling.',
     roleSummary:
-      'Independently built and deployed the React dashboard, Node.js/Express backend, WhatsApp automation workflows, client-side frame sampler, and JWT rotation security.',
+      'As Lead Full-Stack Architect (1,299 of 1,503 commits across 6 contributors), I built the Express 5 API, async videoQueue pipeline, 12-frame Canvas extractor, 60s JWT refresh-grace & reuse revocation, Cloudflare R2 presigned/Range verification, Razorpay webhooks, Baileys WhatsApp scheduler, and Docker/Nginx deployment.',
     problemSolved:
-      'Server-side video decoding caused high memory usage during concurrent submissions, while daily learner consistency dropped without automated reminders.',
+      'Replaced manual trainer review of daily student speaking clips with an automated AI scoring pipeline, browser-side frame extraction, and WhatsApp group reminders.',
     businessImpact:
-      'Offloaded frame sampling to the browser to protect server stability and used WhatsApp prompts + streak tracking to keep learners engaged daily.',
+      'Automates daily IST prompt publishing, multi-category rubric scoring, streak freeze shields, Razorpay wallet billing, and WhatsApp group posters across cohorts.',
     testingNotes: [
-      'Verified magic-byte header checks reject renamed non-video files and SSRF URL filters block internal network targets',
-      'Tested JWT refresh-token rotation reuse detection revoking compromised token families',
+      'Vitest suite: 23/23 files (189/189 tests passing) covering speech scoring rubrics, atomic streak milestones, payment HMAC logic, and 60s JWT refresh-grace/reuse revocation (mocked Mongoose/APIs)',
+      'Daily-reset standalone tests: 12/12 passing; React/Vite production build compiles 979 modules cleanly',
     ],
     architectureFlow: [
-      { title: 'Browser + WA', detail: '16-Frame + Prompts', toneClass: 'text-cyan-300' },
-      { title: 'Node API', detail: 'Magic-Byte + JWT', toneClass: 'text-purple-300' },
-      { title: 'R2 + Groq + Redis', detail: 'Media · AI · Cache', toneClass: 'text-emerald-300' },
+      { title: 'Browser + WA', detail: '12-Frame + Baileys', toneClass: 'text-cyan-300' },
+      { title: 'Express 5 API', detail: 'R2 Range + JWT Grace', toneClass: 'text-purple-300' },
+      { title: 'Groq + LiveKit', detail: 'Queue · AI · Redis', toneClass: 'text-emerald-300' },
     ],
     features: [
-      'Client-side 16-frame extraction, magic-byte validation & SSRF-protected R2 uploads',
-      'WhatsApp/Twilio daily prompt workflows, Socket.io rooms & Groq AI moderation',
-      'JWT access/refresh rotation with reuse detection, 4-role RBAC & Helmet CSP/HSTS',
+      '12-frame Canvas extraction, MediaPipe/RNNoise capture, R2 Range magic-byte checks & confirm SSRF guard',
+      'Baileys WhatsApp IST cron prompts, Socket.io chat, LiveKit rooms & Groq Whisper/Llama scoring',
+      'Argon2 + JWT 60s refresh grace with reuse revocation, 5-role RBAC & Razorpay HMAC webhooks',
     ],
     allHighlights: [
-      'Integrated WhatsApp/Twilio automation workflows for daily speaking prompts, video submission reminders, and automated user follow-ups.',
-      'Engineered client-side 16-frame video extraction to avoid heavy server-side decoding, paired with magic-byte video validation, SSRF-protected media fetches, and Cloudflare R2 presigned uploads.',
-      'Integrated real-time Socket.io rooms, Redis-backed rate limiting and 7-day scan caching, and Groq Vision/Whisper/Llama AI moderation and fluency feedback.',
-      'Secured all endpoints with JWT access/refresh rotation with reuse detection, 4-role RBAC, and strict Helmet CSP/HSTS headers behind reverse-proxy trust on Railway.',
+      'Built Baileys WhatsApp group automation and IST cron scheduling for daily prompts, streak catch-up resets, and automated 18h/24h R2 media cleanup.',
+      'Engineered client-side 12-frame extraction with SHA-256 perceptual hashing, R2 confirm SSRF hostname/path enforcement, and file-type magic-byte validation on R2 Range reads and Multer uploads.',
+      'Orchestrated concurrent videoQueue processing (15 workers), single-pass ffmpeg volumedetect audio extraction, Redis securityCache hits bypassing full video downloads, Groq Whisper/Llama Vision scoring, and LiveKit sessions.',
+      'Secured endpoints with Argon2id (timing-attack dummy hash), 60s refresh-token rotation grace preventing concurrent false-positive logouts while revoking post-60s reuse, plus Razorpay constant-time HMAC webhooks.',
     ],
     bulletColor: 'text-purple-400',
-    techStack: ['Node.js', 'React', 'MongoDB', 'Redis', 'Socket.io', 'WhatsApp / Twilio', 'Groq AI', 'Cloudflare R2'],
+    techStack: ['Node.js 22', 'Express 5', 'React 18', 'MongoDB', 'Redis', 'Groq AI', 'Cloudflare R2', 'LiveKit'],
     screenshot: {
       src: '/projects/speak-shine.webp',
       alt: 'Speak & Shine AI Fluency Lab dashboard showing daily mission status and streak tracking',
@@ -451,17 +451,17 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     problem:
       'Uploading full videos through the Node.js server for frame extraction caused memory pressure, while unvalidated media fetches exposed SSRF and spoofed-file risks.',
     approach:
-      'Extracted 16 video frames client-side in the browser, enforced magic-byte validation and SSRF URL filtering on the API, and switched binary uploads to direct Cloudflare R2 presigned URLs.',
+      'Extracted 12 frames client-side via Canvas with perceptual SHA-256 hashing, enforced R2 Range (8 KiB) magic-byte validation and confirm-URL SSRF allowlisting, and uploaded directly via presigned R2 URLs.',
     outcome:
-      'Offloaded heavy video decoding and file transfer away from the Node.js process while blocking spoofed uploads and internal-network fetch targets.',
+      'Skips full server video downloads on cached safe hits via direct R2 audio streaming while deleting spoofed files and non-R2 confirm targets.',
     points: [
-      'Client-side 16-frame extraction avoids decoding full videos on Node.js',
-      'Magic-byte inspection + SSRF guards block spoofed or internal fetches',
-      'Direct Cloudflare R2 presigned uploads keep binary payloads off the API',
+      'Client-side 12-frame Canvas extraction avoids full server frame decoding',
+      'file-type magic-byte inspection on R2 Range reads + confirm URL SSRF allowlist',
+      'Direct Cloudflare R2 presigned PUT + streaming proxy keep API lean',
     ],
     flow: [
-      { title: 'Browser', detail: '16-Frame Sample', toneClass: 'text-cyan-300' },
-      { title: 'API Guard', detail: 'Magic-Byte + SSRF', toneClass: 'text-indigo-300' },
+      { title: 'Browser', detail: '12-Frame Sample', toneClass: 'text-cyan-300' },
+      { title: 'API Guard', detail: 'Range + SSRF', toneClass: 'text-indigo-300' },
       { title: 'Cloudflare R2', detail: 'Presigned Put', toneClass: 'text-emerald-300' },
     ],
     accentClass: 'card-accent-cyan',
@@ -508,12 +508,12 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     badge: 'COMMUNICATION AUTOMATION',
     projectRef: 'Speak & Shine & Portfolio',
     projectAnchor: 'contact',
-    title: 'WhatsApp / Twilio Prompts & Serverless SMTP',
+    title: 'Baileys WhatsApp Prompts & Serverless SMTP',
     subtitle: 'Automated Messaging Pipelines',
     problem:
       'Daily speaking learners drop off without timely reminders, and static portfolios still need reliable email delivery without running an always-on backend server.',
     approach:
-      'Built scheduled WhatsApp/Twilio prompt and follow-up jobs in Speak & Shine, plus a rate-limited Vercel serverless /api/contact endpoint using Nodemailer Gmail SMTP.',
+      'Built scheduled Baileys WhatsApp prompt/poster crons with MongoDB auth flush in Speak & Shine, plus a rate-limited Vercel serverless /api/contact endpoint using Nodemailer Gmail SMTP.',
     outcome:
       'Learners receive automated daily prompts and submission reminders, and portfolio inquiries validate, rate-limit, and deliver directly with confirmation replies.',
     points: [
