@@ -45,7 +45,7 @@ export function Hero() {
       timeoutId = setTimeout(tick, delay);
     };
 
-    timeoutId = setTimeout(tick, 1800);
+    timeoutId = setTimeout(tick, 2800);
     return () => clearTimeout(timeoutId);
   }, []);
 
@@ -77,11 +77,8 @@ export function Hero() {
           {/* LEFT: Identity, Plain-English Value & Recruiter CTAs */}
           <div className="flex flex-col items-start w-full">
             <ScrollReveal immediate>
-              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-5 sm:mb-7 relative overflow-hidden bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 max-w-full">
-                <span className="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
-                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-                </span>
+              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold mb-5 sm:mb-7 relative overflow-hidden bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 max-w-full">
+                <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400 flex-shrink-0" aria-hidden="true" />
                 <span className="truncate">{PROFILE.availability} &middot; Building QuickBite</span>
               </div>
             </ScrollReveal>
@@ -100,7 +97,7 @@ export function Hero() {
                   </span>
                   <span className="text-indigo-300">{displayedRole}</span>
                   <span
-                    className="w-2 sm:w-2.5 h-5 sm:h-6 bg-indigo-400 inline-block motion-safe:animate-pulse rounded-sm"
+                    className="w-2 sm:w-2.5 h-5 sm:h-6 bg-indigo-400 inline-block rounded-sm"
                     aria-hidden="true"
                   />
                 </div>
@@ -178,7 +175,7 @@ export function Hero() {
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white hover:border-indigo-400/40 transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 text-slate-200 hover:text-white hover:border-indigo-400/40 transition-colors"
                 >
                   <span className="text-sky-400 font-bold" aria-hidden="true">
                     in
@@ -189,7 +186,7 @@ export function Hero() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white hover:border-indigo-400/40 transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 text-slate-200 hover:text-white hover:border-indigo-400/40 transition-colors"
                 >
                   <GitHubIcon className="w-3.5 h-3.5 text-slate-300" />
                   <span>GitHub</span>
@@ -201,25 +198,25 @@ export function Hero() {
             <ScrollReveal immediate className="w-full">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full pt-6 border-t border-white/[0.07]">
                 <SpotlightCard className="stat-card p-3 sm:p-4">
-                  <div className="font-mono text-[10px] text-indigo-400 font-semibold uppercase tracking-widest mb-1">
+                  <div className="font-mono text-[11px] text-indigo-300 font-semibold uppercase tracking-widest mb-1">
                     Primary Role
                   </div>
                   <div className="text-slate-100 font-bold text-xs sm:text-sm font-heading">Full-Stack Dev</div>
                 </SpotlightCard>
                 <SpotlightCard className="stat-card p-3 sm:p-4">
-                  <div className="font-mono text-[10px] text-cyan-400 font-semibold uppercase tracking-widest mb-1">
+                  <div className="font-mono text-[11px] text-cyan-300 font-semibold uppercase tracking-widest mb-1">
                     Focus Area
                   </div>
                   <div className="text-slate-100 font-bold text-xs sm:text-sm font-heading">Backend &amp; APIs</div>
                 </SpotlightCard>
                 <SpotlightCard className="stat-card p-3 sm:p-4">
-                  <div className="font-mono text-[10px] text-purple-400 font-semibold uppercase tracking-widest mb-1">
+                  <div className="font-mono text-[11px] text-purple-300 font-semibold uppercase tracking-widest mb-1">
                     Core Stack
                   </div>
                   <div className="text-slate-100 font-bold text-xs sm:text-sm font-heading">MERN · NestJS</div>
                 </SpotlightCard>
                 <SpotlightCard className="stat-card p-3 sm:p-4">
-                  <div className="font-mono text-[10px] text-emerald-400 font-semibold uppercase tracking-widest mb-1">
+                  <div className="font-mono text-[11px] text-emerald-300 font-semibold uppercase tracking-widest mb-1">
                     Availability
                   </div>
                   <div className="font-bold text-xs sm:text-sm text-emerald-300 font-heading">Remote Ready</div>
@@ -244,7 +241,7 @@ export function Hero() {
                   <span className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-emerald-500/80" />
                 </div>
 
-                <div className="flex items-center gap-1" role="tablist" aria-label="Developer profile tabs">
+                <div className="flex items-center gap-1.5" role="tablist" aria-label="Developer profile tabs">
                   {(['profile', 'stack', 'quickbite'] as TerminalTab[]).map((tab) => {
                     const labels: Record<TerminalTab, string> = {
                       profile: 'profile.ts',
@@ -261,10 +258,10 @@ export function Hero() {
                         aria-selected={isActive}
                         aria-controls={`hero-panel-${tab}`}
                         onClick={() => setActiveTab(tab)}
-                        className={`px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-mono transition-all ${
+                        className={`px-2.5 py-1.5 min-h-[36px] rounded-md text-[11px] font-mono border transition-colors ${
                           isActive
-                            ? 'bg-indigo-500/20 text-indigo-200 font-semibold border border-indigo-500/40'
-                            : 'text-slate-400 hover:text-slate-200'
+                            ? 'bg-indigo-500/20 text-indigo-200 font-semibold border-indigo-500/40'
+                            : 'text-slate-300 hover:text-white border-transparent'
                         }`}
                       >
                         {labels[tab]}
@@ -273,7 +270,7 @@ export function Hero() {
                   })}
                 </div>
 
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 hidden sm:inline">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hidden sm:inline">
                   &#9679; ready
                 </span>
               </div>
@@ -322,9 +319,9 @@ export function Hero() {
                 )}
               </div>
 
-              <div className="px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between border-t border-white/[0.06] bg-indigo-500/[0.07]">
-                <span className="font-mono text-[11px] sm:text-xs text-indigo-300">&gt; Open to Full-Stack &amp; Backend roles_</span>
-                <span className="font-mono text-[11px] sm:text-xs text-emerald-400 flex items-center gap-1.5">
+              <div className="px-4 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] bg-indigo-500/[0.07]">
+                <span className="font-mono text-xs text-indigo-300">&gt; Open to Full-Stack &amp; Backend roles_</span>
+                <span className="font-mono text-xs text-emerald-300 flex items-center gap-1.5">
                   <span
                     className="w-1.5 h-1.5 rounded-full bg-emerald-400"
                     style={{ boxShadow: '0 0 6px #34d399' }}
@@ -338,20 +335,20 @@ export function Hero() {
             {/* Substantiated Metrics Row */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               <SpotlightCard className="glass-card p-3 sm:p-4 text-center border-indigo-500/20">
-                <div className="font-heading text-lg sm:text-2xl font-black text-white mb-0.5">6</div>
-                <div className="font-mono text-[9px] sm:text-[10px] text-indigo-300 uppercase tracking-wider">
+                <div className="font-heading text-lg sm:text-2xl font-black text-white tabular-nums mb-0.5">6</div>
+                <div className="font-mono text-[11px] text-indigo-300 uppercase tracking-wider">
                   Featured Projects
                 </div>
               </SpotlightCard>
               <SpotlightCard className="glass-card p-3 sm:p-4 text-center border-purple-500/20">
-                <div className="font-heading text-lg sm:text-2xl font-black text-white mb-0.5">5-Dev</div>
-                <div className="font-mono text-[9px] sm:text-[10px] text-purple-300 uppercase tracking-wider">
+                <div className="font-heading text-lg sm:text-2xl font-black text-white tabular-nums mb-0.5">5-Dev</div>
+                <div className="font-mono text-[11px] text-purple-300 uppercase tracking-wider">
                   Team Lead (HireD)
                 </div>
               </SpotlightCard>
               <SpotlightCard className="glass-card p-3 sm:p-4 text-center border-emerald-500/20">
                 <div className="font-heading text-lg sm:text-2xl font-black text-emerald-300 mb-0.5">Remote</div>
-                <div className="font-mono text-[9px] sm:text-[10px] text-emerald-400 uppercase tracking-wider">
+                <div className="font-mono text-[11px] text-emerald-300 uppercase tracking-wider">
                   Available Now
                 </div>
               </SpotlightCard>
@@ -365,11 +362,20 @@ export function Hero() {
         href="#about"
         onClick={(e) => handleScrollLink(e, 'about')}
         aria-label="Scroll to about section"
-        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-opacity group"
+        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1 opacity-70 hover:opacity-100 transition-opacity group"
       >
-        <span className="font-mono text-[10px] text-slate-400 tracking-widest">SCROLL</span>
-        <div className="w-5 h-8 rounded-full border border-slate-500/50 flex items-start justify-center pt-1.5 group-hover:border-indigo-500/60 transition-colors">
-          <div className="w-1 h-2 rounded-full bg-indigo-400 motion-safe:animate-bounce" />
+        <span className="font-mono text-[11px] text-slate-300 tracking-widest">SCROLL</span>
+        <div className="w-5 h-8 rounded-full border border-slate-500/50 flex items-center justify-center group-hover:border-indigo-400/70 transition-colors">
+          <svg
+            className="w-3 h-3 text-indigo-300 group-hover:translate-y-0.5 transition-transform"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14M7 14l5 5 5-5" />
+          </svg>
         </div>
       </a>
     </section>

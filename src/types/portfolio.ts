@@ -54,9 +54,24 @@ export interface ProjectItem {
   delay: number;
 }
 
+export type PortfolioIconName =
+  | 'shield'
+  | 'bolt'
+  | 'building'
+  | 'utensils'
+  | 'atom'
+  | 'server'
+  | 'database'
+  | 'credit-card'
+  | 'rocket'
+  | 'compass'
+  | 'layers'
+  | 'cog'
+  | 'mail';
+
 export interface SkillCategory {
   title: string;
-  icon: string;
+  icon: PortfolioIconName;
   accentClass: string;
   iconBoxClass: string;
   pillClasses: string;
@@ -85,7 +100,7 @@ export interface WorkflowStep {
   title: string;
   projectExample: string;
   desc: string;
-  icon: string;
+  icon: PortfolioIconName;
 }
 
 export interface SocialLink {

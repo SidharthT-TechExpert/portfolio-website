@@ -45,7 +45,7 @@ export function App() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-indigo-600 focus:text-white focus:font-semibold focus:shadow-lg"
+        className="fixed top-4 left-4 z-[120] px-4 py-2.5 rounded-lg bg-indigo-600 text-white font-semibold shadow-lg -translate-y-24 opacity-0 pointer-events-none focus:translate-y-0 focus:opacity-100 focus:pointer-events-auto transition-transform duration-150"
       >
         Skip to main content
       </a>

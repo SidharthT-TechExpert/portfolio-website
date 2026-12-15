@@ -1,5 +1,6 @@
 import type {
   EngineeringCaseStudy,
+  PortfolioIconName,
   ProjectItem,
   SkillCategory,
   SocialLink,
@@ -79,11 +80,11 @@ export const FLAGSHIP_PROJECT: ProjectItem = {
   delay: 0,
 };
 
-export const QUICKBITE_TIERS = [
-  { icon: '🛡️', title: '1. Admin & RBAC', subtitle: 'Default-deny guards', highlight: false },
-  { icon: '⚡', title: '2. QuickBite Core', subtitle: 'NestJS & Prisma', highlight: true },
-  { icon: '🏨', title: '3. Owner & Outlet', subtitle: 'Menus & Calendars', highlight: false },
-  { icon: '👨‍🍳', title: '4. Kitchen/Billing', subtitle: 'KDS & Settlements', highlight: false },
+export const QUICKBITE_TIERS: { icon: PortfolioIconName; title: string; subtitle: string; highlight: boolean }[] = [
+  { icon: 'shield', title: '1. Admin & RBAC', subtitle: 'Default-deny guards', highlight: false },
+  { icon: 'bolt', title: '2. QuickBite Core', subtitle: 'NestJS & Prisma', highlight: true },
+  { icon: 'building', title: '3. Owner & Outlet', subtitle: 'Menus & Calendars', highlight: false },
+  { icon: 'utensils', title: '4. Kitchen/Billing', subtitle: 'KDS & Settlements', highlight: false },
 ];
 
 export const QUICKBITE_IMPLEMENTED = [
@@ -362,7 +363,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: 'Frontend & Mobile',
-    icon: '⚛️',
+    icon: 'atom',
     accentClass: 'card-accent-cyan',
     iconBoxClass: 'icon-box-cyan',
     pillClasses: 'bg-sky-500/[0.08] border border-sky-500/20 text-sky-300 hover:bg-sky-500/20 hover:border-sky-400/40',
@@ -370,7 +371,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Backend & APIs',
-    icon: '🟢',
+    icon: 'server',
     accentClass: 'card-accent-emerald',
     iconBoxClass: 'icon-box-emerald',
     pillClasses: 'bg-emerald-500/[0.08] border border-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400/40',
@@ -378,7 +379,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Databases & ORM',
-    icon: '🗄️',
+    icon: 'database',
     accentClass: 'card-accent-purple',
     iconBoxClass: 'icon-box-purple',
     pillClasses: 'bg-purple-500/[0.08] border border-purple-500/20 text-purple-300 hover:bg-purple-500/20 hover:border-purple-400/40',
@@ -386,7 +387,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Security & Authentication',
-    icon: '🛡️',
+    icon: 'shield',
     accentClass: 'card-accent-indigo',
     iconBoxClass: 'icon-box-indigo',
     pillClasses: 'bg-indigo-500/[0.08] border border-indigo-500/20 text-indigo-300 hover:bg-indigo-500/20 hover:border-indigo-400/40',
@@ -394,7 +395,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Integrations & Payments',
-    icon: '💳',
+    icon: 'credit-card',
     accentClass: 'card-accent-blue',
     iconBoxClass: 'icon-box-blue',
     pillClasses: 'bg-blue-500/[0.08] border border-blue-500/20 text-blue-300 hover:bg-blue-500/20 hover:border-blue-400/40',
@@ -402,7 +403,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Cloud & Tooling',
-    icon: '🚀',
+    icon: 'rocket',
     accentClass: 'card-accent-amber',
     iconBoxClass: 'icon-box-amber',
     pillClasses: 'bg-amber-500/[0.08] border border-amber-500/20 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400/40',
@@ -543,28 +544,28 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     title: 'Understand',
     projectExample: 'QuickBite & HireD TMS',
     desc: 'Clarify domain workflows, role boundaries, and edge cases first, such as outlet isolation in QuickBite and 3-portal dispatch handoffs in HireD.',
-    icon: '🎯',
+    icon: 'compass',
   },
   {
     num: '02',
     title: 'Architect',
     projectExample: 'Electro & QuickBite',
     desc: 'Design normalized schemas, ACID transactions, and concurrency guards, including Electro’s 15-minute Redis stock lock and QuickBite’s default-deny RBAC.',
-    icon: '📐',
+    icon: 'layers',
   },
   {
     num: '03',
     title: 'Build',
     projectExample: 'Speak & Shine & Doga',
     desc: 'Develop React/Expo interfaces alongside hardened NestJS/Express APIs, from client-side frame sampling in Speak & Shine to HTTP 206 proxies in Doga.',
-    icon: '⚙️',
+    icon: 'cog',
   },
   {
     num: '04',
     title: 'Deploy',
     projectExample: 'GCP, Railway & Vercel',
     desc: 'Deploy with reverse-proxy security headers, environment isolation, and storage separation across GCP, Railway, Vercel, Docker/Nginx, and Cloudflare R2.',
-    icon: '🚀',
+    icon: 'rocket',
   },
 ];
 

@@ -1,5 +1,6 @@
 import type { ReactNode, CSSProperties, AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 import { useMagnetic, useScrollAnimate, useSpotlight } from '../../hooks/usePortfolioEffects';
+import type { PortfolioIconName } from '../../types/portfolio';
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -91,4 +92,115 @@ export function ExternalArrowIcon({ className = 'w-3 h-3' }: { className?: strin
       <path d="M7 17L17 7M7 7h10v10" />
     </svg>
   );
+}
+
+export function PortfolioIcon({ name, className = 'w-5 h-5' }: { name: PortfolioIconName; className?: string }) {
+  const props = {
+    className,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.75',
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true as const,
+  };
+
+  switch (name) {
+    case 'shield':
+      return (
+        <svg {...props}>
+          <path d="M12 3l7 3v5c0 4.5-3 8.4-7 9.9-4-1.5-7-5.4-7-9.9V6l7-3z" />
+          <path d="M9.5 12l1.8 1.8 3.5-3.8" />
+        </svg>
+      );
+    case 'bolt':
+      return (
+        <svg {...props}>
+          <path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z" />
+        </svg>
+      );
+    case 'building':
+      return (
+        <svg {...props}>
+          <path d="M4 21h16" />
+          <path d="M6 21V5a1 1 0 011-1h10a1 1 0 011 1v16" />
+          <path d="M9.5 8h1M13.5 8h1M9.5 12h1M13.5 12h1M10 21v-4h4v4" />
+        </svg>
+      );
+    case 'utensils':
+      return (
+        <svg {...props}>
+          <path d="M4 3v7a3 3 0 003 3v8M7 3v7M16 3v18M16 3a4 4 0 014 4v3a3 3 0 01-3 3h-1" />
+        </svg>
+      );
+    case 'atom':
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M8 20h8M12 16v4" />
+        </svg>
+      );
+    case 'server':
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="6" rx="1.5" />
+          <rect x="3" y="14" width="18" height="6" rx="1.5" />
+          <circle cx="7" cy="7" r="0.8" fill="currentColor" />
+          <circle cx="7" cy="17" r="0.8" fill="currentColor" />
+        </svg>
+      );
+    case 'database':
+      return (
+        <svg {...props}>
+          <ellipse cx="12" cy="6" rx="8" ry="3" />
+          <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
+          <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+        </svg>
+      );
+    case 'credit-card':
+      return (
+        <svg {...props}>
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+          <path d="M2.5 10h19M7 15h4" />
+        </svg>
+      );
+    case 'rocket':
+      return (
+        <svg {...props}>
+          <path d="M5 17h14M7 13l4.5-7L17 13H7z" />
+          <path d="M12 6V3" />
+        </svg>
+      );
+    case 'compass':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+        </svg>
+      );
+    case 'layers':
+      return (
+        <svg {...props}>
+          <polygon points="12 3 3 8 12 13 21 8 12 3" />
+          <polyline points="3 12.5 12 17.5 21 12.5" />
+          <polyline points="3 16.5 12 21.5 21 16.5" />
+        </svg>
+      );
+    case 'cog':
+      return (
+        <svg {...props}>
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+          <line x1="14" y1="4" x2="10" y2="20" />
+        </svg>
+      );
+    case 'mail':
+      return (
+        <svg {...props}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <polyline points="3 7 12 13 21 7" />
+        </svg>
+      );
+  }
 }

@@ -344,7 +344,7 @@
   top: 1.35rem;
   transform: translateY(-50%);
   font-size: 0.8rem;
-  color: #64748b;
+  color: #94a3b8;
   font-family: 'JetBrains Mono', monospace;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
@@ -384,7 +384,7 @@
 .input-group textarea:not(:placeholder-shown) + label {
   top: 0.4rem;
   transform: none;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   color: #a5b4fc;
   letter-spacing: 0.05em;
 }
@@ -513,12 +513,23 @@
   html {
     scroll-behavior: auto !important;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .gradient-heading,
+  .gradient-heading-blue,
+  .badge-tag::after,
+  .animate-slide-down {
+    animation: none !important;
+  }
+  .spotlight-card,
+  .glass-card,
+  .stat-card,
+  .btn-primary,
+  .btn-secondary,
+  a,
+  button,
+  input,
+  textarea {
+    transition-property: opacity, background-color, border-color, color, box-shadow !important;
+    transition-duration: 150ms !important;
   }
   .custom-cursor-dot,
   .custom-cursor-ring {

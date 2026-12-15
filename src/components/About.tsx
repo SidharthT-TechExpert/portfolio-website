@@ -145,7 +145,7 @@ export function About() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-indigo-300 font-semibold">
+                  <div className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold">
                     Education &middot; 2023
                   </div>
                   <div className="font-heading text-sm font-bold text-white mt-0.5">

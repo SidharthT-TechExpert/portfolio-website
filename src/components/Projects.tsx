@@ -8,7 +8,14 @@ import {
   QUICKBITE_TIERS,
 } from '../data/portfolio';
 import type { ProjectItem } from '../types/portfolio';
-import { ExternalArrowIcon, GitHubIcon, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
+import {
+  ExternalArrowIcon,
+  GitHubIcon,
+  MagneticLink,
+  PortfolioIcon,
+  ScrollReveal,
+  SpotlightCard,
+} from './ui/Effects';
 
 function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClose: () => void }) {
   const modalRef = useRef<HTMLDivElement | null>(null);
@@ -97,22 +104,22 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
           )}
 
           {project.architectureFlow && (
-            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+            <div className="pt-4 border-t border-white/[0.07]">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <h4 className="font-mono text-[10px] uppercase tracking-widest text-indigo-300 font-semibold">
+                <h4 className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold">
                   System Architecture Overview
                 </h4>
-                <span className="font-mono text-[10px] text-slate-500">Illustrative flow</span>
+                <span className="font-mono text-[11px] text-slate-400">Illustrative flow</span>
               </div>
               <div className="font-mono text-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
                 {project.architectureFlow.map((node, idx) => (
                   <div key={node.title} className="contents">
-                    <div className="text-center flex-1 min-w-[85px] p-2 rounded-lg bg-black/30 border border-white/[0.06]">
+                    <div className="text-center flex-1 min-w-[85px] py-1.5">
                       <div className={`${node.toneClass} font-bold text-xs`}>{node.title}</div>
-                      <div className="text-slate-400 text-[10px] mt-0.5">{node.detail}</div>
+                      <div className="text-slate-400 text-[11px] mt-0.5">{node.detail}</div>
                     </div>
                     {idx < project.architectureFlow!.length - 1 && (
-                      <span className="text-slate-500 text-sm" aria-hidden="true">
+                      <span className="text-slate-400 text-sm" aria-hidden="true">
                         &rarr;
                       </span>
                     )}
@@ -244,17 +251,16 @@ function ProjectCard({
     <ScrollReveal delay={project.delay} className="flex w-full">
       <SpotlightCard className={`glass-card ${project.accentClass} flex flex-col justify-between overflow-hidden w-full`}>
         <div className={compact ? 'p-5' : 'p-5 sm:p-6'}>
-          <div className="flex items-center justify-between gap-2 mb-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <span
-              className={`text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full border truncate max-w-[66%] ${project.badgeClasses}`}
+              className={`text-xs font-mono font-semibold px-2.5 py-1 rounded-full border ${project.badgeClasses}`}
             >
               {project.badge}
             </span>
-            <span className={`flex items-center gap-1.5 text-[10px] font-mono font-semibold flex-shrink-0 ${project.statusColor}`}>
+            <span className={`flex items-center gap-1.5 text-[11px] font-mono font-semibold flex-shrink-0 ${project.statusColor}`}>
               {project.isLivePulse && (
                 <span
-                  className="w-1.5 h-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse"
-                  style={{ boxShadow: '0 0 6px #34d399' }}
+                  className="w-2 h-2 rounded-full bg-emerald-400"
                   aria-hidden="true"
                 />
               )}
@@ -275,19 +281,19 @@ function ProjectCard({
             </div>
           ) : (
             project.architectureFlow && (
-              <div className="mb-4 p-3 rounded-xl bg-white/[0.025] border border-white/[0.07]">
-                <div className="font-mono text-[9px] uppercase tracking-widest text-slate-400 mb-2">
+              <div className="mb-4 pt-3.5 pb-1 border-t border-white/[0.07]">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-2">
                   Illustrative Architecture
                 </div>
-                <div className="font-mono text-[10px] flex items-center justify-between gap-1.5">
+                <div className="font-mono text-xs flex items-center justify-between gap-1.5">
                   {project.architectureFlow.map((node, idx) => (
                     <div key={node.title} className="contents">
-                      <div className="text-center flex-1 p-1.5 rounded-lg bg-black/30 border border-white/[0.06] min-w-0">
+                      <div className="text-center flex-1 min-w-0">
                         <div className={`${node.toneClass} font-bold truncate`}>{node.title}</div>
-                        <div className="text-slate-500 text-[9px] truncate">{node.detail}</div>
+                        <div className="text-slate-400 text-[11px] truncate">{node.detail}</div>
                       </div>
                       {idx < project.architectureFlow!.length - 1 && (
-                        <span className="text-slate-600 flex-shrink-0" aria-hidden="true">
+                        <span className="text-slate-400 flex-shrink-0" aria-hidden="true">
                           &rarr;
                         </span>
                       )}
@@ -319,7 +325,7 @@ function ProjectCard({
             {project.techStack.slice(0, compact ? 5 : 6).map((tech) => (
               <span
                 key={tech}
-                className="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-white/[0.04] border border-white/[0.08] text-slate-400"
+                className="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-white/[0.04] border border-white/[0.08] text-slate-300"
               >
                 {tech}
               </span>
@@ -432,29 +438,27 @@ export function Projects() {
                     {FLAGSHIP_PROJECT.description}
                   </p>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 pt-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/[0.07]">
                     {QUICKBITE_TIERS.map((tier) => (
                       <div
                         key={tier.title}
-                        className={`p-2 sm:p-2.5 rounded-xl text-center ${
-                          tier.highlight
-                            ? 'bg-indigo-500/10 border border-indigo-500/30'
-                            : 'bg-white/[0.03] border border-white/10'
+                        className={`pt-2.5 border-t-2 text-center ${
+                          tier.highlight ? 'border-indigo-400/70' : 'border-white/15'
                         }`}
                       >
-                        <div className="text-base sm:text-lg mb-0.5" aria-hidden="true">
-                          {tier.icon}
+                        <div className="flex justify-center mb-1.5 text-indigo-300" aria-hidden="true">
+                          <PortfolioIcon name={tier.icon} className="w-4 h-4" />
                         </div>
                         <div
-                          className={`text-[10px] sm:text-[11px] font-bold font-heading ${
-                            tier.highlight ? 'text-indigo-300' : 'text-slate-200'
+                          className={`text-[11px] font-bold font-heading ${
+                            tier.highlight ? 'text-indigo-200' : 'text-slate-100'
                           }`}
                         >
                           {tier.title}
                         </div>
                         <div
-                          className={`text-[9px] sm:text-[10px] font-mono ${
-                            tier.highlight ? 'text-indigo-300/70' : 'text-slate-400'
+                          className={`text-[11px] font-mono ${
+                            tier.highlight ? 'text-indigo-300' : 'text-slate-400'
                           }`}
                         >
                           {tier.subtitle}
@@ -465,9 +469,9 @@ export function Projects() {
                 </div>
 
                 {/* Implemented vs In-Progress Separation */}
-                <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/[0.07] space-y-4">
+                <div className="lg:col-span-5 pt-5 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/[0.07] lg:pl-7 space-y-4">
                   <div>
-                    <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-2">
+                    <div className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-2">
                       Implemented Core
                     </div>
                     <ul className="space-y-1.5 text-xs text-slate-300">
@@ -483,10 +487,10 @@ export function Projects() {
                   </div>
 
                   <div className="pt-3 border-t border-white/[0.06]">
-                    <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-amber-300 font-semibold mb-2">
+                    <div className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-semibold mb-2">
                       In Active Development
                     </div>
-                    <ul className="space-y-1.5 text-xs text-slate-400">
+                    <ul className="space-y-1.5 text-xs text-slate-300">
                       {QUICKBITE_IN_PROGRESS.map((cap) => (
                         <li key={cap} className="flex items-start gap-2">
                           <span className="text-amber-400 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">
@@ -505,7 +509,7 @@ export function Projects() {
                   {FLAGSHIP_PROJECT.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-semibold border bg-indigo-500/10 border-indigo-500/20 text-indigo-200"
+                      className="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold border bg-indigo-500/10 border-indigo-500/20 text-indigo-200"
                     >
                       {tech}
                     </span>

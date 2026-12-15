@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
 import { sendContactMessage } from '../services/contactService';
-import { MagneticButton, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
+import { MagneticButton, MagneticLink, PortfolioIcon, ScrollReveal, SpotlightCard } from './ui/Effects';
 
 interface FormErrors {
   name?: string;
@@ -115,14 +115,12 @@ export function Contact() {
               onClick={handleCopyEmail}
               strength={10}
               aria-label={`Copy email address ${PROFILE.email}`}
-              className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono font-medium transition-all bg-white/[0.04] border border-white/[0.09] hover:border-indigo-400/50 hover:bg-indigo-500/10 text-slate-300 hover:text-white group max-w-full"
+              className="inline-flex items-center gap-2 sm:gap-2.5 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-mono font-medium transition-colors bg-white/[0.04] border border-white/[0.09] hover:border-indigo-400/50 hover:bg-indigo-500/10 text-slate-200 hover:text-white group max-w-full"
             >
-              <span className="text-indigo-400 flex-shrink-0" aria-hidden="true">
-                ✉
-              </span>
+              <PortfolioIcon name="mail" className="w-4 h-4 text-indigo-400 flex-shrink-0" />
               <span className="truncate">{PROFILE.email}</span>
-              <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-indigo-500/20 text-indigo-300 group-hover:bg-indigo-500/30 flex-shrink-0">
-                {copied ? '✓ Copied!' : 'Copy'}
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-200 group-hover:bg-indigo-500/30 flex-shrink-0">
+                {copied ? 'Copied' : 'Copy'}
               </span>
             </MagneticButton>
 
@@ -130,7 +128,7 @@ export function Contact() {
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeFileName}
               strength={10}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all bg-indigo-500/15 border border-indigo-400/35 hover:bg-indigo-500/25 text-indigo-200 hover:text-white"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-mono font-semibold transition-colors bg-indigo-500/15 border border-indigo-400/35 hover:bg-indigo-500/25 text-indigo-100 hover:text-white"
             >
               <svg
                 className="w-3.5 h-3.5 text-indigo-300"
@@ -183,10 +181,10 @@ export function Contact() {
                       <div className="text-xs font-bold text-slate-200 group-hover:text-indigo-300 transition-colors font-heading truncate">
                         {s.name}
                       </div>
-                      <div className="text-[10px] sm:text-[11px] text-slate-500 font-mono truncate">{s.username}</div>
+                      <div className="text-[11px] text-slate-400 font-mono truncate">{s.username}</div>
                     </div>
                     <svg
-                      className="w-3.5 h-3.5 text-slate-600 group-hover:text-indigo-400 ml-auto flex-shrink-0 transition-all"
+                      className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300 ml-auto flex-shrink-0 transition-colors"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"

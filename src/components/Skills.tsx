@@ -1,6 +1,6 @@
 import { SKILL_CATEGORIES } from '../data/portfolio';
 import { useMagnetic } from '../hooks/usePortfolioEffects';
-import { ScrollReveal, SpotlightCard } from './ui/Effects';
+import { PortfolioIcon, ScrollReveal, SpotlightCard } from './ui/Effects';
 
 function MagneticSkillPill({ label, className }: { label: string; className: string }) {
   const magnetic = useMagnetic<HTMLSpanElement>(6);
@@ -36,10 +36,10 @@ export function Skills() {
               <SpotlightCard className={`glass-card p-5 sm:p-6 flex flex-col gap-3.5 sm:gap-4 w-full ${category.accentClass}`}>
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-10 sm:w-12 h-10 sm:h-12 rounded-xl flex items-center justify-center text-xl sm:text-2xl flex-shrink-0 ${category.iconBoxClass}`}
+                    className={`w-10 sm:w-12 h-10 sm:h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${category.iconBoxClass}`}
                     aria-hidden="true"
                   >
-                    {category.icon}
+                    <PortfolioIcon name={category.icon} className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
                   <h3 className="font-heading text-sm sm:text-base font-bold text-slate-100">{category.title}</h3>
                 </div>

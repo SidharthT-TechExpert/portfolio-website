@@ -78,7 +78,7 @@ export function useMagnetic<T extends HTMLElement>(strength = 12) {
     const el = ref.current;
     if (!el || isDisabled()) return;
 
-    el.style.transition = 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    el.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
     el.style.transform = 'translate3d(0, 0, 0)';
   };
 

@@ -18,16 +18,18 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+
+    const updateNav = () => {
+      rafId = 0;
       const y = window.scrollY;
       setScrolled(y > 40);
 
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (el) {
-          const top = el.offsetTop - 130;
-          const bottom = top + el.offsetHeight;
-          if (y >= top && y < bottom) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140 && rect.bottom > 140) {
             setActiveSection(item.id);
             break;
           }
@@ -35,9 +37,18 @@ export function Navbar() {
       }
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateNav);
+      }
+    };
+
+    updateNav();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleAnchorClick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -78,10 +89,10 @@ export function Navbar() {
                   href={`#${item.id}`}
                   onClick={(e) => handleAnchorClick(e, item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 font-sans whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 font-sans whitespace-nowrap border ${
                     isActive
-                      ? 'text-white bg-indigo-500/20 border border-indigo-500/40 shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                      ? 'text-white bg-indigo-500/20 border-indigo-500/40 shadow-sm'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5 border-transparent'
                   }`}
                 >
                   {item.label}
@@ -116,7 +127,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="lg:hidden ml-auto flex flex-col justify-center items-center gap-1.5 w-8 h-8 rounded-xl bg-white/5 border border-white/10 text-slate-300"
+            className="lg:hidden ml-auto flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-xl bg-white/5 border border-white/10 text-slate-300"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu"
@@ -153,10 +164,10 @@ export function Navbar() {
                   href={`#${item.id}`}
                   onClick={(e) => handleAnchorClick(e, item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`px-3 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 whitespace-nowrap border ${
                     isActive
-                      ? 'text-white bg-indigo-500/15 border border-indigo-500/30'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                      ? 'text-white bg-indigo-500/15 border-indigo-500/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5 border-transparent'
                   }`}
                 >
                   {item.label}
@@ -180,7 +191,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="lg:hidden flex flex-col justify-center items-center gap-1.5 w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300"
+            className="lg:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-xl bg-white/5 border border-white/10 text-slate-300"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu"
