@@ -67,7 +67,6 @@ export default defineConfig({
         manualChunks: {
           react: ['react', 'react-dom'],
           three: ['three'],
-          anime: ['animejs'],
         },
       },
     },

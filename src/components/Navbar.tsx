@@ -57,14 +57,16 @@ export function Navbar() {
           <a
             href="#hero"
             onClick={(e) => handleAnchorClick(e, 'hero')}
-            aria-label="Sidharth T — Back to top"
             className="group font-mono font-bold tracking-tight text-white flex items-center gap-0.5 mr-1 flex-shrink-0"
           >
-            <span className="text-indigo-400 group-hover:text-amber-400 transition-colors text-sm">&lt;</span>
-            <span className="bg-gradient-to-r from-white via-indigo-200 to-amber-300 bg-clip-text text-transparent text-sm font-extrabold">
-              ST
+            <span className="sr-only">Sidharth T — Back to top</span>
+            <span aria-hidden="true" className="flex items-center gap-0.5">
+              <span className="text-indigo-400 group-hover:text-amber-400 transition-colors text-sm">&lt;</span>
+              <span className="bg-gradient-to-r from-white via-indigo-200 to-amber-300 bg-clip-text text-transparent text-sm font-extrabold">
+                ST
+              </span>
+              <span className="text-indigo-400 group-hover:text-amber-400 transition-colors text-sm">/&gt;</span>
             </span>
-            <span className="text-indigo-400 group-hover:text-amber-400 transition-colors text-sm">/&gt;</span>
           </a>
 
           <nav className="hidden lg:flex items-center gap-0.5 flex-1 justify-center" aria-label="Primary navigation">
@@ -130,14 +132,16 @@ export function Navbar() {
           <a
             href="#hero"
             onClick={(e) => handleAnchorClick(e, 'hero')}
-            aria-label="Sidharth T — Back to top"
             className="group font-mono text-xl font-bold tracking-tight text-white flex items-center gap-1"
           >
-            <span className="text-indigo-400 group-hover:text-amber-400 transition-colors">&lt;</span>
-            <span className="bg-gradient-to-r from-white via-indigo-200 to-amber-300 bg-clip-text text-transparent">
-              ST
+            <span className="sr-only">Sidharth T — Back to top</span>
+            <span aria-hidden="true" className="flex items-center gap-1">
+              <span className="text-indigo-400 group-hover:text-amber-400 transition-colors">&lt;</span>
+              <span className="bg-gradient-to-r from-white via-indigo-200 to-amber-300 bg-clip-text text-transparent">
+                ST
+              </span>
+              <span className="text-indigo-400 group-hover:text-amber-400 transition-colors">/&gt;</span>
             </span>
-            <span className="text-indigo-400 group-hover:text-amber-400 transition-colors">/&gt;</span>
           </a>
 
           <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">

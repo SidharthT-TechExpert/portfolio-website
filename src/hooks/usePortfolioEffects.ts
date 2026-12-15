@@ -1,7 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type MouseEvent } from 'react';
-import { animate } from 'animejs';
 
-export function useScrollAnimate<T extends HTMLElement>(delay = 0, distance = 24) {
+export function useScrollAnimate<T extends HTMLElement>(delay = 0, distance = 20, immediate = false) {
   const ref = useRef<T | null>(null);
 
   useEffect(() => {
@@ -9,43 +8,30 @@ export function useScrollAnimate<T extends HTMLElement>(delay = 0, distance = 24
     if (!element) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      element.style.opacity = '1';
-      element.style.transform = 'none';
+    if (immediate || prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
       return;
     }
 
     element.style.opacity = '0';
-    element.style.transform = `translateY(${distance}px)`;
+    element.style.transform = `translate3d(0, ${distance}px, 0)`;
+    element.style.transition = `opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
 
-    let anim: ReturnType<typeof animate> | null = null;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            anim = animate(element, {
-              opacity: [0, 1],
-              translateY: [distance, 0],
-              delay,
-              duration: 550,
-              ease: 'outCubic',
-            });
+            element.style.opacity = '1';
+            element.style.transform = 'translate3d(0, 0, 0)';
             observer.unobserve(element);
           }
         });
       },
-      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' },
+      { threshold: 0.04, rootMargin: '0px 0px -10px 0px' },
     );
 
     observer.observe(element);
-
-    return () => {
-      observer.disconnect();
-      if (anim && typeof anim.pause === 'function') {
-        anim.pause();
-      }
-    };
-  }, [delay, distance]);
+    return () => observer.disconnect();
+  }, [delay, distance, immediate]);
 
   return ref;
 }
@@ -68,15 +54,6 @@ export function useSpotlight() {
 
 export function useMagnetic<T extends HTMLElement>(strength = 12) {
   const ref = useRef<T | null>(null);
-  const animRef = useRef<ReturnType<typeof animate> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (animRef.current && typeof animRef.current.pause === 'function') {
-        animRef.current.pause();
-      }
-    };
-  }, []);
 
   const isDisabled = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -93,32 +70,16 @@ export function useMagnetic<T extends HTMLElement>(strength = 12) {
     const deltaX = (e.clientX - centerX) / (rect.width / 2);
     const deltaY = (e.clientY - centerY) / (rect.height / 2);
 
-    if (animRef.current && typeof animRef.current.pause === 'function') {
-      animRef.current.pause();
-    }
-
-    animRef.current = animate(el, {
-      translateX: deltaX * strength,
-      translateY: deltaY * strength,
-      duration: 240,
-      ease: 'outQuad',
-    });
+    el.style.transition = 'transform 0.18s ease-out';
+    el.style.transform = `translate3d(${(deltaX * strength).toFixed(1)}px, ${(deltaY * strength).toFixed(1)}px, 0)`;
   };
 
   const onMouseLeave = () => {
     const el = ref.current;
     if (!el || isDisabled()) return;
 
-    if (animRef.current && typeof animRef.current.pause === 'function') {
-      animRef.current.pause();
-    }
-
-    animRef.current = animate(el, {
-      translateX: 0,
-      translateY: 0,
-      duration: 500,
-      ease: 'outElastic(1, .6)',
-    });
+    el.style.transition = 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    el.style.transform = 'translate3d(0, 0, 0)';
   };
 
   return {

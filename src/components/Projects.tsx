@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ADDITIONAL_PROJECTS,
   FLAGSHIP_PROJECT,
@@ -11,12 +11,40 @@ import type { ProjectItem } from '../types/portfolio';
 import { ExternalArrowIcon, GitHubIcon, MagneticLink, ScrollReveal, SpotlightCard } from './ui/Effects';
 
 function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClose: () => void }) {
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      previousFocus?.focus();
+    };
   }, [onClose]);
 
   return (
@@ -28,6 +56,7 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
       onClick={onClose}
     >
       <div
+        ref={modalRef}
         className="glass-card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative"
         onClick={(e) => e.stopPropagation()}
       >
@@ -42,6 +71,7 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
             <p className={`text-xs font-mono mt-1 ${project.taglineColor}`}>{project.tagline}</p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label={`Close ${project.title} details`}
@@ -298,7 +328,7 @@ function ProjectCard({
         </div>
 
         <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
-          {project.githubUrl && (
+          {project.githubUrl ? (
             <MagneticLink
               href={project.githubUrl}
               target="_blank"
@@ -309,6 +339,10 @@ function ProjectCard({
               <GitHubIcon />
               <span>{project.githubLabel ?? 'GitHub'}</span>
             </MagneticLink>
+          ) : (
+            <span className="flex-1 min-w-[140px] inline-flex items-center justify-center py-2 px-3 rounded-xl text-[11px] font-mono text-slate-400 bg-white/[0.03] border border-white/[0.08] text-center">
+              {project.privateRepoNote ?? 'Private Repository'}
+            </span>
           )}
           {project.demoUrl && (
             <MagneticLink

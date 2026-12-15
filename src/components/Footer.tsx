@@ -21,16 +21,18 @@ export function Footer() {
             <button
               type="button"
               onClick={() => scrollToSection('hero')}
-              aria-label="Back to top"
               className="cursor-pointer font-mono text-2xl font-extrabold text-white flex items-center justify-center gap-1 group mx-auto"
             >
-              <span className="text-sky-400 group-hover:text-indigo-400 transition-colors">&lt;</span>
-              <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-                ST
+              <span className="sr-only">Back to top</span>
+              <span aria-hidden="true" className="flex items-center justify-center gap-1">
+                <span className="text-sky-400 group-hover:text-indigo-400 transition-colors">&lt;</span>
+                <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+                  ST
+                </span>
+                <span className="text-sky-400 group-hover:text-indigo-400 transition-colors">/&gt;</span>
               </span>
-              <span className="text-sky-400 group-hover:text-indigo-400 transition-colors">/&gt;</span>
             </button>
-            <p className="text-xs text-slate-500 mt-2 font-mono">
+            <p className="text-xs text-slate-400 mt-2 font-mono">
               &ldquo;Building ideas into real, scalable products.&rdquo;
             </p>
           </div>

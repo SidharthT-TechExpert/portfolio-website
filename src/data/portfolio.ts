@@ -141,8 +141,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     bulletColor: 'text-indigo-400',
     techStack: ['TypeScript', 'NestJS', 'PostgreSQL (Neon)', 'React', 'Expo', 'Tailwind CSS', 'Cloudflare R2'],
-    githubUrl: 'https://github.com/SidharthT-TechExpert/BuildMatrix',
-    githubLabel: 'GitHub Repo',
+    privateRepoNote: 'Team Repo (Private / On Request)',
     delay: 60,
   },
   {
@@ -189,10 +188,10 @@ export const PROJECTS: ProjectItem[] = [
     bulletColor: 'text-purple-400',
     techStack: ['Node.js', 'React', 'MongoDB', 'Redis', 'Socket.io', 'WhatsApp / Twilio', 'Groq AI', 'Cloudflare R2'],
     screenshot: {
-      src: '/projects/speak-shine.png',
+      src: '/projects/speak-shine.webp',
       alt: 'Speak & Shine AI Fluency Lab dashboard showing daily mission status and streak tracking',
-      width: 1280,
-      height: 800,
+      width: 1919,
+      height: 971,
     },
     githubUrl: 'https://github.com/SidharthT-TechExpert/Speak-Shine-',
     githubLabel: 'GitHub Repo',
@@ -244,7 +243,7 @@ export const PROJECTS: ProjectItem[] = [
     bulletColor: 'text-emerald-400',
     techStack: ['Node.js', 'Express.js', 'MongoDB', 'Redis', 'Tailwind CSS', 'Razorpay', 'GCP'],
     screenshot: {
-      src: '/projects/electro.png',
+      src: '/projects/electro.webp',
       alt: 'Electro live e-commerce storefront showing hero banner, navigation, and featured deals',
       width: 1280,
       height: 655,
@@ -297,7 +296,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     bulletColor: 'text-cyan-400',
     techStack: ['TypeScript', 'NestJS', 'MongoDB', 'React Native (Expo)', 'Zustand', 'Swagger', 'Docker', 'Nginx'],
     screenshot: {
-      src: '/projects/doka.png',
+      src: '/projects/doka.webp',
       alt: 'Doga music streaming web player showing playlists, mixes, and playback controls',
       width: 1280,
       height: 800,
@@ -345,7 +344,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     bulletColor: 'text-amber-400',
     techStack: ['Node.js', 'Express.js', 'Firebase', 'Bootstrap'],
     screenshot: {
-      src: '/projects/attendance.png',
+      src: '/projects/attendance.webp',
       alt: 'Attendance Tracker web application interface with batch management and output generator',
       width: 1280,
       height: 800,
@@ -416,17 +415,21 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     badge: 'PAYMENT ENGINEERING',
     projectRef: 'Electro',
     projectAnchor: 'projects',
-    title: 'Checkout Concurrency, Razorpay & Refunds',
+    title: 'Razorpay Verification, Refunds & Stock Locks',
     subtitle: 'Preventing Overselling & Refund Drift',
-    summary:
-      'Designed temporary 15-minute inventory locks during checkout and automated proportional coupon-refund math in Electro so partial returns stay financially exact.',
+    problem:
+      'Concurrent shoppers checking out limited-stock product variants risk overselling, and partial returns on coupon-discounted orders easily cause incorrect refunds.',
+    approach:
+      'Added a 15-minute Redis-backed inventory reservation lock per checkout session, verified Razorpay HMAC signatures before order confirmation, and implemented proportional coupon-refund calculations.',
+    outcome:
+      'Checkout reservations expire automatically if unpaid, payments are confirmed only after signature verification, and partial-return refunds + wallet credits calculate consistently.',
     points: [
       'Redis TTL lock reserves variant stock during active checkout windows',
-      'HMAC signature verification guards order confirmation & wallet credits',
+      'Razorpay HMAC signature verification guards order confirmation',
       'Proportional coupon-refund math handles multi-item partial returns',
     ],
     flow: [
-      { title: 'Checkout', detail: 'Redis 15m TTL', toneClass: 'text-indigo-300' },
+      { title: 'Checkout', detail: 'Express + Redis TTL', toneClass: 'text-indigo-300' },
       { title: 'Razorpay', detail: 'HMAC Verify', toneClass: 'text-purple-300' },
       { title: 'MongoDB', detail: 'Orders & Refunds', toneClass: 'text-emerald-300' },
     ],
@@ -443,10 +446,14 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     badge: 'MEDIA PROCESSING',
     projectRef: 'Speak & Shine',
     projectAnchor: 'projects',
-    title: 'Browser Frame Sampling & Hardened R2 Uploads',
+    title: 'Client Frame Extraction & Hardened R2 Uploads',
     subtitle: 'Memory Safety & SSRF Defense',
-    summary:
-      'Extracted 16 video frames client-side before upload and enforced magic-byte validation, SSRF URL guards, and Cloudflare R2 presigned uploads on the backend.',
+    problem:
+      'Uploading full videos through the Node.js server for frame extraction caused memory pressure, while unvalidated media fetches exposed SSRF and spoofed-file risks.',
+    approach:
+      'Extracted 16 video frames client-side in the browser, enforced magic-byte validation and SSRF URL filtering on the API, and switched binary uploads to direct Cloudflare R2 presigned URLs.',
+    outcome:
+      'Offloaded heavy video decoding and file transfer away from the Node.js process while blocking spoofed uploads and internal-network fetch targets.',
     points: [
       'Client-side 16-frame extraction avoids decoding full videos on Node.js',
       'Magic-byte inspection + SSRF guards block spoofed or internal fetches',
@@ -472,8 +479,12 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     projectAnchor: 'projects',
     title: 'NestJS Modular Monolith, RBAC & ACID Workflows',
     subtitle: 'Tenant Isolation & Token Security',
-    summary:
-      'Structured multi-role backends using default-deny NestJS guards, PostgreSQL/Prisma ACID transactions, Redis invalidation, and Argon2id + rotating JWTs.',
+    problem:
+      'Multi-role platforms (restaurant outlets in QuickBite; B2B, Admin, and Driver portals in HireD) fail if one tenant can mutate another’s records or stale tokens stay valid.',
+    approach:
+      'Enforced default-deny NestJS guards with tenant-scoped RBAC, normalized PostgreSQL/Prisma ACID transactions with Redis cache invalidation, and Argon2id + rotating JWT refresh tokens.',
+    outcome:
+      'Cleanly isolates tenant permissions across roles, preserves billing and audit consistency under concurrent updates, and revokes compromised refresh-token families.',
     points: [
       'Default-deny NestJS guards enforce tenant-scoped and 3/4-tier RBAC',
       'ACID PostgreSQL/Prisma workflows with immutable JSONB audit snapshots',
@@ -499,8 +510,12 @@ export const ENGINEERING_CASE_STUDIES: EngineeringCaseStudy[] = [
     projectAnchor: 'contact',
     title: 'WhatsApp / Twilio Prompts & Serverless SMTP',
     subtitle: 'Automated Messaging Pipelines',
-    summary:
-      'Built scheduled WhatsApp/Twilio speaking reminders in Speak & Shine and this portfolio’s rate-limited Vercel serverless Gmail SMTP contact workflow.',
+    problem:
+      'Daily speaking learners drop off without timely reminders, and static portfolios still need reliable email delivery without running an always-on backend server.',
+    approach:
+      'Built scheduled WhatsApp/Twilio prompt and follow-up jobs in Speak & Shine, plus a rate-limited Vercel serverless /api/contact endpoint using Nodemailer Gmail SMTP.',
+    outcome:
+      'Learners receive automated daily prompts and submission reminders, and portfolio inquiries validate, rate-limit, and deliver directly with confirmation replies.',
     points: [
       'Scheduled WhatsApp daily prompts, reminders & automated follow-ups',
       'Vercel serverless /api/contact handler with validation & IP rate limits',

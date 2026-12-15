@@ -55,14 +55,19 @@
 @layer components {
   /* ===== GLASS CARD ===== */
   .glass-card {
-    background: rgba(11, 18, 32, 0.62);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background: rgba(11, 18, 32, 0.86);
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 1.25rem;
     box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
-    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     position: relative;
+  }
+  @media (min-width: 768px) {
+    .glass-card {
+      background: rgba(11, 18, 32, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
   }
   .glass-card:hover {
     border-color: rgba(99, 102, 241, 0.45);
@@ -260,12 +265,17 @@
 
   /* ===== STAT CARD ===== */
   .stat-card {
-    background: rgba(11, 18, 32, 0.7);
-    backdrop-filter: blur(18px);
+    background: rgba(11, 18, 32, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1rem;
     padding: 1.25rem 1.5rem;
-    transition: all 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  @media (min-width: 768px) {
+    .stat-card {
+      background: rgba(11, 18, 32, 0.7);
+      backdrop-filter: blur(16px);
+    }
   }
   .stat-card:hover {
     border-color: rgba(99, 102, 241, 0.4);
@@ -477,6 +487,19 @@
 .custom-cursor-dot.is-clicking {
   width: 10px;
   height: 10px;
+}
+
+@media (max-width: 767px) {
+  .gradient-heading,
+  .badge-tag::after {
+    animation: none !important;
+  }
+  .btn-secondary,
+  .glass-nav,
+  .nav-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }
 
 @media (hover: none) and (pointer: coarse) {

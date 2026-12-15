@@ -16,7 +16,7 @@ export function Integrations() {
             Engineering <span className="gradient-heading">Highlights &amp; Case Studies</span>
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
-            How specific reliability, concurrency, security, and automation challenges were solved across each project.
+            Problem, technical approach, illustrative architecture, and verified outcome across key backend systems.
           </p>
         </ScrollReveal>
 
@@ -38,16 +38,35 @@ export function Integrations() {
                     </button>
                   </div>
 
-                  <div className="mb-3">
+                  <div className="mb-4">
                     <h3 className="font-heading text-lg sm:text-xl font-black text-white">{study.title}</h3>
                     <span className="text-[11px] sm:text-xs font-mono text-slate-400">{study.subtitle}</span>
                   </div>
 
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">{study.summary}</p>
+                  <div className="space-y-2.5 text-xs sm:text-sm mb-5">
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-rose-300 font-semibold block">
+                        Problem
+                      </span>
+                      <p className="text-slate-300 leading-relaxed">{study.problem}</p>
+                    </div>
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-indigo-300 font-semibold block">
+                        Approach
+                      </span>
+                      <p className="text-slate-300 leading-relaxed">{study.approach}</p>
+                    </div>
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300 font-semibold block">
+                        Outcome
+                      </span>
+                      <p className="text-slate-300 leading-relaxed">{study.outcome}</p>
+                    </div>
+                  </div>
 
-                  <ul className="space-y-2 mb-6">
+                  <ul className="space-y-1.5 mb-6">
                     {study.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-xs text-slate-300 font-mono">
+                      <li key={pt} className="flex items-start gap-2 text-xs text-slate-400 font-mono">
                         <span className="text-indigo-400 font-bold flex-shrink-0" aria-hidden="true">
                           ✦
                         </span>
@@ -58,7 +77,7 @@ export function Integrations() {
                 </div>
 
                 <div className="p-3.5 sm:p-4 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-                  <div className="font-mono text-[9px] uppercase tracking-widest text-slate-500 mb-2 text-center">
+                  <div className="font-mono text-[9px] uppercase tracking-widest text-slate-400 mb-2 text-center">
                     Illustrative System Flow
                   </div>
                   <div className="font-mono text-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
@@ -66,7 +85,7 @@ export function Integrations() {
                       <div key={node.title} className="contents">
                         <div className="text-center flex-1 min-w-[70px]">
                           <div className={`${node.toneClass} font-bold text-[11px] sm:text-xs`}>{node.title}</div>
-                          <div className="text-slate-500 text-[9px] sm:text-[10px]">{node.detail}</div>
+                          <div className="text-slate-400 text-[9px] sm:text-[10px]">{node.detail}</div>
                         </div>
                         {idx < study.flow.length - 1 && (
                           <span className="text-slate-500 text-sm sm:text-base" aria-hidden="true">

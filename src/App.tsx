@@ -29,19 +29,10 @@ export function App() {
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const isDesktop = window.innerWidth >= 1024;
+    if (prefersReducedMotion || !isDesktop) return;
 
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof win.requestIdleCallback === 'function') {
-      const id = win.requestIdleCallback(() => setLoadBackdrop(true), { timeout: 1500 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-
-    const timer = setTimeout(() => setLoadBackdrop(true), 400);
+    const timer = setTimeout(() => setLoadBackdrop(true), 1200);
     return () => clearTimeout(timer);
   }, []);
 

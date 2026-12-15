@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "animejs": "^4.0.2",
     "nodemailer": "^6.9.16",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

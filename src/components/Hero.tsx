@@ -76,7 +76,7 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
           {/* LEFT: Identity, Plain-English Value & Recruiter CTAs */}
           <div className="flex flex-col items-start w-full">
-            <ScrollReveal delay={0}>
+            <ScrollReveal immediate>
               <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-5 sm:mb-7 relative overflow-hidden bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 max-w-full">
                 <span className="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
                   <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -86,13 +86,13 @@ export function Hero() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={40}>
+            <ScrollReveal immediate>
               <h1 className="font-heading text-4xl sm:text-6xl lg:text-[4.25rem] font-black text-white tracking-tight leading-[1.08] mb-3 sm:mb-4 glow-text">
                 Hi, I&apos;m <span className="gradient-heading block sm:inline">{PROFILE.name}</span>
               </h1>
             </ScrollReveal>
 
-            <ScrollReveal delay={80}>
+            <ScrollReveal immediate>
               <div className="mb-4 sm:mb-5 space-y-1.5">
                 <div className="min-h-[2rem] sm:min-h-[2.5rem] flex items-center gap-2 text-lg sm:text-2xl font-mono text-slate-200 font-semibold">
                   <span className="text-indigo-400 font-bold" aria-hidden="true">
@@ -110,7 +110,7 @@ export function Hero() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={120}>
+            <ScrollReveal immediate>
               <div className="space-y-2 max-w-xl mb-7 sm:mb-8">
                 <p className="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
                   {PROFILE.heroPlainSummary}
@@ -120,7 +120,7 @@ export function Hero() {
             </ScrollReveal>
 
             {/* Primary Recruiter CTAs (Semantic Anchors) */}
-            <ScrollReveal delay={160} className="w-full">
+            <ScrollReveal immediate className="w-full">
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full mb-5">
                 <MagneticLink
                   href="#projects"
@@ -198,7 +198,7 @@ export function Hero() {
             </ScrollReveal>
 
             {/* Snapshot Cards */}
-            <ScrollReveal delay={200} className="w-full">
+            <ScrollReveal immediate className="w-full">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full pt-6 border-t border-white/[0.07]">
                 <SpotlightCard className="stat-card p-3 sm:p-4">
                   <div className="font-mono text-[10px] text-indigo-400 font-semibold uppercase tracking-widest mb-1">
@@ -229,7 +229,7 @@ export function Hero() {
           </div>
 
           {/* RIGHT: Interactive Multi-Tab Terminal & Verifiable Metrics */}
-          <ScrollReveal delay={120} className="flex flex-col gap-4 w-full">
+          <ScrollReveal immediate className="flex flex-col gap-4 w-full">
             <SpotlightCard
               className="glass-card overflow-hidden relative shadow-2xl"
               style={{

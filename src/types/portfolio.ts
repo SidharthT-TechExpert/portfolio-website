@@ -70,7 +70,9 @@ export interface EngineeringCaseStudy {
   projectAnchor: string;
   title: string;
   subtitle: string;
-  summary: string;
+  problem: string;
+  approach: string;
+  outcome: string;
   points: string[];
   flow: ArchitectureNode[];
   accentClass: string;

@@ -5,11 +5,12 @@ interface ScrollRevealProps {
   children: ReactNode;
   delay?: number;
   distance?: number;
+  immediate?: boolean;
   className?: string;
 }
 
-export function ScrollReveal({ children, delay = 0, distance = 32, className = '' }: ScrollRevealProps) {
-  const ref = useScrollAnimate<HTMLDivElement>(delay, distance);
+export function ScrollReveal({ children, delay = 0, distance = 20, immediate = false, className = '' }: ScrollRevealProps) {
+  const ref = useScrollAnimate<HTMLDivElement>(delay, distance, immediate);
   return (
     <div ref={ref} className={className}>
       {children}
