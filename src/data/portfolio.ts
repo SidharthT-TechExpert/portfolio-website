@@ -334,7 +334,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
       'Lets trainers submit session attendance without accounts while protecting roster administration behind server-side session checks.',
     testingNotes: [
       'Node v24 syntax checks (node --check) pass across all 13 JavaScript files in src/ and public/app.js on main',
-      'No automated test suite or .env is present on main; legacy live Vercel URL still serves deleted v1 with blocked Firestore 403 reads',
+      'No automated test suite or .env is present on main; live demo is not currently available',
     ],
     features: [
       'v1 Creator (Vite + Firebase): Admin, batch, and printable session output workflows',

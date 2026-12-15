@@ -561,7 +561,9 @@ export function Projects() {
         {/* 3. ADDITIONAL PROJECTS */}
         <ScrollReveal delay={60} className="mt-12 sm:mt-14 mb-6 text-center">
           <span className="badge-tag">ADDITIONAL PROJECTS</span>
-          <p className="text-xs text-slate-400 mt-2">Supporting full-stack builds with source code and live demos</p>
+          <p className="text-xs text-slate-400 mt-2">
+            Supporting full-stack builds with source repositories and live demos where available
+          </p>
         </ScrollReveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {ADDITIONAL_PROJECTS.map((project) => (
