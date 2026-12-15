@@ -267,34 +267,37 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     statusLabel: 'LIVE',
     statusColor: 'text-emerald-400',
     isLivePulse: true,
-    tagline: 'NestJS Byte-Range Audio Proxy & Expo Player',
+    tagline: 'GridFS HTTP 206 Streaming & Expo Player',
     taglineColor: 'text-cyan-400',
     plainSummary:
-      'A personal streaming architecture project built to explore byte-range audio seeking, playlist caching, and mobile audio playback.',
+      'A cross-platform web and Android music player (110/110 solo commits) uniting YouTube/Spotify playlist imports, personal GridFS audio/video uploads, and offline FileSystem caching.',
     description:
-      'Music streaming platform (repo: Doka-) featuring a NestJS byte-range audio proxy, MongoDB track caching, Docker/Nginx deployment, and a React Native Expo player.',
+      'Solo-built cross-platform audio player (repo: Doka-) pairing a NestJS 10 REST/HTTP-206 streaming backend, MongoDB GridFSBucket, optional Redis cache, and an Expo 52 React Native Web & Android client.',
     roleSummary:
-      'Built the NestJS streaming API, sandboxed Node VM deciphering module, Swagger OpenAPI docs, Docker/Nginx reverse proxy, and React Native Expo client.',
+      'Solely authored all 110 commits across the NestJS 10 streaming backend, MongoDB GridFS upload/range endpoints, Redis/IP-throttling security pipeline, Nginx/Vercel configs, and Expo React Native client.',
     problemSolved:
-      'Standard audio streams stall during seek operations without proper HTTP 206 Partial Content range handling and metadata caching.',
+      'Unifies scattered YouTube mixes, imported Spotify playlists, and personal audio/video files into one library with seekable HTTP 206 streaming, offline downloads, and long-mix IFrame failover.',
     businessImpact:
-      'Enabled instant track seeking via byte-range headers and unified listening history across web and Expo mobile clients.',
+      'Supports seekable self-hosted uploads via GridFS byte-ranges, offline FileSystem caching with corrupt-file purge, and desktop/mobile playback handoffs.',
     testingNotes: [
-      'Verified HTTP 206 Partial Content range responses for seek offsets and Swagger OpenAPI endpoint schemas',
+      'NestJS backend TypeScript check (tsc --noEmit) and production build (nest build) pass with exit code 0',
+      'Automated unit/E2E suites are not yet added; mobile TypeScript check currently flags 3 pre-existing prop/theme errors',
     ],
     complianceNote:
-      'Educational engineering project exploring HTTP 206 byte-range streaming and media caching architecture; not intended for commercial media redistribution.',
+      'Personal technical study exploring HTTP 206 byte-range GridFS streaming and hybrid playback failovers; third-party extractors/scrapers operate outside commercial media licensing and are not intended for commercial redistribution.',
     features: [
-      'NestJS streaming backend with sandboxed Node VM & HTTP 206 byte-range audio proxy',
-      'MongoDB track/playlist caching, Swagger OpenAPI docs & Docker/Nginx reverse proxy',
-      'React Native (expo-av) player with Zustand state management & synced lyrics',
+      'MongoDB GridFSBucket uploads (50 MB, ffprobe/ffmpeg AAC) & HTTP 206 / HEAD / 416 byte-range streaming',
+      'Hybrid player engine (TrackPlayer, expo-av, Web IFrame, Native WebView bridge) + 64-byte Range probe',
+      'Helmet, explicit CORS, ThrottlerGuard, NoSQL/XSS sanitizer, SSRF validation & Expo offline cache',
     ],
     allHighlights: [
-      'Built a NestJS streaming backend using the YouTube InnerTube API with a sandboxed Node VM deciphering engine and an HTTP 206 Partial Content byte-range audio proxy for instant seeking.',
-      'Implemented MongoDB track/playlist caching, listening history sessions, Swagger OpenAPI docs, Docker/Nginx reverse-proxy deployment, and a React Native (expo-av) player with Zustand and synced lyrics.',
+      'Built self-hosted media ingestion and HTTP 206/416 streaming in NestJS: 50 MB Multer allowlist, ffprobe metadata, ffmpeg AAC (.m4a) extraction, and inclusive GridFSBucket slice streaming.',
+      'Engineered dual-tier playback resolution skipping short-track matching above 900s, probing upstream ranges with 64-byte reads before Redis caching, and failing over to official YouTube IFrame/WebView players for long mixes.',
+      'Implemented Spotify public embed & YouTube playlist import, optional Redis caching, global ThrottlerGuard + NoSQL/XSS sanitizer, and Swagger API documentation.',
+      'Built responsive Expo 52 Web/Android UI with Zustand persistence, LIFO/FIFO/custom drag-and-drop queue ordering, plain lyrics, sleep timer, and offline FileSystem downloads with corrupt-file cleanup.',
     ],
     bulletColor: 'text-cyan-400',
-    techStack: ['TypeScript', 'NestJS', 'MongoDB', 'React Native (Expo)', 'Zustand', 'Swagger', 'Docker', 'Nginx'],
+    techStack: ['TypeScript', 'NestJS 10', 'MongoDB', 'GridFS', 'Redis', 'Expo 52', 'Zustand', 'Docker'],
     screenshot: {
       src: '/projects/doka.webp',
       alt: 'Doga music streaming web player showing playlists, mixes, and playback controls',
