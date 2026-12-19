@@ -1,24 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  ADDITIONAL_PROJECTS,
-  FLAGSHIP_PROJECT,
-  PROJECTS,
-  QUICKBITE_IMPLEMENTED,
-  QUICKBITE_IN_PROGRESS,
-  QUICKBITE_TIERS,
-} from '../data/portfolio';
+import { useEffect, useRef } from 'react';
+import { PRIMARY_PROJECTS, SHOWCASE_PROJECTS } from '../data/portfolio';
 import type { ProjectItem } from '../types/portfolio';
-import {
-  ExternalArrowIcon,
-  GitHubIcon,
-  MagneticLink,
-  PortfolioIcon,
-  ScrollReveal,
-  SpotlightCard,
-} from './ui/Effects';
+import { ExternalArrowIcon, GitHubIcon } from './ui/Effects';
+
+function StatusBadge({ label, tone }: { label: string; tone: ProjectItem['statusTone'] }) {
+  const styles: Record<ProjectItem['statusTone'], string> = {
+    live: 'text-[#065F46] bg-[#ECFDF5] border-[#A7F3D0]',
+    wip: 'text-[#92400E] bg-[#FFFBEB] border-[#FDE68A]',
+    team: 'text-[#1E40AF] bg-[#EFF6FF] border-[#BFDBFE]',
+  };
+  return (
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${styles[tone]}`}>
+      {label}
+    </span>
+  );
+}
 
 function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClose: () => void }) {
-  const modalRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -26,73 +24,53 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (e.key === 'Tab' && modalRef.current) {
-        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
-        );
-        if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+      if (e.key === 'Escape') onClose();
     };
-
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      previousFocus?.focus();
+      previousFocus?.focus?.();
     };
   }, [onClose]);
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+      className="fixed inset-0 z-[100] bg-[#11141B]/60 p-4 sm:p-6 overflow-y-auto flex items-start sm:items-center justify-center"
       role="dialog"
       aria-modal="true"
-      aria-labelledby={`modal-title-${project.id}`}
+      aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        ref={modalRef}
-        className="glass-card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative"
+        className="w-full max-w-2xl my-6 rounded-2xl bg-white border border-[#E1E4EA] p-5 sm:p-7 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/[0.08]">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E1E4EA]">
           <div>
-            <span className={`text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full border ${project.badgeClasses}`}>
-              {project.badge}
-            </span>
-            <h3 id={`modal-title-${project.id}`} className="font-heading text-2xl sm:text-3xl font-black text-white mt-3">
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <StatusBadge label={project.statusLabel} tone={project.statusTone} />
+            </div>
+            <h3 id="project-modal-title" className="font-heading text-2xl font-bold text-[#11141B]">
               {project.title}
             </h3>
-            <p className={`text-xs font-mono mt-1 ${project.taglineColor}`}>{project.tagline}</p>
+            <p className="text-sm text-[#475063] mt-0.5">{project.tagline}</p>
           </div>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label={`Close ${project.title} details`}
-            className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center flex-shrink-0"
+            className="w-10 h-10 rounded-lg bg-[#F4F5F7] border border-[#D1D5DF] text-[#11141B] hover:bg-[#E8EBF0] flex items-center justify-center flex-shrink-0"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12" />
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <div className="space-y-5 my-6">
+        <div className="space-y-5 my-5 text-sm text-[#475063]">
           {project.screenshot && (
-            <div className="rounded-xl overflow-hidden border border-white/10 bg-black/40">
+            <div className="rounded-xl overflow-hidden border border-[#E1E4EA] bg-[#12151C]">
               <img
                 src={project.screenshot.src}
                 alt={project.screenshot.alt}
@@ -104,25 +82,20 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
           )}
 
           {project.architectureFlow && (
-            <div className="pt-4 border-t border-white/[0.07]">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <h4 className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold">
-                  System Architecture Overview
+            <div className="pt-3 border-t border-[#E1E4EA]">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-[#11141B]">
+                  Architecture Flow
                 </h4>
-                <span className="font-mono text-[11px] text-slate-400">Illustrative flow</span>
+                <span className="text-xs text-[#475063]">Illustrative</span>
               </div>
-              <div className="font-mono text-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {project.architectureFlow.map((node, idx) => (
-                  <div key={node.title} className="contents">
-                    <div className="text-center flex-1 min-w-[85px] py-1.5">
-                      <div className={`${node.toneClass} font-bold text-xs`}>{node.title}</div>
-                      <div className="text-slate-400 text-[11px] mt-0.5">{node.detail}</div>
+                  <div key={node.title} className="p-2.5 rounded-lg bg-[#F4F5F7] border border-[#E1E4EA]">
+                    <div className="text-xs font-semibold text-[#11141B]">
+                      {idx + 1}. {node.title}
                     </div>
-                    {idx < project.architectureFlow!.length - 1 && (
-                      <span className="text-slate-400 text-sm" aria-hidden="true">
-                        &rarr;
-                      </span>
-                    )}
+                    <div className="text-xs text-[#475063] mt-0.5">{node.detail}</div>
                   </div>
                 ))}
               </div>
@@ -130,450 +103,275 @@ function ProjectDetailModal({ project, onClose }: { project: ProjectItem; onClos
           )}
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold mb-1.5">
-              What It Solves
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-[#11141B] mb-1">
+              Problem &amp; Outcome
             </h4>
-            <p className="text-sm text-slate-200 leading-relaxed mb-2">{project.plainSummary}</p>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{project.businessImpact}</p>
+            <p className="text-[#11141B] leading-relaxed">{project.problemSolved}</p>
+            <p className="mt-1 leading-relaxed">{project.businessImpact}</p>
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold mb-1.5">
-              My Engineering Ownership
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-[#11141B] mb-1">
+              Ownership
             </h4>
-            <p className="text-sm text-slate-300 leading-relaxed">{project.roleSummary}</p>
+            <p className="leading-relaxed">{project.roleSummary}</p>
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-widest text-indigo-300 font-semibold mb-2">
-              Technical Implementation
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-[#11141B] mb-1.5">
+              Implementation
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
+            <ul className="space-y-1.5">
               {project.allHighlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className={`${project.bulletColor} font-bold mt-0.5 flex-shrink-0`} aria-hidden="true">
-                    ✦
-                  </span>
+                <li key={item} className="flex items-start gap-2">
+                  <span className="text-[#1D4ED8] font-bold" aria-hidden="true">-</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {project.testingNotes.length > 0 && (
-            <div>
-              <h4 className="font-mono text-[11px] uppercase tracking-widest text-emerald-300 font-semibold mb-2">
-                Verification &amp; Edge-Case Testing
-              </h4>
-              <ul className="space-y-1.5 text-xs text-slate-300">
-                {project.testingNotes.map((note) => (
-                  <li key={note} className="flex items-start gap-2">
-                    <span className="text-emerald-400 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">
-                      ✓
-                    </span>
-                    <span>{note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div>
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-[#11141B] mb-1.5">
+              Checks &amp; Test Notes
+            </h4>
+            <ul className="space-y-1.5">
+              {project.testingNotes.map((note) => (
+                <li key={note} className="flex items-start gap-2">
+                  <span className="text-[#047857] font-bold" aria-hidden="true">-</span>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {project.complianceNote && (
-            <p className="text-xs text-slate-400 bg-white/[0.03] border border-white/[0.07] rounded-lg p-3 leading-relaxed">
-              {project.complianceNote}
-            </p>
+            <p className="text-xs text-[#475063] pt-3 border-t border-[#E1E4EA]">{project.complianceNote}</p>
           )}
-
-          <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-2">
-              Technology Stack
-            </h4>
-            <div className="flex flex-wrap gap-1.5">
-              {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.05] border border-white/10 text-slate-300"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
 
-        <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
-          {project.githubUrl ? (
-            <MagneticLink
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              strength={8}
-              className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-200 hover:text-white bg-white/[0.05] border border-white/10"
-            >
-              <GitHubIcon />
-              <span>{project.githubLabel ?? 'GitHub Repo'}</span>
-            </MagneticLink>
-          ) : (
-            <span className="flex-1 min-w-[140px] inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-mono text-slate-400 bg-white/[0.03] border border-white/[0.08]">
-              {project.privateRepoNote ?? 'Private Repository'} &middot; Source available on request
-            </span>
-          )}
-          {project.demoUrl && (
-            <MagneticLink
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              strength={8}
-              className={`flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold border ${
-                project.demoClasses ?? 'text-indigo-200 bg-indigo-600/20 border-indigo-500/30 hover:bg-indigo-600/30'
-              }`}
-            >
-              <span>{project.demoLabel ?? 'Live Demo'}</span>
-              <ExternalArrowIcon />
-            </MagneticLink>
-          )}
+        <div className="pt-4 border-t border-[#E1E4EA] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {project.techStack.map((tech) => (
+              <span key={tech} className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#F4F5F7] text-[#11141B] border border-[#E1E4EA]">
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary text-sm"
+              >
+                <GitHubIcon className="w-4 h-4" />
+                <span>GitHub Repo</span>
+              </a>
+            ) : (
+              <span className="px-3 py-2 rounded-lg text-xs font-mono bg-[#F4F5F7] text-[#475063] border border-[#E1E4EA]">
+                {project.privateRepoNote ?? 'Private repo'}
+              </span>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary text-sm"
+              >
+                <span>{project.demoLabel ?? 'Live site'}</span>
+                <ExternalArrowIcon />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function ProjectCard({
-  project,
-  compact = false,
-  onSelect,
-}: {
-  project: ProjectItem;
-  compact?: boolean;
-  onSelect: (project: ProjectItem) => void;
-}) {
-  return (
-    <ScrollReveal delay={project.delay} className="flex w-full">
-      <SpotlightCard className={`glass-card ${project.accentClass} flex flex-col justify-between overflow-hidden w-full`}>
-        <div className={compact ? 'p-5' : 'p-5 sm:p-6'}>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-            <span
-              className={`text-xs font-mono font-semibold px-2.5 py-1 rounded-full border ${project.badgeClasses}`}
-            >
-              {project.badge}
-            </span>
-            <span className={`flex items-center gap-1.5 text-[11px] font-mono font-semibold flex-shrink-0 ${project.statusColor}`}>
-              {project.isLivePulse && (
-                <span
-                  className="w-2 h-2 rounded-full bg-emerald-400"
-                  aria-hidden="true"
-                />
-              )}
-              {project.statusLabel}
-            </span>
-          </div>
-
-          {project.screenshot ? (
-            <div className="mb-4 rounded-xl overflow-hidden border border-white/[0.08] bg-black/40 aspect-[16/10]">
-              <img
-                src={project.screenshot.src}
-                alt={project.screenshot.alt}
-                width={project.screenshot.width}
-                height={project.screenshot.height}
-                loading="lazy"
-                className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-              />
-            </div>
-          ) : (
-            project.architectureFlow && (
-              <div className="mb-4 pt-3.5 pb-1 border-t border-white/[0.07]">
-                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-2">
-                  Illustrative Architecture
-                </div>
-                <div className="font-mono text-xs flex items-center justify-between gap-1.5">
-                  {project.architectureFlow.map((node, idx) => (
-                    <div key={node.title} className="contents">
-                      <div className="text-center flex-1 min-w-0">
-                        <div className={`${node.toneClass} font-bold truncate`}>{node.title}</div>
-                        <div className="text-slate-400 text-[11px] truncate">{node.detail}</div>
-                      </div>
-                      {idx < project.architectureFlow!.length - 1 && (
-                        <span className="text-slate-400 flex-shrink-0" aria-hidden="true">
-                          &rarr;
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )
-          )}
-
-          <h3 className={`font-heading font-black text-white mb-1 ${compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'}`}>
-            {project.title}
-          </h3>
-          <p className={`text-xs font-mono mb-2.5 ${project.taglineColor}`}>{project.tagline}</p>
-          <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-3.5">{project.plainSummary}</p>
-
-          <ul className="space-y-1.5 text-xs text-slate-300 mb-4">
-            {project.features.slice(0, compact ? 2 : 3).map((feat) => (
-              <li key={feat} className="flex items-start gap-2">
-                <span className={`${project.bulletColor} font-bold mt-0.5 flex-shrink-0`} aria-hidden="true">
-                  &#10022;
-                </span>
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, compact ? 5 : 6).map((tech) => (
-              <span
-                key={tech}
-                className="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-white/[0.04] border border-white/[0.08] text-slate-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
-          {project.githubUrl ? (
-            <MagneticLink
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              strength={6}
-              className="flex-1 min-w-[100px] min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all bg-white/[0.04] border border-white/[0.08]"
-            >
-              <GitHubIcon />
-              <span>{project.githubLabel ?? 'GitHub'}</span>
-            </MagneticLink>
-          ) : (
-            <span className="flex-1 min-w-[140px] min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl text-[11px] font-mono text-slate-400 bg-white/[0.03] border border-white/[0.08] text-center">
-              {project.privateRepoNote ?? 'Private Repository'}
-            </span>
-          )}
-          {project.demoUrl && (
-            <MagneticLink
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              strength={6}
-              className={`flex-1 min-w-[100px] min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold hover:text-white transition-all border ${
-                project.demoClasses ?? 'text-indigo-300 bg-indigo-600/15 border-indigo-500/25 hover:bg-indigo-600/30'
-              }`}
-            >
-              <span>{project.demoLabel ?? 'Live Demo'}</span>
-              <ExternalArrowIcon />
-            </MagneticLink>
-          )}
-          <button
-            type="button"
-            onClick={() => onSelect(project)}
-            aria-label={`View ${project.title} details`}
-            className="min-h-[44px] inline-flex items-center justify-center py-2.5 px-3.5 rounded-xl text-xs font-mono font-semibold text-indigo-300 hover:text-white bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 transition-all"
-          >
-            Details
-          </button>
-        </div>
-      </SpotlightCard>
-    </ScrollReveal>
-  );
+interface ProjectsProps {
+  selectedProject: ProjectItem | null;
+  onSelectProject: (project: ProjectItem | null) => void;
 }
 
-export function Projects() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-
+export function Projects({ selectedProject, onSelectProject }: ProjectsProps) {
   return (
-    <section id="projects" className="py-14 sm:py-28 relative scroll-mt-20 sm:scroll-mt-24" aria-label="Featured Projects">
+    <section id="projects" className="py-14 sm:py-20 border-b border-[#E1E4EA] scroll-mt-16" aria-label="Selected Projects">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center mb-10 sm:mb-16">
-          <span className="badge-tag mb-4">02. FEATURED PROJECTS</span>
-          <h2 className="font-heading text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Featured <span className="gradient-heading">Projects &amp; Systems</span>
+        <div className="max-w-2xl mb-8 sm:mb-10">
+          <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-[#11141B] tracking-tight">
+            Selected Projects
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-relaxed">
-            Explore selected projects with source repositories and live previews where available.
+          <p className="text-[#475063] text-sm sm:text-base mt-2">
+            Six applications with verified repositories, implementation notes, and live deployments where active.
           </p>
-        </ScrollReveal>
+        </div>
 
-        {/* 1. FLAGSHIP PROJECT: QuickBite */}
-        <ScrollReveal delay={0} className="mb-8 sm:mb-10">
-          <SpotlightCard className="glass-card card-accent-blue p-5 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden group">
-            <div
-              className="hidden sm:block absolute -top-24 -right-24 w-72 h-72 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"
-              aria-hidden="true"
-            />
-
-            <div className="relative z-10">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 sm:pb-6 border-b border-white/[0.07]">
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  <span className="px-3 sm:px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">
-                    {FLAGSHIP_PROJECT.badge}
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">
-                    {FLAGSHIP_PROJECT.privateRepoNote} &middot; Source available on request
-                  </span>
+        {/* Tier 1: Core Systems Without Screenshots Yet (QuickBite + HireD TMS) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+          {PRIMARY_PROJECTS.map((project) => (
+            <article key={project.id} className="surface-card surface-card-interactive p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#11141B]">{project.title}</h3>
+                  <StatusBadge label={project.statusLabel} tone={project.statusTone} />
                 </div>
 
-                <div className="flex items-center gap-2 text-xs font-mono">
-                  <span className="flex items-center gap-1.5 font-semibold text-amber-300">
-                    <span
-                      className="w-2 h-2 rounded-full bg-amber-400"
-                      style={{ boxShadow: '0 0 8px #f59e0b' }}
-                      aria-hidden="true"
-                    />
-                    {FLAGSHIP_PROJECT.statusLabel}
-                  </span>
-                </div>
-              </div>
+                <p className="text-sm sm:text-base text-[#11141B] leading-relaxed mb-3">{project.summary}</p>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 my-6 sm:my-8 items-start">
-                <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
-                  <h3 className="font-heading text-2xl sm:text-4xl font-black text-white">
-                    {FLAGSHIP_PROJECT.title}:{' '}
-                    <span className="gradient-heading-blue">{FLAGSHIP_PROJECT.tagline}</span>
-                  </h3>
-                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-medium">
-                    {FLAGSHIP_PROJECT.plainSummary}
-                  </p>
-                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                    {FLAGSHIP_PROJECT.description}
-                  </p>
+                <ul className="space-y-1.5 text-sm text-[#475063] mb-4">
+                  {project.highlights.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <span className="text-[#1D4ED8] font-bold" aria-hidden="true">-</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/[0.07]">
-                    {QUICKBITE_TIERS.map((tier) => (
-                      <div
-                        key={tier.title}
-                        className={`pt-2.5 border-t-2 text-center ${
-                          tier.highlight ? 'border-indigo-400/70' : 'border-white/15'
-                        }`}
-                      >
-                        <div className="flex justify-center mb-1.5 text-indigo-300" aria-hidden="true">
-                          <PortfolioIcon name={tier.icon} className="w-4 h-4" />
-                        </div>
-                        <div
-                          className={`text-[11px] font-bold font-heading ${
-                            tier.highlight ? 'text-indigo-200' : 'text-slate-100'
-                          }`}
-                        >
-                          {tier.title}
-                        </div>
-                        <div
-                          className={`text-[11px] font-mono ${
-                            tier.highlight ? 'text-indigo-300' : 'text-slate-400'
-                          }`}
-                        >
-                          {tier.subtitle}
-                        </div>
-                      </div>
+                {project.architectureFlow && (
+                  <div className="pt-3 border-t border-[#E1E4EA] flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#475063]">
+                    {project.architectureFlow.map((node, idx) => (
+                      <span key={node.title} className="inline-flex items-center gap-2">
+                        <span className="text-[#11141B] font-semibold">{node.title}</span>
+                        <span>({node.detail})</span>
+                        {idx < project.architectureFlow!.length - 1 && (
+                          <span aria-hidden="true">&rarr;</span>
+                        )}
+                      </span>
                     ))}
                   </div>
-                </div>
-
-                {/* Implemented vs In-Progress Separation */}
-                <div className="lg:col-span-5 pt-5 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/[0.07] lg:pl-7 space-y-4">
-                  <div>
-                    <div className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-2">
-                      Implemented Core
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-slate-300">
-                      {QUICKBITE_IMPLEMENTED.map((cap) => (
-                        <li key={cap} className="flex items-start gap-2">
-                          <span className="text-emerald-400 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">
-                            ✓
-                          </span>
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-3 border-t border-white/[0.06]">
-                    <div className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-semibold mb-2">
-                      In Active Development
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-slate-300">
-                      {QUICKBITE_IN_PROGRESS.map((cap) => (
-                        <li key={cap} className="flex items-start gap-2">
-                          <span className="text-amber-400 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">
-                            &bull;
-                          </span>
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                )}
               </div>
 
-              <div className="pt-5 sm:pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+              <div className="pt-4 border-t border-[#E1E4EA] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1.5">
-                  {FLAGSHIP_PROJECT.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold border bg-indigo-500/10 border-indigo-500/20 text-indigo-200"
-                    >
+                  {project.techStack.slice(0, 5).map((tech) => (
+                    <span key={tech} className="px-2 py-0.5 rounded text-xs font-mono bg-[#F4F5F7] text-[#475063]">
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-                  <span className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-mono font-semibold text-slate-400 bg-white/[0.03] border border-white/[0.08]">
-                    {FLAGSHIP_PROJECT.privateRepoNote}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(FLAGSHIP_PROJECT)}
-                    aria-label="View QuickBite details"
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center py-2.5 px-4 rounded-xl text-xs font-mono font-semibold text-indigo-300 hover:text-white bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/20 transition-all"
-                  >
-                    Details
-                  </button>
-                  {FLAGSHIP_PROJECT.demoUrl && (
-                    <MagneticLink
-                      href={FLAGSHIP_PROJECT.demoUrl}
+                <div className="flex items-center gap-2.5">
+                  {project.githubUrl ? (
+                    <a
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      strength={10}
-                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white transition-all shadow-md"
-                      style={{
-                        background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-                        border: '1px solid rgba(255,255,255,0.18)',
-                        boxShadow: '0 0 20px rgba(99,102,241,0.4)',
-                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold text-[#11141B] bg-[#F4F5F7] hover:bg-[#E8EBF0] transition-colors"
                     >
-                      <span>{FLAGSHIP_PROJECT.demoLabel}</span>
-                      <ExternalArrowIcon />
-                    </MagneticLink>
+                      <GitHubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  ) : (
+                    <span className="px-3 py-2 rounded-lg text-xs font-mono text-[#475063] bg-[#F4F5F7]">
+                      {project.privateRepoNote}
+                    </span>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    aria-label={`View ${project.title} details`}
+                    className="inline-flex items-center px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold text-[#1D4ED8] bg-[#EFF6FF] hover:bg-[#DBEAFE] transition-colors"
+                  >
+                    Specs
+                  </button>
                 </div>
               </div>
-            </div>
-          </SpotlightCard>
-        </ScrollReveal>
-
-        {/* 2. FEATURED ENGINEERING PROJECTS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} onSelect={setSelectedProject} />
+            </article>
           ))}
         </div>
 
-        {/* 3. ADDITIONAL PROJECTS */}
-        <ScrollReveal delay={60} className="mt-12 sm:mt-14 mb-6 text-center">
-          <span className="badge-tag">ADDITIONAL PROJECTS</span>
-          <p className="text-xs text-slate-400 mt-2">
-            Supporting full-stack builds with source repositories and live demos where available
-          </p>
-        </ScrollReveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {ADDITIONAL_PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} compact onSelect={setSelectedProject} />
+        {/* Tier 2: 4 Shipped UI Projects with Real Screenshots */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {SHOWCASE_PROJECTS.map((project) => (
+            <article key={project.id} className="surface-card surface-card-interactive overflow-hidden flex flex-col justify-between">
+              <div>
+                {project.screenshot && (
+                  <div className="bg-[#12151C] border-b border-[#E1E4EA] aspect-[16/10] overflow-hidden">
+                    <img
+                      src={project.screenshot.src}
+                      alt={project.screenshot.alt}
+                      width={project.screenshot.width}
+                      height={project.screenshot.height}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                    />
+                  </div>
+                )}
+
+                <div className="p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <h3 className="font-heading text-xl font-bold text-[#11141B]">{project.title}</h3>
+                    <StatusBadge label={project.statusLabel} tone={project.statusTone} />
+                  </div>
+
+                  <p className="text-sm sm:text-base text-[#11141B] leading-relaxed mb-3">{project.summary}</p>
+
+                  <ul className="space-y-1 text-sm text-[#475063]">
+                    {project.highlights.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <span className="text-[#1D4ED8] font-bold" aria-hidden="true">-</span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="px-5 sm:px-6 pb-5 pt-4 border-t border-[#E1E4EA] flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 4).map((tech) => (
+                    <span key={tech} className="px-2 py-0.5 rounded text-xs font-mono bg-[#F4F5F7] text-[#475063]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold text-[#11141B] bg-[#F4F5F7] hover:bg-[#E8EBF0] transition-colors"
+                    >
+                      <GitHubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] transition-colors"
+                    >
+                      <span>{project.demoLabel ?? 'Live site'}</span>
+                      <ExternalArrowIcon className="w-3 h-3" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    aria-label={`View ${project.title} details`}
+                    className="inline-flex items-center px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold text-[#1D4ED8] bg-[#EFF6FF] hover:bg-[#DBEAFE] transition-colors"
+                  >
+                    Specs
+                  </button>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>
 
       {selectedProject && (
-        <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <ProjectDetailModal project={selectedProject} onClose={() => onSelectProject(null)} />
       )}
     </section>
   );
