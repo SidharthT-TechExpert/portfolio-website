@@ -4,25 +4,22 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        canvas: '#F4F5F7',
-        surface: '#FFFFFF',
-        ink: {
-          DEFAULT: '#11141B',
-          muted: '#475063',
-        },
+        obsidian: '#05080F',
+        panel: '#0B1019',
         cobalt: {
-          DEFAULT: '#1D4ED8',
-          hover: '#1E40AF',
-          soft: '#EFF6FF',
+          DEFAULT: '#2563EB',
+          light: '#3B82F6',
+          hover: '#1D4ED8',
         },
       },
       fontFamily: {
         sans: ['"Onest"', 'system-ui', '-apple-system', 'sans-serif'],
-        heading: ['"Bricolage Grotesque"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        heading: ['"Onest"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

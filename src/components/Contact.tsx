@@ -92,16 +92,17 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 scroll-mt-16" aria-label="Contact Section">
+    <section id="contact" className="py-12 sm:py-16 scroll-mt-16" aria-label="Contact Section">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left: Direct Actions & Socials */}
+          {/* Direct Channels */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-[#11141B] tracking-tight">
-                Get in Touch
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+                <span className="text-[#3B82F6] font-mono" aria-hidden="true">/</span>
+                <span>Get in Touch</span>
               </h2>
-              <p className="text-sm sm:text-base text-[#475063] mt-2">
+              <p className="text-sm sm:text-base text-slate-300 mt-2">
                 Hiring for a full-stack or backend role? Send a message or grab my resume below. Replies within 24 hours.
               </p>
             </div>
@@ -111,10 +112,10 @@ export function Contact() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label={`Copy email address ${PROFILE.email}`}
-                className="btn-secondary text-sm px-3.5"
+                className="btn-outline-dark text-sm px-3.5"
               >
                 <span className="font-mono text-xs sm:text-sm">{PROFILE.email}</span>
-                <span className="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-xs font-semibold">
+                <span className="px-2 py-0.5 rounded bg-[#2563EB]/20 text-[#93C5FD] text-xs font-semibold">
                   {copied ? 'Copied' : 'Copy'}
                 </span>
               </button>
@@ -122,45 +123,43 @@ export function Contact() {
               <a
                 href={PROFILE.resumeUrl}
                 download={PROFILE.resumeFileName}
-                className="btn-secondary text-sm px-3.5"
+                className="btn-outline-dark text-sm px-3.5"
               >
-                <DownloadIcon className="w-4 h-4 text-[#1D4ED8]" />
+                <DownloadIcon className="w-4 h-4 text-[#3B82F6]" />
                 <span>Resume PDF</span>
               </a>
             </div>
 
-            <div className="bg-white border border-[#E1E4EA] rounded-2xl divide-y divide-[#E1E4EA]">
+            <div className="dark-card divide-y divide-white/[0.08]">
               {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.name}
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 flex items-center justify-between gap-3 text-sm hover:bg-[#F8FAFC] transition-colors"
+                  className="px-4 py-3 flex items-center justify-between gap-3 text-sm hover:bg-white/[0.03] transition-colors"
                 >
-                  <span className="font-semibold text-[#11141B]">{s.name}</span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#475063]">
+                  <span className="font-semibold text-white">{s.name}</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300">
                     <span>{s.username}</span>
-                    <ExternalArrowIcon className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                    <ExternalArrowIcon className="w-3.5 h-3.5 text-[#3B82F6]" />
                   </span>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Right: Accessible Contact Form */}
-          <div className="lg:col-span-7 bg-white border border-[#E1E4EA] rounded-2xl p-5 sm:p-8">
+          {/* Direct Message Form */}
+          <div className="lg:col-span-7 dark-card p-5 sm:p-8">
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div>
-                <h3 className="font-heading text-lg font-bold text-[#11141B]">Send a Message</h3>
-                <p className="text-xs text-[#475063] mt-0.5">
-                  Delivered directly to {PROFILE.email} via Vercel SMTP.
-                </p>
+                <h3 className="font-heading text-lg font-bold text-white">Send a Message</h3>
+                <p className="text-xs text-slate-400 mt-0.5">Delivered directly to {PROFILE.email}.</p>
               </div>
 
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-[#11141B] mb-1.5">
-                  Name <span className="text-[#1D4ED8]">*</span>
+                <label htmlFor="name" className="block text-sm font-medium text-slate-200 mb-1.5">
+                  Name <span className="text-[#3B82F6]">*</span>
                 </label>
                 <input
                   type="text"
@@ -176,18 +175,18 @@ export function Contact() {
                   autoComplete="name"
                   aria-invalid={Boolean(touched.name && errors.name)}
                   aria-describedby={touched.name && errors.name ? 'name-error' : undefined}
-                  className={`field-input ${touched.name && errors.name ? 'field-input-error' : ''}`}
+                  className={`dark-field ${touched.name && errors.name ? 'dark-field-error' : ''}`}
                 />
                 {touched.name && errors.name && (
-                  <span id="name-error" role="alert" className="text-xs text-[#B91C1C] mt-1 block font-medium">
+                  <span id="name-error" role="alert" className="text-xs text-red-400 mt-1 block font-medium">
                     {errors.name}
                   </span>
                 )}
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-[#11141B] mb-1.5">
-                  Email <span className="text-[#1D4ED8]">*</span>
+                <label htmlFor="email" className="block text-sm font-medium text-slate-200 mb-1.5">
+                  Email <span className="text-[#3B82F6]">*</span>
                 </label>
                 <input
                   type="email"
@@ -202,18 +201,18 @@ export function Contact() {
                   autoComplete="email"
                   aria-invalid={Boolean(touched.email && errors.email)}
                   aria-describedby={touched.email && errors.email ? 'email-error' : undefined}
-                  className={`field-input ${touched.email && errors.email ? 'field-input-error' : ''}`}
+                  className={`dark-field ${touched.email && errors.email ? 'dark-field-error' : ''}`}
                 />
                 {touched.email && errors.email && (
-                  <span id="email-error" role="alert" className="text-xs text-[#B91C1C] mt-1 block font-medium">
+                  <span id="email-error" role="alert" className="text-xs text-red-400 mt-1 block font-medium">
                     {errors.email}
                   </span>
                 )}
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-[#11141B] mb-1.5">
-                  Message <span className="text-[#1D4ED8]">*</span>
+                <label htmlFor="message" className="block text-sm font-medium text-slate-200 mb-1.5">
+                  Message <span className="text-[#3B82F6]">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -228,16 +227,16 @@ export function Contact() {
                   placeholder="Tell me about your role or project"
                   aria-invalid={Boolean(touched.message && errors.message)}
                   aria-describedby={touched.message && errors.message ? 'message-error' : undefined}
-                  className={`field-input resize-y min-h-[112px] ${touched.message && errors.message ? 'field-input-error' : ''}`}
+                  className={`dark-field resize-y min-h-[112px] ${touched.message && errors.message ? 'dark-field-error' : ''}`}
                 />
                 {touched.message && errors.message && (
-                  <span id="message-error" role="alert" className="text-xs text-[#B91C1C] mt-1 block font-medium">
+                  <span id="message-error" role="alert" className="text-xs text-red-400 mt-1 block font-medium">
                     {errors.message}
                   </span>
                 )}
               </div>
 
-              <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
+              <button type="submit" disabled={loading} className="btn-cobalt w-full justify-center">
                 {!loading ? 'Send Message' : 'Sending Message...'}
               </button>
 
@@ -245,7 +244,7 @@ export function Contact() {
                 {success && (
                   <div
                     role="status"
-                    className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-xs font-medium"
+                    className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium"
                   >
                     Message received! A confirmation email has been sent to your inbox.
                   </div>
@@ -254,7 +253,7 @@ export function Contact() {
                 {errorMessage && (
                   <div
                     role="alert"
-                    className="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-xs font-medium"
+                    className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium"
                   >
                     {errorMessage}
                   </div>

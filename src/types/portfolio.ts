@@ -15,9 +15,13 @@ export interface ArchitectureNode {
   detail: string;
 }
 
+export type ProjectIconKey = 'utensils' | 'mic' | 'cart' | 'truck' | 'music' | 'clipboard';
+
 export interface ProjectItem {
   id: string;
   title: string;
+  iconKey: ProjectIconKey;
+  iconTintClass: string;
   statusLabel: string;
   statusTone: 'live' | 'wip' | 'team';
   tagline: string;
@@ -25,7 +29,6 @@ export interface ProjectItem {
   roleSummary: string;
   problemSolved: string;
   businessImpact: string;
-  highlights: string[];
   allHighlights: string[];
   testingNotes: string[];
   architectureFlow?: ArchitectureNode[];

@@ -1,13 +1,14 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../hooks/usePortfolioEffects';
-import { DownloadIcon } from './ui/Effects';
+import { DownloadIcon, ExternalArrowIcon } from './ui/Effects';
 
 const NAV_ITEMS = [
+  { label: 'Home', id: 'hero' },
   { label: 'Projects', id: 'projects' },
-  { label: 'Engineering', id: 'engineering' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Highlights', id: 'highlights' },
   { label: 'About', id: 'about' },
-  { label: 'Contact', id: 'contact' },
 ];
 
 export function Navbar() {
@@ -28,7 +29,7 @@ export function Navbar() {
       { rootMargin: '-25% 0px -65% 0px', threshold: 0 },
     );
 
-    for (const id of ['hero', 'projects', 'engineering', 'about', 'contact']) {
+    for (const id of ['hero', 'projects', 'skills', 'highlights', 'about', 'contact']) {
       const el = document.getElementById(id);
       if (el) sectionObserver.observe(el);
     }
@@ -52,17 +53,21 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F4F5F7]/95 border-b border-[#E1E4EA]">
+    <header className="sticky top-0 z-50 bg-[#05080F]/95 border-b border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a
           href="#hero"
           onClick={(e) => handleAnchorClick(e, 'hero')}
-          className="font-heading text-lg font-extrabold tracking-tight text-[#11141B] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
+          className="font-mono text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-0.5 whitespace-nowrap"
         >
-          Sidharth T
+          <span className="sr-only">Sidharth T — Back to top</span>
+          <span aria-hidden="true">
+            <span>&lt;ST</span>
+            <span className="text-[#3B82F6]">/&gt;</span>
+          </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <nav className="hidden md:flex items-center gap-1.5" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -71,10 +76,10 @@ export function Navbar() {
                 href={`#${item.id}`}
                 onClick={(e) => handleAnchorClick(e, item.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'text-[#1D4ED8] bg-[#EFF6FF] font-semibold'
-                    : 'text-[#475063] hover:text-[#11141B] hover:bg-black/[0.04]'
+                    ? 'bg-[#2563EB]/20 text-white border border-[#3B82F6]/40'
+                    : 'text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent'
                 }`}
               >
                 {item.label}
@@ -85,17 +90,17 @@ export function Navbar() {
 
         <div className="flex items-center gap-2.5">
           <a
-            href={PROFILE.resumeUrl}
-            download={PROFILE.resumeFileName}
-            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-lg text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] transition-colors whitespace-nowrap"
+            href="#contact"
+            onClick={(e) => handleAnchorClick(e, 'contact')}
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl text-sm font-semibold text-white bg-white/[0.04] border border-white/[0.14] hover:border-[#3B82F6]/50 hover:bg-[#2563EB]/15 transition-colors whitespace-nowrap"
           >
-            <DownloadIcon className="w-4 h-4" />
-            <span>Resume PDF</span>
+            <ExternalArrowIcon className="w-3.5 h-3.5 text-[#3B82F6]" />
+            <span>Let&apos;s Connect</span>
           </a>
 
           <button
             type="button"
-            className="md:hidden inline-flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-lg bg-white border border-[#D1D5DF] text-[#11141B]"
+            className="md:hidden inline-flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu"
@@ -112,7 +117,7 @@ export function Navbar() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#E1E4EA] bg-white px-4 py-4 flex flex-col gap-1"
+          className="md:hidden border-t border-white/[0.08] bg-[#080C15] px-4 py-4 flex flex-col gap-1"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -123,22 +128,22 @@ export function Navbar() {
                 onClick={(e) => handleAnchorClick(e, item.id)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`px-3.5 py-3 min-h-[44px] flex items-center rounded-lg text-base font-medium transition-colors ${
-                  isActive ? 'text-[#1D4ED8] bg-[#EFF6FF] font-semibold' : 'text-[#11141B] hover:bg-[#F4F5F7]'
+                  isActive ? 'text-white bg-[#2563EB]/20 border border-[#3B82F6]/35' : 'text-slate-200 hover:bg-white/[0.05]'
                 }`}
               >
                 {item.label}
               </a>
             );
           })}
-          <a
-            href={PROFILE.resumeUrl}
-            download={PROFILE.resumeFileName}
-            onClick={() => setMenuOpen(false)}
-            className="mt-2 btn-primary w-full justify-center"
-          >
-            <DownloadIcon className="w-4 h-4" />
-            <span>Download Resume</span>
-          </a>
+          <div className="grid grid-cols-2 gap-2.5 mt-2">
+            <a href={PROFILE.resumeUrl} download={PROFILE.resumeFileName} onClick={() => setMenuOpen(false)} className="btn-outline-dark text-sm">
+              <DownloadIcon className="w-4 h-4 text-[#3B82F6]" />
+              <span>Resume</span>
+            </a>
+            <a href="#contact" onClick={(e) => handleAnchorClick(e, 'contact')} className="btn-cobalt text-sm">
+              <span>Let&apos;s Connect</span>
+            </a>
+          </div>
         </nav>
       )}
     </header>
