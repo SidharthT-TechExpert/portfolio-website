@@ -15,20 +15,18 @@ export interface ArchitectureNode {
   detail: string;
 }
 
-export type ProjectIconKey = 'utensils' | 'mic' | 'cart' | 'truck' | 'music' | 'clipboard';
-
 export interface ProjectItem {
   id: string;
+  number: string;
   title: string;
-  iconKey: ProjectIconKey;
-  iconTintClass: string;
-  statusLabel: string;
-  statusTone: 'live' | 'wip' | 'team';
+  statusLabel?: string;
+  statusTone?: 'live' | 'wip' | 'team';
   tagline: string;
   summary: string;
   roleSummary: string;
   problemSolved: string;
   businessImpact: string;
+  cardHighlights?: string[];
   allHighlights: string[];
   testingNotes: string[];
   architectureFlow?: ArchitectureNode[];
@@ -48,16 +46,20 @@ export interface ProjectItem {
 
 export interface EngineeringNote {
   id: string;
+  letter: string;
   area: string;
   projectRef: string;
+  projectId: string;
   title: string;
-  summary: string;
-  mechanism: string;
+  problem: string;
+  solution: string;
+  details: string;
+  technologies: string[];
 }
 
 export interface StackGroup {
   label: string;
-  items: string[];
+  items: { name: string; primary?: boolean }[];
 }
 
 export interface SocialLink {

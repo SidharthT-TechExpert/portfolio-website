@@ -1,20 +1,21 @@
-import { useEffect, useState, type MouseEvent } from 'react';
-import { PROFILE } from '../data/portfolio';
+import { useState, type MouseEvent } from 'react';
+import { FEATURED_PROJECTS, PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../hooks/usePortfolioEffects';
-import { DownloadIcon, GitHubIcon, HeroTechBadges } from './ui/Effects';
+import { DownloadIcon, ExternalArrowIcon, GitHubIcon, LinkedInIcon } from './ui/Effects';
 
-export function Hero() {
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
-  );
+interface HeroProps {
+  onInspectProject: (id: string) => void;
+}
 
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const onChange = () => setIsDesktop(mq.matches);
-    onChange();
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+const HERO_PREVIEW_IDS = ['speak-and-shine', 'electro', 'doga'] as const;
+
+export function Hero({ onInspectProject }: HeroProps) {
+  const previewProjects = HERO_PREVIEW_IDS.map((id) =>
+    FEATURED_PROJECTS.find((p) => p.id === id)
+  ).filter((p): p is NonNullable<typeof p> => Boolean(p && p.screenshot));
+
+  const [activeId, setActiveId] = useState<string>(previewProjects[0]?.id ?? 'speak-and-shine');
+  const activeProject = previewProjects.find((p) => p.id === activeId) ?? previewProjects[0];
 
   const handleScrollLink = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -22,203 +23,275 @@ export function Hero() {
   };
 
   return (
-    <section id="hero" className="relative overflow-hidden bg-[#05080F]" aria-label="Introduction">
-      {/* Main Split Hero with Atmospheric Obsidian Cobalt Horizon */}
-      <div className="relative overflow-hidden">
-        {isDesktop && (
-          <div className="pointer-events-none select-none absolute inset-y-0 right-0 w-[68%]" aria-hidden="true">
-            <img
-              src="/hero-horizon.webp"
-              alt=""
-              width={960}
-              height={540}
-              fetchPriority="high"
-              className="w-full h-full object-cover object-center brightness-110 saturate-110"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(90deg, #05080F 0%, rgba(5,8,15,0.42) 22%, transparent 48%), linear-gradient(180deg, rgba(5,8,15,0.45) 0%, transparent 15%, transparent 78%, #05080F 100%)',
-              }}
-            />
-          </div>
-        )}
+    <section
+      id="hero"
+      className="relative overflow-hidden border-b border-white/[0.09] bg-[#080B11]"
+      aria-label="Introduction"
+    >
+      {/* Subtle Ambient Corner Depth, Fine Texture & Architectural Arcs */}
+      <svg
+        className="pointer-events-none select-none absolute inset-0 w-full h-full hidden md:block"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="heroMicroTexture" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="14" r="0.7" fill="#94A3B8" fillOpacity="0.16" />
+          </pattern>
+          <radialGradient id="heroGlowTL" cx="8%" cy="16%" r="44%">
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.15" />
+            <stop offset="55%" stopColor="#1E3A8A" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#080B11" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="heroGlowBR" cx="84%" cy="84%" r="46%">
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.17" />
+            <stop offset="55%" stopColor="#1E3A8A" stopOpacity="0.05" />
+            <stop offset="100%" stopColor="#080B11" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="heroNavyWash" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0B111D" stopOpacity="0.65" />
+            <stop offset="50%" stopColor="#080B11" stopOpacity="0" />
+            <stop offset="100%" stopColor="#0B1220" stopOpacity="0.55" />
+          </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#heroNavyWash)" />
+        <rect width="100%" height="100%" fill="url(#heroMicroTexture)" />
+        <rect width="100%" height="100%" fill="url(#heroGlowTL)" />
+        <rect width="100%" height="100%" fill="url(#heroGlowBR)" />
+        <path
+          d="M -60 190 Q 95 90 120 -30"
+          fill="none"
+          stroke="#3B82F6"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+        />
+        <path
+          d="M 1080 650 Q 1240 470 1480 430"
+          fill="none"
+          stroke="#3B82F6"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+        />
+      </svg>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 lg:pt-10 lg:pb-10 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-            {/* Left Identity Column */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" aria-hidden="true" />
-                <span>{PROFILE.role}</span>
-              </div>
+      {/* Subtle Dotted Grid Accents (Desktop Only) */}
+      <div
+        className="pointer-events-none select-none hidden lg:grid grid-cols-5 gap-2.5 absolute top-8 right-10 opacity-45"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 15 }).map((_, i) => (
+          <span key={i} className="w-[3px] h-[3px] rounded-full bg-[#3B82F6]/65" />
+        ))}
+      </div>
+      <div
+        className="pointer-events-none select-none hidden lg:grid grid-cols-5 gap-2.5 absolute bottom-8 left-10 opacity-35"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 15 }).map((_, i) => (
+          <span key={i} className="w-[3px] h-[3px] rounded-full bg-[#3B82F6]/55" />
+        ))}
+      </div>
 
-              <div className="space-y-2.5">
-                <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.04] text-white">
-                  <span className="block">Hi, I&apos;m</span>
-                  <span className="block text-[#3B82F6]">{PROFILE.name}</span>
-                </h1>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[38ch]">
-                  {PROFILE.heroSummary}
+      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-9 pb-10 sm:pt-12 sm:pb-12 lg:pt-16 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[40fr_60fr] gap-10 lg:gap-12 items-center">
+          {/* Left Column: Introduction */}
+          <div className="hero-enter space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E131B]/95 border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-[#B4BCC8]">
+                {PROFILE.heroEyebrow}
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] leading-[1.06] text-[#F2F4F7] pb-1">
+                <span className="block">Hi, I&apos;m</span>
+                <span className="relative inline-block">
+                  <span>Sidharth </span>
+                  <span className="text-[#3B82F6]">T.</span>
+                  <svg
+                    className="absolute -bottom-2 left-[69%] w-[28%] h-2.5 text-[#3B82F6]/90 pointer-events-none"
+                    viewBox="0 0 120 14"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 10.5C34 4.5 74 3.2 116 6.5"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </h1>
+
+              <div className="pl-3.5 border-l-2 border-[#2563EB]">
+                <p className="text-lg sm:text-[1.3rem] font-semibold tracking-[-0.015em] text-[#F2F4F7] leading-snug">
+                  {PROFILE.heroHeadline}
                 </p>
               </div>
 
-              <HeroTechBadges />
-
-              <div className="flex flex-wrap items-center gap-3 pt-0.5">
-                <a
-                  href="#projects"
-                  onClick={(e) => handleScrollLink(e, 'projects')}
-                  className="btn-cobalt !rounded-full !px-5 !py-2.5"
-                >
-                  <span>View Projects</span>
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </a>
-
-                <a
-                  href="#contact"
-                  onClick={(e) => handleScrollLink(e, 'contact')}
-                  className="btn-outline-dark !rounded-full !px-5 !py-2.5"
-                >
-                  <svg className="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <polyline points="3 7 12 13 21 7" />
-                  </svg>
-                  <span>Get in Touch</span>
-                </a>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3.5 text-xs text-slate-300 pt-0.5">
-                <a
-                  href={PROFILE.resumeUrl}
-                  download={PROFILE.resumeFileName}
-                  className="inline-flex items-center gap-1.5 text-[#93C5FD] hover:text-white font-medium transition-colors py-0.5"
-                >
-                  <DownloadIcon className="w-3.5 h-3.5" />
-                  <span>Resume PDF</span>
-                </a>
-                <span className="text-slate-600" aria-hidden="true">/</span>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors py-0.5"
-                >
-                  <GitHubIcon className="w-3.5 h-3.5" />
-                  <span>GitHub</span>
-                </a>
-                <span className="text-slate-600" aria-hidden="true">/</span>
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-white transition-colors py-0.5"
-                >
-                  <span>LinkedIn</span>
-                </a>
-              </div>
+              <p className="text-[15.5px] sm:text-base text-[#B4BCC8] leading-[1.6] max-w-[44ch]">
+                {PROFILE.heroDescription}
+              </p>
             </div>
 
-            {/* Right Framed 3D Perspective Laptop Code Display */}
-            <div className="lg:col-span-7">
-              <div className="relative mx-auto max-w-[560px] lg:ml-auto lg:[transform:perspective(1100px)_rotateY(-9deg)_rotateX(3deg)]">
-                <div className="rounded-t-2xl border border-[#3B82F6]/45 bg-[#070B13]/95 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.92),0_0_45px_-18px_rgba(59,130,246,0.4)] overflow-hidden">
-                  {/* Editor Top Bar */}
-                  <div className="px-4 py-2.5 border-b border-white/[0.08] bg-[#0B1220] flex items-center gap-4">
-                    <div className="flex items-center gap-1.5 flex-shrink-0" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-                    </div>
-                    <div className="font-mono text-xs text-slate-200 bg-white/[0.06] border border-white/[0.08] px-3 py-1 rounded-md inline-flex items-center gap-2">
-                      <span>developer.ts</span>
-                      <span className="text-slate-400" aria-hidden="true">&times;</span>
-                    </div>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#projects"
+                onClick={(e) => handleScrollLink(e, 'projects')}
+                className="btn-primary group"
+              >
+                <span>View Projects</span>
+                <span className="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">
+                  &rarr;
+                </span>
+              </a>
+
+              <a
+                href={PROFILE.resumeUrl}
+                download={PROFILE.resumeFileName}
+                className="btn-secondary"
+              >
+                <DownloadIcon className="w-4 h-4 text-[#B4BCC8]" />
+                <span>Download Resume</span>
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-sm text-[#A1AAB7]">
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#F2F4F7] transition-colors py-1"
+              >
+                <GitHubIcon className="w-4 h-4" />
+                <span>GitHub</span>
+              </a>
+              <span className="h-3.5 w-px bg-white/[0.14]" aria-hidden="true" />
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/li inline-flex items-center gap-1.5 hover:text-[#F2F4F7] transition-colors py-1"
+              >
+                <LinkedInIcon className="w-4 h-4" />
+                <span>LinkedIn</span>
+                <ExternalArrowIcon className="w-3 h-3 text-[#7B8698] group-hover/li:text-[#F2F4F7] group-hover/li:translate-x-0.5 group-hover/li:-translate-y-0.5 transition-all duration-150" />
+              </a>
+              <span className="h-3.5 w-px bg-white/[0.14]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span>Remote Ready</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Featured Project Showcase */}
+          {activeProject?.screenshot && (
+            <div className="hero-enter-delay">
+              <div className="relative max-w-[700px] w-full lg:ml-auto rounded-xl bg-[#0D1118] border border-white/[0.11] hover:border-white/[0.18] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 overflow-hidden">
+                {/* Showcase Navigation Bar */}
+                <div className="px-3.5 sm:px-4 py-2.5 bg-[#111722] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    className="flex items-center gap-1.5 overflow-x-auto max-w-full flex-nowrap"
+                    role="tablist"
+                    aria-label="Featured live screenshots"
+                  >
+                    {previewProjects.map((proj) => {
+                      const selected = proj.id === activeProject.id;
+                      return (
+                        <button
+                          key={proj.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={selected}
+                          onClick={() => setActiveId(proj.id)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-colors duration-150 ${
+                            selected
+                              ? 'bg-[#1A2232] text-[#F2F4F7] border border-[#3B82F6]/60'
+                              : 'text-[#94A3B8] hover:text-[#F2F4F7] border border-transparent hover:bg-white/[0.04]'
+                          }`}
+                        >
+                          {proj.title}
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  {/* Line-Numbered Code Surface */}
-                  <div className="px-4 py-4 sm:px-6 sm:py-5 font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto bg-[#060A12]/95">
-                    <div className="flex gap-4">
-                      <div className="select-none text-slate-500 text-right tabular-nums" aria-hidden="true">
-                        <div>1</div>
-                        <div>2</div>
-                        <div>3</div>
-                        <div>4</div>
-                        <div>5</div>
-                        <div>6</div>
-                      </div>
-                      <pre className="text-slate-200 m-0">
-                        <code>
-                          <span className="text-[#60A5FA]">const</span> <span className="text-white">developer</span> = {'{\n'}
-                          {'  '}<span className="text-slate-400">name</span>: <span className="text-[#93C5FD]">&quot;{PROFILE.name}&quot;</span>,{'\n'}
-                          {'  '}<span className="text-slate-400">role</span>: <span className="text-[#93C5FD]">&quot;{PROFILE.role}&quot;</span>,{'\n'}
-                          {'  '}<span className="text-slate-400">stack</span>: [<span className="text-emerald-300">&quot;Node.js&quot;</span>, <span className="text-emerald-300">&quot;NestJS&quot;</span>, <span className="text-emerald-300">&quot;MongoDB&quot;</span>],{'\n'}
-                          {'  '}<span className="text-slate-400">focus</span>: <span className="text-[#93C5FD]">&quot;Build · Ship · Scale&quot;</span>{'\n'}
-                          {'}'};
-                        </code>
-                      </pre>
-                    </div>
-                  </div>
+                  {activeProject.demoUrl && (
+                    <a
+                      href={activeProject.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-[#60A5FA] hover:text-[#F2F4F7] inline-flex items-center gap-1 transition-colors px-1 py-0.5 whitespace-nowrap"
+                    >
+                      <span>{activeProject.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                      <ExternalArrowIcon className="w-3 h-3" />
+                    </a>
+                  )}
                 </div>
 
-                {/* MacBook Deck Lip */}
-                <div
-                  className="mx-auto h-3 w-[106%] -ml-[3%] rounded-b-xl bg-[#111827] border-x border-b border-white/[0.14] flex justify-center items-start shadow-lg"
-                  aria-hidden="true"
+                {/* Project Screenshot Viewport */}
+                <button
+                  type="button"
+                  onClick={() => onInspectProject(activeProject.id)}
+                  aria-label={`Open ${activeProject.title} engineering case study`}
+                  className="group w-full block p-2.5 sm:p-3.5 bg-[#0A0E15] text-left cursor-pointer focus-visible:outline-none"
                 >
-                  <div className="w-20 h-1 rounded-b bg-white/20" />
+                  <div
+                    key={activeProject.id}
+                    className="hero-tab-fade rounded-lg overflow-hidden border border-white/[0.09] bg-[#080B11]"
+                  >
+                    <img
+                      src={activeProject.screenshot.src}
+                      alt={activeProject.screenshot.alt}
+                      width={activeProject.screenshot.width}
+                      height={activeProject.screenshot.height}
+                      fetchPriority="high"
+                      className="w-full aspect-[16/9] block object-contain bg-[#080B11] transition-transform duration-300 group-hover:scale-[1.012]"
+                    />
+                  </div>
+                </button>
+
+                {/* Showcase Footer */}
+                <div className="px-4 py-3 bg-[#111722]/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span
+                    key={`${activeProject.id}-stack`}
+                    className="hero-tab-fade inline-flex items-center gap-2 text-[#B4BCC8] truncate font-mono"
+                  >
+                    <svg
+                      className="w-3.5 h-3.5 text-[#3B82F6] flex-shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      aria-hidden="true"
+                    >
+                      <polygon points="12 3 3 8 12 13 21 8 12 3" />
+                      <polyline points="3 13 12 18 21 13" />
+                      <polyline points="3 17.5 12 22 21 17.5" />
+                    </svg>
+                    <span className="truncate">{activeProject.techStack.slice(0, 4).join(' · ')}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onInspectProject(activeProject.id)}
+                    className="group/btn font-medium text-[#F2F4F7] hover:text-[#60A5FA] transition-colors inline-flex items-center gap-1 py-0.5"
+                  >
+                    <span>Inspect project</span>
+                    <span
+                      className="transition-transform duration-150 group-hover/btn:translate-x-0.5"
+                      aria-hidden="true"
+                    >
+                      &rarr;
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Compact 3-Column Fact Bar Matching Reference Above-the-Fold Rhythm */}
-      <div className="border-y border-white/[0.08] bg-[#070B13]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-          <div className="py-3.5 sm:py-4 md:pr-6 flex items-center gap-3.5">
-            <div className="w-9 h-9 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#3B82F6] flex items-center justify-center flex-shrink-0" aria-hidden="true">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                <polygon points="12 3 3 8 12 13 21 8 12 3" />
-                <polyline points="3 13 12 18 21 13" />
-                <polyline points="3 17.5 12 22 21 17.5" />
-              </svg>
-            </div>
-            <div>
-              <div className="text-base sm:text-lg font-bold text-white tabular-nums">6 Featured</div>
-              <div className="text-xs text-slate-300">Projects Built</div>
-            </div>
-          </div>
-
-          <div className="py-3.5 sm:py-4 md:px-6 flex items-center gap-3.5">
-            <div className="w-9 h-9 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#3B82F6] flex items-center justify-center flex-shrink-0" aria-hidden="true">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-              </svg>
-            </div>
-            <div>
-              <div className="text-base sm:text-lg font-bold text-white tabular-nums">5-Dev Team</div>
-              <div className="text-xs text-slate-300">Lead &amp; Collaborations</div>
-            </div>
-          </div>
-
-          <div className="py-3.5 sm:py-4 md:pl-6 flex items-center gap-3.5">
-            <div className="w-9 h-9 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#3B82F6] flex items-center justify-center flex-shrink-0" aria-hidden="true">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                <path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z" />
-              </svg>
-            </div>
-            <div>
-              <div className="text-base sm:text-lg font-bold text-white">{PROFILE.availability}</div>
-              <div className="text-xs text-slate-300">Full Stack · API · Deployment</div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

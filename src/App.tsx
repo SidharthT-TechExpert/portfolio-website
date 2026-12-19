@@ -29,7 +29,7 @@ export function App() {
       <Navbar />
 
       <main id="main-content" className="min-h-screen">
-        <Hero />
+        <Hero onInspectProject={openProjectById} />
         <Projects selectedProject={selectedProject} onSelectProject={setSelectedProject} />
         <Engineering onInspectProject={openProjectById} />
         <About />

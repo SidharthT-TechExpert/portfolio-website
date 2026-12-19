@@ -92,18 +92,20 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 scroll-mt-16" aria-label="Contact Section">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Direct Channels */}
+    <section id="contact" className="py-14 sm:py-20 bg-[#080B11] scroll-mt-16" aria-label="Contact Section">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Direct Contact & Social Links */}
           <div className="lg:col-span-5 space-y-6">
-            <div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-                <span className="text-[#3B82F6] font-mono" aria-hidden="true">/</span>
-                <span>Get in Touch</span>
+            <div className="space-y-2">
+              <p className="font-mono text-xs tracking-[0.12em] uppercase text-[#707B8B]">
+                Contact
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#F2F4F7] tracking-tight">
+                Let&apos;s Connect
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 mt-2">
-                Hiring for a full-stack or backend role? Send a message or grab my resume below. Replies within 24 hours.
+              <p className="text-sm sm:text-base text-[#A1AAB7] leading-relaxed">
+                Looking for a full-stack or backend developer? Send a message or reach out directly. Replies within 24 hours.
               </p>
             </div>
 
@@ -112,54 +114,62 @@ export function Contact() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label={`Copy email address ${PROFILE.email}`}
-                className="btn-outline-dark text-sm px-3.5"
+                className="btn-secondary text-sm px-3.5"
               >
-                <span className="font-mono text-xs sm:text-sm">{PROFILE.email}</span>
-                <span className="px-2 py-0.5 rounded bg-[#2563EB]/20 text-[#93C5FD] text-xs font-semibold">
-                  {copied ? 'Copied' : 'Copy'}
+                <span className="font-mono text-xs sm:text-sm text-[#F2F4F7]">{PROFILE.email}</span>
+                <span
+                  className={`px-2 py-0.5 rounded border text-xs font-mono font-medium transition-colors ${
+                    copied
+                      ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                      : 'bg-[#101318] border-white/[0.1] text-[#3478F6]'
+                  }`}
+                >
+                  {copied ? 'Copied!' : 'Copy'}
                 </span>
               </button>
 
               <a
                 href={PROFILE.resumeUrl}
                 download={PROFILE.resumeFileName}
-                className="btn-outline-dark text-sm px-3.5"
+                className="btn-secondary text-sm px-3.5"
               >
-                <DownloadIcon className="w-4 h-4 text-[#3B82F6]" />
-                <span>Resume PDF</span>
+                <DownloadIcon className="w-4 h-4 text-[#A1AAB7]" />
+                <span>Download Resume</span>
               </a>
             </div>
 
-            <div className="dark-card divide-y divide-white/[0.08]">
+            <div className="editorial-panel divide-y divide-white/[0.09]">
               {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.name}
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 flex items-center justify-between gap-3 text-sm hover:bg-white/[0.03] transition-colors"
+                  className="px-4 py-3 flex items-center justify-between gap-3 text-sm hover:bg-[#151A21] transition-colors"
                 >
-                  <span className="font-semibold text-white">{s.name}</span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300">
+                  <span className="font-medium text-[#F2F4F7]">{s.name}</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A1AAB7]">
                     <span>{s.username}</span>
-                    <ExternalArrowIcon className="w-3.5 h-3.5 text-[#3B82F6]" />
+                    <ExternalArrowIcon className="w-3.5 h-3.5 text-[#3478F6]" />
                   </span>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Direct Message Form */}
-          <div className="lg:col-span-7 dark-card p-5 sm:p-8">
+          {/* Contact Form */}
+          <div className="lg:col-span-7 editorial-panel p-5 sm:p-8">
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div>
-                <h3 className="font-heading text-lg font-bold text-white">Send a Message</h3>
-                <p className="text-xs text-slate-400 mt-0.5">Delivered directly to {PROFILE.email}.</p>
+                <h3 className="text-lg font-semibold text-[#F2F4F7]">Send a Message</h3>
+                <p className="text-xs text-[#707B8B] mt-0.5 font-mono">
+                  Delivered to {PROFILE.email}
+                </p>
               </div>
 
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-200 mb-1.5">
-                  Name <span className="text-[#3B82F6]">*</span>
+                <label htmlFor="name" className="block text-sm font-medium text-[#F2F4F7] mb-1.5">
+                  Name <span className="text-[#3478F6]">*</span>
                 </label>
                 <input
                   type="text"
@@ -175,7 +185,7 @@ export function Contact() {
                   autoComplete="name"
                   aria-invalid={Boolean(touched.name && errors.name)}
                   aria-describedby={touched.name && errors.name ? 'name-error' : undefined}
-                  className={`dark-field ${touched.name && errors.name ? 'dark-field-error' : ''}`}
+                  className={`editorial-field ${touched.name && errors.name ? 'editorial-field-error' : ''}`}
                 />
                 {touched.name && errors.name && (
                   <span id="name-error" role="alert" className="text-xs text-red-400 mt-1 block font-medium">
@@ -185,8 +195,8 @@ export function Contact() {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-200 mb-1.5">
-                  Email <span className="text-[#3B82F6]">*</span>
+                <label htmlFor="email" className="block text-sm font-medium text-[#F2F4F7] mb-1.5">
+                  Email <span className="text-[#3478F6]">*</span>
                 </label>
                 <input
                   type="email"
@@ -201,7 +211,7 @@ export function Contact() {
                   autoComplete="email"
                   aria-invalid={Boolean(touched.email && errors.email)}
                   aria-describedby={touched.email && errors.email ? 'email-error' : undefined}
-                  className={`dark-field ${touched.email && errors.email ? 'dark-field-error' : ''}`}
+                  className={`editorial-field ${touched.email && errors.email ? 'editorial-field-error' : ''}`}
                 />
                 {touched.email && errors.email && (
                   <span id="email-error" role="alert" className="text-xs text-red-400 mt-1 block font-medium">
@@ -211,8 +221,8 @@ export function Contact() {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-200 mb-1.5">
-                  Message <span className="text-[#3B82F6]">*</span>
+                <label htmlFor="message" className="block text-sm font-medium text-[#F2F4F7] mb-1.5">
+                  Message <span className="text-[#3478F6]">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -227,7 +237,7 @@ export function Contact() {
                   placeholder="Tell me about your role or project"
                   aria-invalid={Boolean(touched.message && errors.message)}
                   aria-describedby={touched.message && errors.message ? 'message-error' : undefined}
-                  className={`dark-field resize-y min-h-[112px] ${touched.message && errors.message ? 'dark-field-error' : ''}`}
+                  className={`editorial-field resize-y min-h-[112px] ${touched.message && errors.message ? 'editorial-field-error' : ''}`}
                 />
                 {touched.message && errors.message && (
                   <span id="message-error" role="alert" className="text-xs text-red-400 mt-1 block font-medium">
@@ -236,7 +246,7 @@ export function Contact() {
                 )}
               </div>
 
-              <button type="submit" disabled={loading} className="btn-cobalt w-full justify-center">
+              <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
                 {!loading ? 'Send Message' : 'Sending Message...'}
               </button>
 
@@ -244,16 +254,16 @@ export function Contact() {
                 {success && (
                   <div
                     role="status"
-                    className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium"
+                    className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium"
                   >
-                    Message received! A confirmation email has been sent to your inbox.
+                    Message sent. A confirmation email has been delivered to your inbox.
                   </div>
                 )}
 
                 {errorMessage && (
                   <div
                     role="alert"
-                    className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium"
+                    className="p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium"
                   >
                     {errorMessage}
                   </div>
