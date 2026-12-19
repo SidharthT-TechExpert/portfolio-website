@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { FEATURED_PROJECTS } from '../data/portfolio';
 import type { ProjectItem } from '../types/portfolio';
 import { ExternalArrowIcon, GitHubIcon, ProjectGlyph } from './ui/Effects';
@@ -189,48 +189,47 @@ interface ProjectsProps {
 }
 
 export function Projects({ selectedProject, onSelectProject }: ProjectsProps) {
-  const [showAll, setShowAll] = useState(true);
-  const visibleProjects = showAll ? FEATURED_PROJECTS : FEATURED_PROJECTS.slice(0, 3);
   const screenshotProjects = FEATURED_PROJECTS.filter((p) => Boolean(p.screenshot));
 
   return (
-    <section id="projects" className="py-12 sm:py-16 border-b border-white/[0.07] scroll-mt-16" aria-label="Featured Projects">
+    <section id="projects" className="pt-8 pb-12 sm:pt-10 sm:pb-16 border-b border-white/[0.07] scroll-mt-16" aria-label="Featured Projects">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-7 sm:mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5 sm:mb-6">
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
             <span className="text-[#3B82F6] font-mono" aria-hidden="true">/</span>
             <span>Featured Projects</span>
           </h2>
 
-          <button
-            type="button"
-            onClick={() => setShowAll((prev) => !prev)}
-            aria-expanded={showAll}
+          <a
+            href="#project-screens"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-white transition-colors py-1"
           >
-            <span>{showAll ? 'Show Top 3' : `View All ${FEATURED_PROJECTS.length} Projects`}</span>
+            <span>View App Previews</span>
             <span aria-hidden="true">&rarr;</span>
-          </button>
+          </a>
         </div>
 
-        {/* Clean 3-Column Card Grid Matching Reference Screenshot */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {visibleProjects.map((project) => (
+        {/* Clean 3-Column Card Grid Matching Reference Visual Proportions */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {FEATURED_PROJECTS.map((project) => (
             <article
               key={project.id}
-              className="dark-card dark-card-interactive p-5 flex flex-col justify-between gap-4"
+              className="dark-card dark-card-interactive p-4 sm:p-5 flex flex-col justify-between gap-3.5"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="flex items-start gap-3 min-w-0">
                     <div className={`w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0 ${project.iconTintClass}`}>
                       <ProjectGlyph kind={project.iconKey} className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-heading text-lg font-bold text-white leading-snug truncate">{project.title}</h3>
-                      <div className="mt-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-heading text-base sm:text-lg font-bold text-white leading-snug truncate">
+                          {project.title}
+                        </h3>
                         <StatusLabel label={project.statusLabel} tone={project.statusTone} />
                       </div>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-1">{project.summary}</p>
                     </div>
                   </div>
 
@@ -238,35 +237,33 @@ export function Projects({ selectedProject, onSelectProject }: ProjectsProps) {
                     type="button"
                     onClick={() => onSelectProject(project)}
                     aria-label={`View ${project.title} details`}
-                    className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/[0.06] flex-shrink-0 transition-colors"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/[0.06] flex-shrink-0 transition-colors"
                   >
                     <ExternalArrowIcon className="w-4 h-4" />
                   </button>
                 </div>
-
-                <p className="text-sm text-slate-300 leading-relaxed mt-3.5">{project.summary}</p>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 <div className="flex flex-wrap gap-1.5">
                   {project.techStack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#121927] text-slate-200 border border-white/[0.07]"
+                      className="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#121927] text-slate-200 border border-white/[0.07]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs">
+                <div className="pt-2.5 border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-3">
                     {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-medium text-slate-300 hover:text-white transition-colors py-1"
+                        className="inline-flex items-center gap-1.5 font-medium text-slate-300 hover:text-white transition-colors py-0.5"
                       >
                         <GitHubIcon className="w-3.5 h-3.5" />
                         <span>GitHub</span>
@@ -279,7 +276,7 @@ export function Projects({ selectedProject, onSelectProject }: ProjectsProps) {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-[#60A5FA] hover:text-white transition-colors py-1"
+                        className="inline-flex items-center gap-1 font-semibold text-[#60A5FA] hover:text-white transition-colors py-0.5"
                       >
                         <span>{project.demoLabel ?? 'Live'}</span>
                         <ExternalArrowIcon className="w-3 h-3" />
@@ -290,7 +287,7 @@ export function Projects({ selectedProject, onSelectProject }: ProjectsProps) {
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="font-medium text-slate-300 hover:text-[#60A5FA] transition-colors py-1"
+                    className="font-medium text-slate-300 hover:text-[#60A5FA] transition-colors py-0.5"
                   >
                     Specs &rarr;
                   </button>
@@ -301,7 +298,7 @@ export function Projects({ selectedProject, onSelectProject }: ProjectsProps) {
         </div>
 
         {/* Compact Real Screenshot Gallery */}
-        <div className="mt-8 pt-6 border-t border-white/[0.07]">
+        <div id="project-screens" className="mt-8 pt-6 border-t border-white/[0.07] scroll-mt-20">
           <div className="text-xs font-mono text-slate-400 mb-3">Shipped application screenshots (click to inspect)</div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {screenshotProjects.map((project) => (

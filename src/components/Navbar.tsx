@@ -54,7 +54,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#05080F]/95 border-b border-white/[0.06]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
         <a
           href="#hero"
           onClick={(e) => handleAnchorClick(e, 'hero')}
@@ -67,7 +67,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1.5" aria-label="Primary navigation">
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -76,9 +76,9 @@ export function Navbar() {
                 href={`#${item.id}`}
                 onClick={(e) => handleAnchorClick(e, item.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#2563EB]/20 text-white border border-[#3B82F6]/40'
+                    ? 'bg-[#2563EB]/25 text-white border border-[#3B82F6]/40'
                     : 'text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent'
                 }`}
               >
@@ -92,7 +92,7 @@ export function Navbar() {
           <a
             href="#contact"
             onClick={(e) => handleAnchorClick(e, 'contact')}
-            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl text-sm font-semibold text-white bg-white/[0.04] border border-white/[0.14] hover:border-[#3B82F6]/50 hover:bg-[#2563EB]/15 transition-colors whitespace-nowrap"
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-1.5 min-h-[38px] rounded-full text-sm font-semibold text-white bg-white/[0.04] border border-white/[0.15] hover:border-[#3B82F6]/55 hover:bg-[#2563EB]/15 transition-colors whitespace-nowrap"
           >
             <ExternalArrowIcon className="w-3.5 h-3.5 text-[#3B82F6]" />
             <span>Let&apos;s Connect</span>

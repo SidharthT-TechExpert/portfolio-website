@@ -91,54 +91,54 @@ export function HeroTechBadges() {
   const badges = [
     {
       label: 'Node.js',
-      color: 'text-emerald-400',
+      boxClass: 'bg-[#0C1422] border-white/[0.09]',
       svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <polygon points="12 2.5 20 7.2 20 16.8 12 21.5 4 16.8 4 7.2 12 2.5" />
-          <path d="M9 14.5V9.5l6 5V9.5" />
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <polygon points="12 2.5 20.2 7.25 20.2 16.75 12 21.5 3.8 16.75 3.8 7.25" stroke="#4ADE80" strokeWidth="1.9" fill="rgba(74,222,128,0.12)" />
+          <path d="M9.5 14.5V9.5l5 5V9.5" stroke="#4ADE80" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
     },
     {
       label: 'NestJS',
-      color: 'text-rose-400',
+      boxClass: 'bg-[#0C1422] border-white/[0.09]',
       svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 3c4.5 1 7.5 4.8 7.5 9.2 0 4.8-3.8 8.3-8.5 8.8-3.6-.3-6.5-3.2-6.5-6.8 0-3.3 2.5-5.8 5.6-5.8 2.2 0 4 1.6 4 3.7" />
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <path d="M12 3.2c4.4.9 7.5 4.5 7.5 8.8 0 4.6-3.7 8.1-8.2 8.7-3.4-.3-6.3-3-6.3-6.5 0-3.1 2.4-5.5 5.4-5.5 2 0 3.7 1.4 3.7 3.3 0 1.4-1 2.5-2.3 2.7" stroke="#F43F5E" strokeWidth="2.1" strokeLinecap="round" />
         </svg>
       ),
     },
     {
       label: 'MongoDB',
-      color: 'text-emerald-400',
+      boxClass: 'bg-[#0C1422] border-white/[0.09]',
       svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 3c3.5 3.6 5.2 7.2 5.2 10.6 0 3.2-2.2 5.6-5.2 6.8-3-1.2-5.2-3.6-5.2-6.8C6.8 10.2 8.5 6.6 12 3z" />
-          <path d="M12 12v9.5" />
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <path d="M12 3c3.4 3.5 5 7 5 10.3 0 3.1-2.1 5.4-5 6.6-2.9-1.2-5-3.5-5-6.6C7 10 8.6 6.5 12 3z" fill="#22C55E" fillOpacity="0.22" stroke="#22C55E" strokeWidth="1.8" />
+          <path d="M12 11v9.5" stroke="#4ADE80" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       ),
     },
     {
       label: 'TypeScript',
-      color: 'text-blue-400',
+      boxClass: 'bg-[#0C1422] border-white/[0.09]',
       svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <path d="M7.5 10.5h5M10 10.5v6M14.5 15.8c.4.5 1 .7 1.7.7 1 0 1.6-.5 1.6-1.3 0-.8-.5-1.1-1.6-1.4-1-.3-1.5-.7-1.5-1.4 0-.8.7-1.4 1.6-1.4.7 0 1.2.2 1.6.6" />
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3.5" fill="#2563EB" />
+          <path d="M7.5 10.8h5M10 10.8v5.8M14.3 15.8c.4.4 1 .7 1.7.7.9 0 1.5-.5 1.5-1.2 0-.7-.5-1-1.5-1.3-.9-.3-1.4-.6-1.4-1.3 0-.7.6-1.3 1.5-1.3.6 0 1.1.2 1.5.5" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
     },
     {
       label: 'Docker',
-      color: 'text-sky-400',
+      boxClass: 'bg-[#0C1422] border-white/[0.09]',
       svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-          <path d="M3 13.5h15.5c1.5 0 2.5-.6 3-1.8-.6-.4-1.5-.4-2.1 0-.1-1-.6-1.8-1.4-2.3-.5.7-.7 1.5-.5 2.4H3z" />
-          <path d="M4.5 13.5c.3 3.5 3 5.5 7 5.5 4.2 0 7.2-2 8.2-5.5" />
-          <rect x="6" y="10" width="2.5" height="2" />
-          <rect x="9.5" y="10" width="2.5" height="2" />
-          <rect x="13" y="10" width="2.5" height="2" />
-          <rect x="9.5" y="7" width="2.5" height="2" />
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <path d="M3 13.5h15.2c1.4 0 2.4-.5 2.8-1.6-.6-.4-1.4-.4-2 0-.1-.9-.5-1.6-1.2-2.1-.5.6-.6 1.4-.4 2.2H3z" stroke="#38BDF8" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M4.2 13.5c.3 3.4 2.8 5.3 6.8 5.3 4 0 6.8-1.9 7.8-5.3" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" strokeWidth="1.6" />
+          <rect x="6" y="10" width="2.4" height="2" fill="#38BDF8" />
+          <rect x="9.3" y="10" width="2.4" height="2" fill="#38BDF8" />
+          <rect x="12.6" y="10" width="2.4" height="2" fill="#38BDF8" />
+          <rect x="9.3" y="7.2" width="2.4" height="2" fill="#38BDF8" />
         </svg>
       ),
     },
@@ -150,7 +150,7 @@ export function HeroTechBadges() {
         <div
           key={b.label}
           title={b.label}
-          className={`w-10 h-10 rounded-xl bg-[#0B1019] border border-white/[0.1] flex items-center justify-center ${b.color}`}
+          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center ${b.boxClass}`}
         >
           {b.svg}
           <span className="sr-only">{b.label}</span>
