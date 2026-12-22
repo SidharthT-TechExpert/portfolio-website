@@ -2,7 +2,7 @@ import type { EngineeringSignal, ProjectItem, SocialLink } from '../types/portfo
 
 export const PROFILE = {
   name: 'Sidharth T.',
-  roleLine: 'FULL-STACK DEVELOPER / INDIA',
+  roleLine: 'FULL-STACK DEVELOPER',
   tagline: 'I build practical software, from APIs to products.',
   email: 'sidhartht900@gmail.com',
   location: 'Kannur, Kerala, India',
