@@ -1,14 +1,20 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
 import { sendContactMessage } from '../services/contactService';
 
 interface FormErrors {
   name?: string;
   email?: string;
+  subject?: string;
   message?: string;
 }
 
-function validateFields(values: { name: string; email: string; message: string }): FormErrors {
+function validateFields(values: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}): FormErrors {
   const errors: FormErrors = {};
   if (values.name.trim().length < 2) {
     errors.name = 'Please enter your name (minimum 2 characters).';
@@ -16,6 +22,9 @@ function validateFields(values: { name: string; email: string; message: string }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(values.email.trim())) {
     errors.email = 'Please enter a valid email address.';
+  }
+  if (values.subject.trim().length > 120) {
+    errors.subject = 'Subject must be 120 characters or fewer.';
   }
   if (values.message.trim().length < 10) {
     errors.message = 'Please enter a message (minimum 10 characters).';
@@ -28,6 +37,9 @@ export function Contact() {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const formLoadedAtRef = useRef<number>(Date.now());
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
   const [touched, setTouched] = useState<{ name: boolean; email: boolean; message: boolean }>({
     name: false,
     email: false,
@@ -39,7 +51,15 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const errors = validateFields({ name, email, message });
+  const errors = validateFields({ name, email, subject, message });
+
+  useEffect(() => {
+    if (cooldownSeconds <= 0) return;
+    const timer = window.setInterval(() => {
+      setCooldownSeconds((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldownSeconds]);
 
   const handleCopyEmail = async () => {
     try {
@@ -53,13 +73,13 @@ export function Contact() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (loading) return;
+    if (loading || cooldownSeconds > 0) return;
 
     setTouched({ name: true, email: true, message: true });
 
-    const currentErrors = validateFields({ name, email, message });
+    const currentErrors = validateFields({ name, email, subject, message });
     if (Object.keys(currentErrors).length > 0) {
-      const firstInvalidField = (['name', 'email', 'message'] as const).find(
+      const firstInvalidField = (['name', 'email', 'subject', 'message'] as const).find(
         (k) => currentErrors[k]
       );
       if (firstInvalidField) {
@@ -73,21 +93,23 @@ export function Contact() {
     setErrorMessage(null);
 
     try {
-      const formattedMessage = subject.trim()
-        ? `Subject: ${subject.trim()}\n\n${message.trim()}`
-        : message.trim();
-
       await sendContactMessage({
         name: name.trim(),
         email: email.trim(),
-        message: formattedMessage,
+        subject: subject.trim() || undefined,
+        message: message.trim(),
+        website: website.trim() || undefined,
+        formLoadedAt: formLoadedAtRef.current,
       });
       setSuccess(true);
       setName('');
       setEmail('');
       setSubject('');
       setMessage('');
+      setWebsite('');
       setTouched({ name: false, email: false, message: false });
+      setCooldownSeconds(15);
+      formLoadedAtRef.current = Date.now();
       window.setTimeout(() => setSuccess(false), 6000);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Message could not be sent. Please try again.';
@@ -272,6 +294,19 @@ export function Contact() {
                 </div>
               </div>
 
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="contact-website">Leave this field empty</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
               <div className="flex flex-col gap-gutter-xs">
                 <label
                   htmlFor="contact-subject"
@@ -283,11 +318,19 @@ export function Contact() {
                   id="contact-subject"
                   name="subject"
                   type="text"
+                  maxLength={120}
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="What is this about?"
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                   className="w-full min-h-[44px] bg-surface border border-outline-variant px-gutter-md py-gutter-sm text-body-md font-body text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-colors duration-state-change ease-state-change rounded-none"
                 />
+                {errors.subject && (
+                  <p id="contact-subject-error" className="font-body text-body-sm text-primary" role="alert">
+                    {errors.subject}
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-col gap-gutter-xs">
@@ -324,10 +367,16 @@ export function Contact() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || cooldownSeconds > 0}
                   className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none font-label text-label-lg uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-on-surface disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  <span>{loading ? 'SENDING MESSAGE...' : 'SEND MESSAGE →'}</span>
+                  <span>
+                    {loading
+                      ? 'SENDING MESSAGE...'
+                      : cooldownSeconds > 0
+                        ? `WAIT ${cooldownSeconds}S`
+                        : 'SEND MESSAGE →'}
+                  </span>
                 </button>
               </div>
 

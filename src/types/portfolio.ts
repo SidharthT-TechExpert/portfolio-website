@@ -1,7 +1,10 @@
 export interface ContactPayload {
   name: string;
   email: string;
+  subject?: string;
   message: string;
+  website?: string;
+  formLoadedAt?: number;
 }
 
 export interface ContactResponse {
