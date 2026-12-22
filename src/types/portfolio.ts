@@ -10,28 +10,43 @@ export interface ContactResponse {
   errors?: string[];
 }
 
-export interface ArchitectureNode {
-  title: string;
-  detail: string;
+export interface ArchitectureFlowNode {
+  tag: string;
+  label: string;
+  responsibility: string;
+  guard: string;
+  accent?: boolean;
+}
+
+export interface ProjectChallenge {
+  label: string;
+  text: string;
 }
 
 export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  statusLabel?: string;
-  statusTone?: 'live' | 'wip' | 'team';
-  tagline: string;
-  summary: string;
-  roleSummary: string;
-  problemSolved: string;
-  businessImpact: string;
-  cardHighlights?: string[];
-  allHighlights: string[];
-  testingNotes: string[];
-  architectureFlow?: ArchitectureNode[];
-  complianceNote?: string;
+  shortName: string;
+  domain: string;
+  statusLabel: string;
+  timelineBadge: string;
+  journeySummary: string;
+  isOrbiting?: boolean;
+  roleTitle: string;
+  ownershipLine: string;
+  badgeLabel: string;
+  orbitShell: 'inner' | 'outer';
+  desc: string;
   techStack: string[];
+  techShort: string;
+  fullStack?: string[];
+  previewRoute: string;
+  flowSummary: string;
+  architectureNodes: ArchitectureFlowNode[];
+  challenges: ProjectChallenge[];
+  testingNotes: string[];
+  complianceNote?: string;
   screenshot?: {
     src: string;
     alt: string;
@@ -44,22 +59,19 @@ export interface ProjectItem {
   demoLabel?: string;
 }
 
-export interface EngineeringNote {
+export interface EngineeringSignal {
   id: string;
-  letter: string;
-  area: string;
+  number: string;
+  title: string;
   projectRef: string;
   projectId: string;
-  title: string;
+  summary: string;
   problem: string;
-  solution: string;
-  details: string;
-  technologies: string[];
-}
-
-export interface StackGroup {
-  label: string;
-  items: { name: string; primary?: boolean }[];
+  approaches: string[];
+  stackLabel: string;
+  githubUrl?: string;
+  diagramBoxes: Array<{ label: string; highlight?: boolean }>;
+  diagramAriaLabel: string;
 }
 
 export interface SocialLink {

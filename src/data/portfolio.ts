@@ -1,104 +1,222 @@
-import type { EngineeringNote, ProjectItem, SocialLink, StackGroup } from '../types/portfolio';
+import type { EngineeringSignal, ProjectItem, SocialLink } from '../types/portfolio';
 
 export const PROFILE = {
-  name: 'Sidharth T',
-  role: 'Full-Stack Developer',
-  heroEyebrow: 'FULL-STACK DEVELOPER · KERALA, INDIA',
-  heroHeadline: 'I build reliable web applications.',
-  heroDescription:
-    'I build practical applications with Node.js, NestJS and modern database technologies.',
+  name: 'Sidharth T.',
+  roleLine: 'FULL-STACK DEVELOPER / INDIA',
+  tagline: 'I build practical software, from APIs to products.',
   email: 'sidhartht900@gmail.com',
   location: 'Kannur, Kerala, India',
-  availability: 'Open to Full-Stack & Backend roles (Remote)',
+  regionUpper: 'KERALA, INDIA',
+  availability: 'Remote or India · Full-Stack & Backend',
+  building: 'QuickBite · Multi-role POS',
+  approach: 'Understand → Engineer → Deliver',
   portfolioUrl: 'https://sidhartht.online/',
   githubUrl: 'https://github.com/SidharthT-TechExpert',
   linkedinUrl: 'https://www.linkedin.com/in/imsidharth-t/',
   resumeUrl: '/Sidharth-T-Resume.pdf',
-  resumeFileName: 'Sidharth_T_Resume.pdf',
+  resumeFileName: 'Sidharth-T-Resume.pdf',
 };
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
-    id: 'speak-and-shine',
+    id: 'quickbite',
     number: '01',
-    title: 'Speak & Shine',
-    statusLabel: 'Live',
-    statusTone: 'live',
-    tagline: 'AI English fluency lab',
-    summary: 'Speaking practice platform with WhatsApp prompts and AI feedback.',
-    roleSummary:
-      'Lead Architect across 1,299 of 1,503 commits: Express 5 video queue, 12-frame browser extractor, R2 Range magic-byte + SSRF guards, JWT grace revocation, and Docker/Nginx deployment.',
-    problemSolved:
-      'Replaces manual clip review with automated rubric scoring, browser frame extraction, and scheduled cohort prompts.',
-    businessImpact:
-      'Automates daily WhatsApp speaking missions, presigned media validation, and Razorpay cohort billing.',
-    cardHighlights: [
-      '12-frame browser Canvas extraction with SHA-256 hashing before upload',
-      'Presigned Cloudflare R2 ingestion validated via 8 KiB Range magic-byte checks',
-      'Baileys WhatsApp daily prompts, LiveKit rooms, and Groq Whisper + Llama scoring',
+    title: 'QuickBite',
+    shortName: 'QUICKBITE',
+    domain: 'Restaurant operations',
+    statusLabel: 'IN DEVELOPMENT',
+    timelineBadge: 'IN DEVELOPMENT',
+    journeySummary: 'Multi-role restaurant operations and slot-locking architecture.',
+    isOrbiting: true,
+    roleTitle: 'BACKEND & SYSTEM ARCHITECTURE',
+    ownershipLine: 'OWNERSHIP: BACKEND SCHEMA, SLOT LOCKING & ROLE API',
+    badgeLabel: 'ACTIVE BUILD',
+    orbitShell: 'outer',
+    desc: 'Multi-role restaurant operations platform preventing double-booked table slots and out-of-sync kitchen tickets across admin, floor, and kitchen teams.',
+    techStack: ['NESTJS', 'POSTGRESQL', 'REDIS'],
+    techShort: '· NestJS / PostgreSQL / Redis',
+    fullStack: ['NestJS', 'PostgreSQL', 'Redis', 'Next.js 15', 'Prisma 6'],
+    previewRoute: 'QUICKBITE · SYSTEM ARCHITECTURE FLOW',
+    flowSummary: 'FLOW: SLOT REQUEST → ATOMIC LOCK → TRANSACTIONAL ORDER STATE',
+    architectureNodes: [
+      {
+        tag: '01 · ROLE CLIENTS',
+        label: 'Admin / Floor / KDS',
+        responsibility: 'Routes subdomain-isolated requests from Admin, Owner, Outlet Floor, and public booking views.',
+        guard: 'Subdomain rewrites block internal operational routes from leaking on the public customer apex domain.',
+      },
+      {
+        tag: '02 · API & GUARDS',
+        label: 'NestJS RBAC',
+        responsibility: 'Separates outlet staff, owners, and platform admins over a shared NestJS 11 guard pipeline.',
+        guard: 'ThrottlerGuard, JwtAuthGuard, RolesGuard, and TenantScopeGuard validate scope plus Redis jti revocation.',
+      },
+      {
+        tag: '03 · CONCURRENCY',
+        label: 'Redis Slot Lock',
+        responsibility: 'Acquires short-lived atomic locks per table and time window before order creation.',
+        guard: 'TTL expiration + PostgreSQL pg_advisory_xact_lock prevents overlapping slot claims during burst bookings.',
+        accent: true,
+      },
+      {
+        tag: '04 · PERSISTENCE',
+        label: 'PostgreSQL',
+        responsibility: 'Commits transactional booking quotas, dish caps, and HMAC-SHA256 Digital VIP Passes.',
+        guard: 'Atomic transactions ensure slot capacities, holidays, and pre-arrival cut-off rules never drift out of sync.',
+      },
     ],
-    allHighlights: [
-      'Extracted 12 frames via Canvas in browser with SHA-256 hashing and direct presigned R2 uploads checked via 8 KiB Range reads.',
-      'Processed audio via 15-worker videoQueue, single-pass ffmpeg volumedetect, Redis securityCache hits, and Groq Whisper + Llama Vision.',
-      'Scheduled daily Baileys WhatsApp cohort prompts, LiveKit video sessions, Socket.io chat, and 18h/24h R2 cleanup crons.',
-      'Argon2id auth with 60s concurrent refresh grace, post-60s reuse revocation, 5-role RBAC, and Razorpay HMAC webhooks.',
+    challenges: [
+      {
+        label: '01 · CONCURRENCY',
+        text: 'PostgreSQL pg_advisory_xact_lock and Redis state guard table windows against double-bookings when multiple diners claim the same arrival slot.',
+      },
+      {
+        label: '02 · ROLE ISOLATION',
+        text: 'Granular NestJS guards separate platform admins, restaurant owners, and outlet managers across host-isolated Next.js 15 portals.',
+      },
+      {
+        label: '03 · STATE INTEGRITY',
+        text: 'Transactional PostgreSQL writes keep slot capacity, menu portion quotas, and 4-document KYC activation states synchronized.',
+      },
     ],
     testingNotes: [
-      'Vitest suite: 23/23 files (189/189 tests passing, mocked DB/APIs) plus 12/12 daily-reset tests',
-      'Vite build compiles 979 modules cleanly; unauthenticated /api/video/proxy SSRF hardening remains on backlog',
+      '9/9 NestJS Jest suites (57/57 tests, mocked Prisma/Redis) covering advisory locks, IDOR isolation, JWT revocation, and SSRF allowlists',
+      'Remaining scope in development: completing Billing/Kitchen/Orders module stubs and live domain launch',
     ],
-    architectureFlow: [
-      { title: 'Browser Capture', detail: '12-frame + RNNoise' },
-      { title: 'Express 5 API', detail: 'Range verify + JWT grace' },
-      { title: 'Queue + AI', detail: 'Groq · LiveKit · Baileys' },
+    privateRepoNote: 'Private repository',
+  },
+  {
+    id: 'hired-tms',
+    number: '02',
+    title: 'HireD TMS',
+    shortName: 'HIRED TMS',
+    domain: 'Fleet operations',
+    statusLabel: 'TEAM LEAD · 5 DEVS',
+    timelineBadge: 'TEAM LEAD',
+    journeySummary: 'Led five developers across fleet operations and multiple application clients.',
+    isOrbiting: true,
+    roleTitle: 'TEAM LEAD & SYSTEMS',
+    ownershipLine: 'TEAM LEAD: 5 DEVELOPERS · 15 NESTJS MODULES · PORTALS & MOBILE',
+    badgeLabel: '15 NESTJS MODULES',
+    orbitShell: 'outer',
+    desc: 'Real-time transport management infrastructure coordinating dispatchers, B2B partners, and fleet drivers across Admin/B2B React portals and an Expo mobile app.',
+    techStack: ['NESTJS', 'POSTGRESQL', 'WEBSOCKETS', 'REACT', 'EXPO'],
+    techShort: '· NestJS / PostgreSQL / React / Expo',
+    fullStack: ['NestJS', 'PostgreSQL', 'React 19', 'Expo', 'TypeScript', 'Cloudflare R2'],
+    previewRoute: 'HIRED TMS · SYSTEM ARCHITECTURE FLOW',
+    flowSummary: 'FLOW: DRIVER TELEMETRY → API & LOCKS → ADMIN & B2B PORTALS',
+    architectureNodes: [
+      {
+        tag: '01 · MULTI-CLIENT',
+        label: 'Admin + B2B + Expo',
+        responsibility: 'Coordinates Operations Admins, corporate B2B partners, and fleet drivers across 3 TypeScript apps.',
+        guard: 'sanitizeTripForUser strips financial margins from driver views and closing OTPs from corporate views.',
+      },
+      {
+        tag: '02 · CORE API',
+        label: '15 NestJS Modules',
+        responsibility: 'Modular NestJS monolith exposing 174 typed route handlers with rotating JWT sessions.',
+        guard: 'Dual-mode RBAC enforces role permissions and OTP-verified trip transition rules across modules.',
+      },
+      {
+        tag: '03 · TRANSACTIONS',
+        label: 'Atomic Trip Sync',
+        responsibility: 'Locks trip completion, payroll calculation, and driver wallet settlement inside a single unit of work.',
+        guard: 'BEGIN + SELECT ... FOR UPDATE prevents double wallet payouts or partial ledger writes on concurrent retries.',
+        accent: true,
+      },
+      {
+        tag: '04 · DATA LAYER',
+        label: 'PostgreSQL + R2',
+        responsibility: 'Tracks 37 SQL migrations, monthly partner statements, and driver KYC documents in Cloudflare R2.',
+        guard: 'Dual-admin statement approval gate requires two distinct admins before tax invoice generation.',
+      },
     ],
-    techStack: ['Node.js', 'MongoDB', 'Baileys WhatsApp', 'Groq AI', 'Express 5', 'Redis'],
-    screenshot: {
-      src: '/projects/speak-shine.webp',
-      alt: 'Speak & Shine AI Fluency Lab dark dashboard showing Podcast Near-Disaster mission, audio waveform, dynamic teleprompter, and practice window timer',
-      width: 628,
-      height: 318,
-    },
-    githubUrl: 'https://github.com/SidharthT-TechExpert/Speak-Shine-',
-    demoUrl: 'https://speak-shine.sidhartht.online/',
-    demoLabel: 'Live Demo',
+    challenges: [
+      {
+        label: '01 · TEAM SCALE',
+        text: 'Led 5 developers (347 of 432 non-merge commits) across 15 NestJS modules, Admin/B2B React portals, and an Expo mobile app.',
+      },
+      {
+        label: '02 · ATOMIC PAYOUTS',
+        text: 'Wrapped OTP-gated trip closure, payroll generation, and driver wallet credits inside BEGIN + SELECT ... FOR UPDATE transactions.',
+      },
+      {
+        label: '03 · DATA BOUNDARIES',
+        text: 'Scoped response sanitizers strip margins and driver PII across corporate partner vs driver views alongside dual-admin invoice approval.',
+      },
+    ],
+    testingNotes: [
+      'Backend Jest suite: 41/41 suites (558/558 tests) passing on RBAC, rollback, dual-admin billing, and file validation',
+      '57/57 driver-app and 6/6 b2b-portal tests pass; 150/155 admin-portal tests pass',
+    ],
+    githubUrl: 'https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix',
   },
   {
     id: 'electro',
-    number: '02',
+    number: '03',
     title: 'Electro',
-    statusLabel: 'Live',
-    statusTone: 'live',
-    tagline: 'E-commerce storefront & refund engine',
-    summary:
-      'Electronics e-commerce application with stock reservation and proportional refund handling.',
-    roleSummary:
-      'Solo engineer across all 360 commits: Express 5 MVC storefront, atomic MongoDB inventory locks, Redis sessions/caches, Razorpay verification, and proportional refunds.',
-    problemSolved:
-      'Stops checkout overselling during asynchronous online payments and prevents discount math drift on partial returns.',
-    businessImpact:
-      'Auto-releases unpaid reservations every minute via cron and credits exact proportional wallet refunds with PDF and Excel reporting.',
-    cardHighlights: [
-      '15-minute atomic stock reservations (variants.$.reserved) with 1-minute cron expiry',
-      'Razorpay HMAC-SHA256 payment verification and late-capture auto-refunds',
-      'Proportional refund calculation across immutable coupon and delivery splits',
+    shortName: 'ELECTRO',
+    domain: 'Commerce & inventory',
+    statusLabel: 'COMMERCE · LIVE',
+    timelineBadge: 'COMMERCE',
+    journeySummary: 'Inventory reservations, order workflows and payment handling.',
+    isOrbiting: true,
+    roleTitle: 'INVENTORY & PAYMENT INTEGRITY',
+    ownershipLine: 'OWNERSHIP: ATOMIC INVENTORY, RAZORPAY & REFUND ENGINE',
+    badgeLabel: 'E-COMMERCE BACKEND',
+    orbitShell: 'inner',
+    desc: 'Full-stack electronics storefront engineered around 15-minute atomic inventory reservation, Razorpay signature verification, and proportional item-level refunds.',
+    techStack: ['NODE.JS', 'MONGODB', 'RAZORPAY', 'REDIS'],
+    techShort: '· Node.js / Express / MongoDB',
+    fullStack: ['Node.js', 'Express 5', 'MongoDB', 'Redis', 'Razorpay', 'Socket.io'],
+    previewRoute: 'ELECTRO · SYSTEM ARCHITECTURE FLOW',
+    flowSummary: 'FLOW: CHECKOUT HOLD → RAZORPAY VERIFY → PROPORTIONAL REFUND LEDGER',
+    architectureNodes: [
+      {
+        tag: '01 · STOREFRONT',
+        label: 'EJS + Socket.io',
+        responsibility: 'Streams real-time stock decrements and category catalog views to active checkout buyers.',
+        guard: 'Redis 15-minute Buy Now session TTL isolates transient checkout state from cart mutations.',
+      },
+      {
+        tag: '02 · CHECKOUT',
+        label: 'Express 5 API',
+        responsibility: 'Orchestrates coupon calculation, shipping math, and Razorpay payment order creation.',
+        guard: 'OTP rate limiting and strict server-side pricing validation prevent tampered cart totals.',
+      },
+      {
+        tag: '03 · INTEGRITY',
+        label: 'Atomic Stock Lock',
+        responsibility: 'Holds variants.$.reserved SKU quantities for 15 minutes during payment settlement.',
+        guard: '1-minute node-cron job automatically releases expired reservations and refunds stale captures.',
+        accent: true,
+      },
+      {
+        tag: '04 · SETTLEMENT',
+        label: 'Razorpay + Mongo',
+        responsibility: 'Commits paid orders, PDFKit/ExcelJS exports, and wallet transactions to MongoDB.',
+        guard: 'HMAC-SHA256 signature verification and immutable originalCouponDiscount fields compute exact partial refunds.',
+      },
     ],
-    allHighlights: [
-      'Incremented variants.$.reserved atomically during checkout for 15 minutes, released every minute by node-cron with Socket.io updates.',
-      'Verified Razorpay HMAC-SHA256 signatures before decrementing stock and reserved counts (auto-refunding expired captures).',
-      'Computed partial refunds proportionally from immutable originalCouponDiscount and deliveryCharge into WalletTransaction records.',
-      'Used Redis for 15-minute Buy Now sessions, OTP limits, and catalog caches plus Admin PDFKit/ExcelJS exports.',
+    challenges: [
+      {
+        label: '01 · OVERSALE GUARD',
+        text: 'Atomic MongoDB variants.$.reserved locks hold SKU quantities for 15 minutes while a 1-minute cron releases unpaid holds via Socket.io.',
+      },
+      {
+        label: '02 · PAYMENT TRUST',
+        text: 'Server-side Razorpay HMAC-SHA256 signature verification and automatic late-capture refunds protect against stale client callbacks.',
+      },
+      {
+        label: '03 · PARTIAL REFUNDS',
+        text: 'Immutable originalCouponDiscount and deliveryCharge ledger fields calculate proportional wallet refunds on single-item cancellations.',
+      },
     ],
     testingNotes: [
-      'ESLint passes with 0 errors and Tailwind user/admin CSS builds compile cleanly',
-      'No automated unit suite in repo; concurrency, expiry, and refund math verified in service source',
+      'Built solo across 360 commits; ESLint and Tailwind user/admin CSS builds compile cleanly',
+      'Live deployment active at electro.sidhartht.online',
     ],
-    architectureFlow: [
-      { title: 'Checkout UI', detail: 'Redis Buy-Now TTL' },
-      { title: 'MongoDB + Cron', detail: '15m reserved stock lock' },
-      { title: 'Razorpay + Wallet', detail: 'HMAC + refund math' },
-    ],
-    techStack: ['Node.js', 'Express', 'MongoDB', 'Redis', 'Razorpay', 'Socket.io'],
     screenshot: {
       src: '/projects/electro.webp',
       alt: 'Electro storefront showing navigation bar, electronics hero banner, and quick checkout actions',
@@ -107,103 +225,150 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     },
     githubUrl: 'https://github.com/SidharthT-TechExpert/Electro.V2',
     demoUrl: 'https://electro.sidhartht.online/',
-    demoLabel: 'Live Demo',
+    demoLabel: 'Live site',
   },
   {
-    id: 'quickbite',
-    number: '03',
-    title: 'QuickBite',
-    statusLabel: 'In development',
-    statusTone: 'wip',
-    tagline: 'Destination dining pre-booking platform',
-    summary: 'Restaurant management platform with multi-role access and slot locking.',
-    roleSummary:
-      'Authored all 235 post-reset commits covering the 36-model Prisma schema, NestJS tenant guards, booking locks, SVG floor plan, and Next.js 15 portals.',
-    problemSolved:
-      'Eliminates sold-out signature dishes and long walk-in wait queues by reserving table seating and dish portion quotas prior to arrival.',
-    businessImpact:
-      'Keeps multi-portal operations, availability rules, and pre-paid bookings coordinated in a single transactional PostgreSQL database.',
-    cardHighlights: [
-      'Multi-role subdomain portals (Admin, Owner, Outlet) behind TenantScopeGuard',
-      'Atomic booking & dish slot locks via PostgreSQL pg_advisory_xact_lock',
-      'Dual-admin SVG floor plan review workflow and Menu Studio portion quotas',
-    ],
-    allHighlights: [
-      'Host-based subdomain portals (Next.js 15) with Throttler, JWT, Roles, and TenantScope guards plus Redis jti revocation.',
-      'Atomic reservations using pg_advisory_xact_lock per slot, calendar/holiday precedence rules, and HMAC-SHA256 VIP Pass QR generation.',
-      'Interactive SVG Floor Plan with dual-admin review, portion Menu Studio, and SSRF-protected geo search.',
-      'Active development scope remaining: Billing, Kitchen, Orders, and Users module wiring, standalone portals, live payment gateway checkout, and public domain launch.',
-    ],
-    testingNotes: [
-      '9/9 NestJS Jest suites (57/57 tests, mocked Prisma/Redis) covering advisory locks, IDOR isolation, JWT revocation, and SSRF allowlists',
-      'Workspace pnpm typecheck passes across API, web, and mobile packages',
-    ],
-    architectureFlow: [
-      { title: 'Next.js 15 Edge', detail: 'Subdomain portals' },
-      { title: 'NestJS 11 API', detail: 'RBAC + TenantScope' },
-      { title: 'Postgres + Redis', detail: 'Advisory locks + JTI' },
-    ],
-    techStack: ['NestJS', 'PostgreSQL', 'Redis', 'Next.js 15', 'Prisma 6'],
-    privateRepoNote: 'Private repository',
-  },
-  {
-    id: 'hired-tms',
+    id: 'speak-and-shine',
     number: '04',
-    title: 'HireD TMS',
-    statusLabel: 'Team Lead',
-    statusTone: 'team',
-    tagline: 'B2B fleet dispatch & billing monorepo',
-    summary:
-      'B2B fleet platform integrating two React portals, an Expo mobile application and 15 NestJS modules.',
-    roleSummary:
-      'Team Lead (347 of 432 non-merge commits across 5 developers): built the 15-module NestJS API, 37 SQL migrations, R2 KYC storage, atomic trip closure, and client delivery.',
-    problemSolved:
-      'Replaces phone-booked dispatch coordination, manual KYC checks, and disputed month-end payouts.',
-    businessImpact:
-      'OTP-verified trip completion settles payroll and driver wallets atomically while monthly invoices enforce dual-admin sign-off.',
-    allHighlights: [
-      'Led 5-developer Buildathon delivery (347 of 432 non-merge commits) across Admin Portal (15 pages), B2B Portal, Expo App, and 174 routes.',
-      'Wrapped OTP trip closure, payroll creation, and wallet credits in BEGIN + SELECT ... FOR UPDATE SQL transactions.',
-      'Added sanitizeTripForUser stripping margins and closing OTPs from driver responses and driver PII from partner views.',
-      'Built proximity dispatch, dual-admin statement approval, Argon2id/rotating refresh JWTs, and R2 KYC checks.',
+    title: 'Speak & Shine',
+    shortName: 'SPEAK & SHINE',
+    domain: 'Speaking practice',
+    statusLabel: 'PLATFORM · LIVE',
+    timelineBadge: 'PLATFORM',
+    journeySummary: 'Speaking practice platform and WhatsApp integration.',
+    isOrbiting: true,
+    roleTitle: 'WHATSAPP AUTOMATION & AI PIPELINE',
+    ownershipLine: 'OWNERSHIP: BAILEYS MESSAGING ENGINE, R2 SECURITY & GROQ AI',
+    badgeLabel: 'AI FLUENCY LAB',
+    orbitShell: 'inner',
+    desc: 'AI fluency lab combining browser Canvas frame sampling, byte-verified Cloudflare R2 uploads, scheduled Baileys WhatsApp missions, and Groq AI evaluation.',
+    techStack: ['NODE.JS', 'MONGODB', 'BAILEYS', 'GROQ AI'],
+    techShort: '· Node.js / MongoDB / Baileys',
+    fullStack: ['Node.js', 'Express 5', 'MongoDB', 'Redis', 'Cloudflare R2', 'Groq AI', 'Baileys'],
+    previewRoute: 'SPEAK & SHINE · SYSTEM ARCHITECTURE FLOW',
+    flowSummary: 'FLOW: BROWSER CANVAS → R2 MAGIC-BYTE CHECK → GROQ AI & WHATSAPP',
+    architectureNodes: [
+      {
+        tag: '01 · CLIENT LAB',
+        label: '12-Frame Canvas',
+        responsibility: 'Extracts 12 representative frames and computes SHA-256 hashes client-side before media upload.',
+        guard: 'Eliminates heavy server-side video decoding under high concurrent cohort load.',
+      },
+      {
+        tag: '02 · R2 INGEST',
+        label: '8 KiB Range Guard',
+        responsibility: 'Issues presigned Cloudflare R2 URLs and inspects raw uploaded file headers server-side.',
+        guard: 'Magic-byte inspection + host allowlists + Argon2id 60s JWT refresh grace block spoofed files and token reuse.',
+      },
+      {
+        tag: '03 · EVALUATION',
+        label: '15-Worker Queue',
+        responsibility: 'Runs ffmpeg volumedetect, Groq Whisper transcription, and Llama Vision rubric scoring.',
+        guard: 'Redis securityCache deduplicates retries and automated 18h/24h R2 cleanup bounds storage.',
+        accent: true,
+      },
+      {
+        tag: '04 · COHORTS',
+        label: 'Baileys + LiveKit',
+        responsibility: 'Dispatches daily IST WhatsApp speaking missions, LiveKit rooms, and Razorpay cohort access.',
+        guard: 'Scheduled job locks prevent duplicate daily WhatsApp mission dispatches on reconnects.',
+      },
+    ],
+    challenges: [
+      {
+        label: '01 · UPLOAD SECURITY',
+        text: 'Presigned Cloudflare R2 uploads are verified via 8 KiB Range magic-byte reads rather than trusting browser MIME strings.',
+      },
+      {
+        label: '02 · QUEUE THROUGHPUT',
+        text: 'Offloads frame sampling to browser Canvas + SHA-256 before feeding a 15-worker videoQueue backed by Redis and Groq Whisper.',
+      },
+      {
+        label: '03 · SESSION RESILIENCE',
+        text: 'Argon2id auth balances a 60s concurrent refresh grace window with post-grace token family revocation.',
+      },
     ],
     testingNotes: [
-      'Backend Jest suite: 41/41 suites (558/558 tests) passing on RBAC, rollback, dual-admin billing, and file validation',
-      '57/57 driver-app and 6/6 b2b-portal tests pass; 150/155 admin-portal tests pass (5 stale fixture dates in orders.test.ts)',
+      'Vitest suite: 23/23 files (189/189 tests passing, mocked DB/APIs) plus 12/12 daily-reset tests',
+      'Lead Architect across 1,299 of 1,503 commits; deployed at speak-shine.sidhartht.online',
     ],
-    architectureFlow: [
-      { title: '3 Client Apps', detail: 'Admin · B2B · Expo' },
-      { title: 'NestJS Monolith', detail: '15 modules · 174 routes' },
-      { title: 'Postgres + R2', detail: '37 migrations · KYC' },
-    ],
-    techStack: ['NestJS', 'PostgreSQL', 'Expo', 'React 19', 'TypeScript'],
-    githubUrl: 'https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix',
+    screenshot: {
+      src: '/projects/speak-shine.webp',
+      alt: 'Speak & Shine AI Fluency Lab dark dashboard showing audio waveform, teleprompter, and timer',
+      width: 628,
+      height: 318,
+    },
+    githubUrl: 'https://github.com/SidharthT-TechExpert/Speak-Shine-',
+    demoUrl: 'https://speak-shine.sidhartht.online/',
+    demoLabel: 'Live site',
   },
   {
     id: 'doga',
     number: '05',
     title: 'Doga',
-    statusLabel: 'Live',
-    statusTone: 'live',
-    tagline: 'Cross-platform GridFS audio player',
-    summary: 'Web and Android audio player with GridFS streaming and offline caching.',
-    roleSummary:
-      'Solo builder across all 110 commits: NestJS 10 byte-range streaming API, MongoDB GridFS pipeline, Nginx/Vercel configs, and Expo React Native client.',
-    problemSolved:
-      'Combines personal audio/video uploads and playlists into one seekable player with offline file caching.',
-    businessImpact:
-      'Streams self-hosted audio via HTTP 206 byte ranges and validates offline tracks before playback.',
-    allHighlights: [
-      'Ingested 50 MB uploads with MIME allowlists, ffprobe duration checks, optional ffmpeg AAC conversion, and GridFS 206/HEAD streaming.',
-      'Probed catalog streams with 64-byte Range checks and failed over long mixes (>900s) to official YouTube IFrame / WebView bridges.',
-      'Added Helmet, explicit CORS allowlist, ThrottlerGuard, NoSQL/XSS sanitization, plain lyrics, and sleep timer.',
+    shortName: 'DOGA',
+    domain: 'Audio streaming',
+    statusLabel: 'MEDIA · LIVE',
+    timelineBadge: 'MEDIA',
+    journeySummary: 'Audio streaming, media management and offline caching.',
+    isOrbiting: true,
+    roleTitle: 'MEDIA & FULL-STACK',
+    ownershipLine: 'OWNERSHIP: NESTJS 10 BYTE-RANGE API, GRIDFS & EXPO CLIENT',
+    badgeLabel: 'CROSS-PLATFORM PLAYER',
+    orbitShell: 'outer',
+    desc: 'Cross-platform web and Android audio player combining HTTP 206 MongoDB GridFS streaming, resilient playback failovers, and offline download healing.',
+    techStack: ['NESTJS', 'MONGODB', 'EXPO'],
+    techShort: '· NestJS / MongoDB / Expo',
+    fullStack: ['NestJS 10', 'MongoDB', 'GridFS', 'Expo 52', 'Redis'],
+    previewRoute: 'DOGA · SYSTEM ARCHITECTURE FLOW',
+    flowSummary: 'FLOW: MEDIA UPLOAD → GRIDFS 206 RANGES → CROSS-PLATFORM CACHE',
+    architectureNodes: [
+      {
+        tag: '01 · CLIENT UI',
+        label: 'Expo + React Web',
+        responsibility: 'Delivers unified playlist queues, sleep timer, and offline song downloads across web and Android.',
+        guard: 'Self-healing cache verifies stored file integrity before offline playback.',
+      },
+      {
+        tag: '02 · INGESTION',
+        label: 'NestJS 10 API',
+        responsibility: 'Validates 50 MB audio uploads with MIME allowlists, ffprobe duration extraction, and AAC transcode.',
+        guard: 'Helmet, explicit CORS allowlist, ThrottlerGuard, and NoSQL/XSS sanitization harden public endpoints.',
+      },
+      {
+        tag: '03 · STREAMING',
+        label: 'HTTP 206 GridFS',
+        responsibility: 'Serves seekable partial byte-range audio streams with HEAD probing and 64-byte Range checks.',
+        guard: 'Cleanly fails over long mixes (>900s) to official IFrame/WebView players when direct streams time out.',
+        accent: true,
+      },
+      {
+        tag: '04 · STORAGE',
+        label: 'MongoDB + Redis',
+        responsibility: 'Persists track metadata, playlists, and GridFS media chunks with rollback on failed uploads.',
+        guard: 'Automatic cascade delete removes orphaned GridFS chunks whenever a track record is removed.',
+      },
+    ],
+    challenges: [
+      {
+        label: '01 · SEEKABLE AUDIO',
+        text: 'Implemented HTTP 206 Partial Content and HEAD streaming over MongoDB GridFS buckets with strict 416 range bounds.',
+      },
+      {
+        label: '02 · STREAM FAILOVER',
+        text: '64-byte Range stream probing routes stale links cleanly to IFrame/WebView fallback players for long mixes.',
+      },
+      {
+        label: '03 · OFFLINE INTEGRITY',
+        text: 'Built solo across all 110 commits with MIME allowlists, upload rollback cleanup, and Expo offline caching.',
+      },
     ],
     testingNotes: [
-      'NestJS backend TypeScript check and nest build pass; no automated tests yet and mobile tsc has 3 pre-existing prop errors',
+      'NestJS backend TypeScript check and nest build pass; zero automated test suites in repo yet',
+      'Live web frontend deployed at doga.sidhartht.online',
     ],
     complianceNote:
       'Personal technical study exploring HTTP 206 GridFS streaming and hybrid playback failovers; third-party extractors are not intended for commercial redistribution.',
-    techStack: ['NestJS 10', 'MongoDB', 'Expo 52', 'GridFS'],
     screenshot: {
       src: '/projects/doka.webp',
       alt: 'Doga cross-platform web player displaying playlist library, uploads, and transport bar',
@@ -212,29 +377,72 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     },
     githubUrl: 'https://github.com/SidharthT-TechExpert/Doka-',
     demoUrl: 'https://doga.sidhartht.online/',
-    demoLabel: 'Live Demo',
+    demoLabel: 'Live site',
   },
   {
     id: 'attendance-tracker',
     number: '06',
     title: 'Attendance Tracker',
-    tagline: 'Session roster & printable reports',
-    summary: 'Trainer session tracker and admin student roster producing shareable HTML reports.',
-    roleSummary:
-      'Created the original v1 Vite/Firebase build shown here and maintain the repository; teammate Midhlaj vk authored the current v2 Express 5 + MongoDB rewrite via PR #17.',
-    problemSolved:
-      'Replaces scattered attendance notes with a centrally managed student directory linked to standardized session reports.',
-    businessImpact:
-      'Lets trainers log sessions quickly while keeping roster updates behind authenticated admin sessions.',
-    allHighlights: [
-      'Created v1 Vite/Firebase app covering admin, batch management, and session output reports.',
-      'Current main branch (by Midhlaj vk) runs Express 5 + Mongoose + connect-mongo 4h sessions with no-store cache headers.',
-      'Streams optional Google Meet CSV files via Multer memoryStorage to Cloudinary and renders printable reports at /sessions/:id.',
+    shortName: 'ATTENDANCE',
+    domain: 'Session management',
+    statusLabel: 'TOOLS · TEAM PROJECT',
+    timelineBadge: 'TOOLS',
+    journeySummary: 'Trainer sessions, student attendance and reporting.',
+    isOrbiting: true,
+    roleTitle: 'ORIGINAL V1 CREATOR & MAINTAINER',
+    ownershipLine: 'OWNERSHIP: ORIGINAL V1 FIREBASE CLIENT & REPO MAINTAINER',
+    badgeLabel: 'OPERATIONS TOOL',
+    orbitShell: 'outer',
+    desc: 'Trainer session workflow and authenticated student directory generating clean, printable attendance reports per cohort session.',
+    techStack: ['NODE.JS', 'EXPRESS', 'MONGODB'],
+    techShort: '· Node.js / Express / MongoDB',
+    fullStack: ['Node.js', 'Express 5', 'MongoDB', 'Cloudinary'],
+    previewRoute: 'ATTENDANCE TRACKER · SYSTEM ARCHITECTURE FLOW',
+    flowSummary: 'FLOW: SESSION ROSTER → AUTHENTICATED ADMIN → PRINTABLE REPORT',
+    architectureNodes: [
+      {
+        tag: '01 · TRAINER UI',
+        label: 'Session Roster UI',
+        responsibility: 'Lets trainers record session details, pick active students, and attach optional Meet CSV files.',
+        guard: 'Originally built on Vite/Firebase (v1) and rewritten cleanly onto Express 5 MVC on main.',
+      },
+      {
+        tag: '02 · AUTH GUARD',
+        label: 'Express 5 Session',
+        responsibility: 'Protects student directory mutations behind fail-fast env credentials and connect-mongo 4h sessions.',
+        guard: 'Strict Cache-Control (no-store, must-revalidate) headers block stale authenticated admin pages.',
+      },
+      {
+        tag: '03 · LEDGER',
+        label: 'MongoDB Roster',
+        responsibility: 'Links managed student directories directly to standardized session attendance records.',
+        guard: 'Multer memoryStorage streams CSV lists to Cloudinary only when storage env credentials are present.',
+        accent: true,
+      },
+      {
+        tag: '04 · OUTPUT',
+        label: 'Shareable Reports',
+        responsibility: 'Renders printable HTML session summaries at /sessions/:id from persisted attendance snapshots.',
+        guard: 'Standardizes inconsistent ad-hoc notes into clean archival session reports.',
+      },
+    ],
+    challenges: [
+      {
+        label: '01 · TEAM EVOLUTION',
+        text: 'Created the original v1 Vite/Firebase tracker (preview screenshot) and maintain the repo alongside Midhlaj vk’s v2 Express 5 rewrite.',
+      },
+      {
+        label: '02 · SESSION SECURITY',
+        text: 'v2 enforces Express-session + connect-mongo 4h persistence with fail-fast env validation and no-store cache headers.',
+      },
+      {
+        label: '03 · PRINTABLE CLARITY',
+        text: 'Connects a centrally managed student directory to shareable /sessions/:id HTML attendance reports.',
+      },
     ],
     testingNotes: [
-      '13/13 JS files on main pass Node v24 syntax checks; no automated test suite and live demo is currently offline',
+      '13/13 JS files on main pass Node v24 syntax checks; no automated test suite and live demo is offline',
     ],
-    techStack: ['Node.js', 'Express 5', 'MongoDB', 'Cloudinary'],
     screenshot: {
       src: '/projects/attendance.webp',
       alt: 'Attendance Tracker session form and printable output interface',
@@ -245,104 +453,112 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const ENGINEERING_NOTES: EngineeringNote[] = [
+export const ENGINEERING_SIGNALS: EngineeringSignal[] = [
   {
-    id: 'payments',
-    letter: 'A',
-    area: 'Concurrency & Payments',
+    id: 'electro',
+    number: '01',
+    title: 'Inventory & payment integrity',
     projectRef: 'Electro',
     projectId: 'electro',
-    title: 'Two-phase stock locks and proportional refunds.',
+    summary:
+      'Atomic stock reservations, payment verification, reservation expiry and proportional refunds.',
     problem:
-      'Concurrent checkouts can oversell limited inventory while partial returns can miscalculate stacked coupons and shipping.',
-    solution:
-      'Hold inventory for 15 minutes during payment initiation, expire abandoned locks automatically, and calculate partial refunds proportionally per order item.',
-    details:
-      'MongoDB atomic variants.$.reserved locks, one-minute cron expiry, Razorpay HMAC-SHA256 validation and proportional original coupon discount calculations.',
-    technologies: ['MongoDB', 'Node-cron', 'Razorpay', 'Wallet Ledger'],
+      'Concurrent stock claims during asynchronous online payments can oversell limited inventory or miscalculate partial order refunds.',
+    approaches: [
+      'Atomic variant-level variants.$.reserved stock updates',
+      '1-minute node-cron reservation expiry & Socket.io sync',
+      'Server-side Razorpay HMAC-SHA256 signature verification',
+      'Proportional wallet refund math from immutable ledger fields',
+    ],
+    stackLabel: 'NODE.JS · MONGODB · REDIS · RAZORPAY',
+    githubUrl: 'https://github.com/SidharthT-TechExpert/Electro.V2',
+    diagramAriaLabel:
+      'Electro architecture flow: Checkout to Atomic Stock to Razorpay Verify to Expiry and Refund',
+    diagramBoxes: [
+      { label: 'CHECKOUT' },
+      { label: 'ATOMIC STOCK', highlight: true },
+      { label: 'RAZORPAY VERIFY' },
+      { label: 'REFUND/EXP' },
+    ],
   },
   {
-    id: 'media',
-    letter: 'B',
-    area: 'Media Security',
+    id: 'speak-and-shine',
+    number: '02',
+    title: 'WhatsApp automation & media verification',
     projectRef: 'Speak & Shine',
     projectId: 'speak-and-shine',
-    title: 'Client frame sampling and magic-byte R2 validation.',
+    summary:
+      'Browser frame sampling, byte-verified Cloudflare R2 uploads, WhatsApp missions and Groq AI feedback.',
     problem:
-      'Running server-side video decoding on every upload wastes worker RAM while trusting Content-Type headers exposes storage to spoofed files.',
-    solution:
-      'Extract sample frames directly in the browser, verify uploaded file signatures via partial Range reads, and keep refresh rotation concurrent-safe.',
-    details:
-      '12-frame Canvas extraction, SHA-256 hashes, R2 host allowlisting, 8 KiB Range magic-byte inspection and 60-second JWT refresh grace.',
-    technologies: ['Canvas API', 'Cloudflare R2', 'SHA-256', 'JWT Grace'],
+      'Guided speaking practice requires reliable automated WhatsApp prompts and tamper-proof direct media uploads without server decoding bottlenecks.',
+    approaches: [
+      '12-frame browser Canvas sampling + SHA-256 pre-upload hashing',
+      '8 KiB Range magic-byte inspection on Cloudflare R2 objects',
+      'Automated daily IST WhatsApp prompts via Baileys',
+      '15-worker videoQueue with Groq Whisper & Llama rubric feedback',
+    ],
+    stackLabel: 'NODE.JS · CLOUDFLARE R2 · BAILEYS · GROQ AI',
+    githubUrl: 'https://github.com/SidharthT-TechExpert/Speak-Shine-',
+    diagramAriaLabel:
+      'Speak and Shine architecture flow: Canvas UI to R2 Range Check to Baileys Bot to Groq AI',
+    diagramBoxes: [
+      { label: 'CANVAS UI' },
+      { label: 'R2 RANGE', highlight: true },
+      { label: 'BAILEYS BOT' },
+      { label: 'GROQ AI' },
+    ],
   },
   {
-    id: 'architecture',
-    letter: 'C',
-    area: 'Multi-Role & Transactions',
-    projectRef: 'QuickBite / HireD TMS',
+    id: 'hired-tms',
+    number: '03',
+    title: 'Atomic fleet settlement & multi-client core',
+    projectRef: 'HireD TMS',
+    projectId: 'hired-tms',
+    summary:
+      '15-module NestJS monolith coordinating Admin, B2B, and Expo apps with transaction-locked payouts.',
+    problem:
+      'Fleet dispatch, driver KYC, and month-end corporate billing must stay strictly consistent across Admin, B2B, and Expo mobile clients.',
+    approaches: [
+      '15 NestJS modules with 174 typed routes across 3 client apps',
+      'OTP-verified trip closure inside BEGIN + FOR UPDATE locks',
+      'Role-scoped trip sanitizers hiding margins and OTP fields',
+      'Dual-admin verification gate before monthly invoice issue',
+    ],
+    stackLabel: 'NESTJS · POSTGRESQL · REACT 19 · EXPO',
+    githubUrl: 'https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix',
+    diagramAriaLabel:
+      'HireD TMS architecture flow: Web and Expo Clients to NestJS Core to Transaction Lock to PostgreSQL',
+    diagramBoxes: [
+      { label: 'WEB & EXPO' },
+      { label: 'NESTJS CORE', highlight: true },
+      { label: 'TX LOCK' },
+      { label: 'POSTGRES' },
+    ],
+  },
+  {
+    id: 'quickbite',
+    number: '04',
+    title: 'Multi-role booking architecture',
+    projectRef: 'QuickBite',
     projectId: 'quickbite',
-    title: 'Tenant isolation and row-locked settlements.',
+    summary:
+      'Host-isolated restaurant operations, reservation workflows, and advisory lock slot allocation.',
     problem:
-      'Multi-tenant operations risk cross-outlet data leaks while concurrent slot bookings or trip payouts risk double-booking and race conditions.',
-    solution:
-      'Enforce guard-level tenant scopes, revoke tokens in Redis, and wrap state transitions inside PostgreSQL advisory or row-level locks.',
-    details:
-      'NestJS TenantScopeGuard, Redis jti revocation, pg_advisory_xact_lock slot bookings and FOR UPDATE SQL trip-closure rollbacks.',
-    technologies: ['NestJS', 'PostgreSQL', 'Redis', 'RBAC'],
-  },
-];
-
-export const STACK_GROUPS: StackGroup[] = [
-  {
-    label: 'Frontend & Mobile',
-    items: [
-      { name: 'React', primary: true },
-      { name: 'Next.js 15', primary: true },
-      { name: 'React Native (Expo)' },
-      { name: 'TypeScript', primary: true },
-      { name: 'Tailwind CSS' },
-      { name: 'TanStack Query' },
-      { name: 'Zustand' },
+      'Concurrent destination bookings and multi-portal workflows risk conflicting table and dish portion allocation.',
+    approaches: [
+      'Subdomain portal isolation via Next.js middleware rewrites',
+      'PostgreSQL pg_advisory_xact_lock slot capacity serialization',
+      'Redis jti token revocation + brute-force lockout counters',
+      'HMAC-SHA256 Digital VIP Pass & interactive SVG floor plan',
     ],
-  },
-  {
-    label: 'Backend & APIs',
-    items: [
-      { name: 'Node.js', primary: true },
-      { name: 'NestJS', primary: true },
-      { name: 'Express 5' },
-      { name: 'REST APIs', primary: true },
-      { name: 'Socket.io' },
-      { name: 'WebSockets' },
-      { name: 'Swagger' },
-    ],
-  },
-  {
-    label: 'Data & Authentication',
-    items: [
-      { name: 'PostgreSQL', primary: true },
-      { name: 'MongoDB', primary: true },
-      { name: 'Redis', primary: true },
-      { name: 'Prisma ORM' },
-      { name: 'Argon2id' },
-      { name: 'JWT Rotation' },
-      { name: 'RBAC' },
-      { name: 'Google OAuth' },
-    ],
-  },
-  {
-    label: 'Payments & Infrastructure',
-    items: [
-      { name: 'Razorpay' },
-      { name: 'Cloudflare R2' },
-      { name: 'Groq AI' },
-      { name: 'Nodemailer' },
-      { name: 'Docker' },
-      { name: 'Nginx' },
-      { name: 'Vercel' },
-      { name: 'Jest' },
-      { name: 'Vitest' },
+    stackLabel: 'NESTJS · POSTGRESQL · REDIS · PRISMA',
+    diagramAriaLabel:
+      'QuickBite architecture flow: Multi-Role UI to NestJS API to Advisory Lock to PostgreSQL',
+    diagramBoxes: [
+      { label: 'MULTI-ROLE' },
+      { label: 'NESTJS API' },
+      { label: 'SLOT LOCK', highlight: true },
+      { label: 'POSTGRES' },
     ],
   },
 ];

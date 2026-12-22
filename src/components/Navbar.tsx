@@ -1,58 +1,19 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../hooks/usePortfolioEffects';
-import { DownloadIcon } from './ui/Effects';
 
 const NAV_ITEMS = [
-  { label: 'Home', id: 'hero' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Highlights', id: 'highlights' },
-  { label: 'About', id: 'about' },
+  { num: '01', label: 'ENGINEERING', id: 'engineering' },
+  { num: '02', label: 'PROJECTS', id: 'journey' },
+  { num: '03', label: 'PROFILE', id: 'about' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  activeSection: string;
+}
+
+export function Navbar({ activeSection }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 16);
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollable <= 0) {
-        setScrollProgress(0);
-        return;
-      }
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / scrollable)));
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-25% 0px -65% 0px', threshold: 0 },
-    );
-
-    for (const id of ['hero', 'projects', 'skills', 'highlights', 'about', 'contact']) {
-      const el = document.getElementById(id);
-      if (el) sectionObserver.observe(el);
-    }
-
-    return () => sectionObserver.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -71,99 +32,22 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-200 border-b ${
-        isScrolled
-          ? 'bg-[#080B11]/95 backdrop-blur-md border-white/[0.11] shadow-[0_8px_30px_-16px_rgba(0,0,0,0.8)]'
-          : 'bg-[#080B11]/75 backdrop-blur-sm border-white/[0.06]'
-      }`}
+      id="site-header"
+      className="sticky top-0 z-30 bg-surface/75 backdrop-blur-md border-b border-outline-variant/80 transition-colors duration-300"
     >
-      <div
-        className="h-[2px] bg-[#2563EB] transition-transform duration-150 origin-left"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-        aria-hidden="true"
-      />
-
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-[62px] flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-gutter-md">
         <a
-          href="#hero"
-          onClick={(e) => handleAnchorClick(e, 'hero')}
-          className="text-lg font-bold tracking-[-0.03em] text-[#F2F4F7] inline-flex items-center whitespace-nowrap py-2"
+          href="#top"
+          onClick={(e) => handleAnchorClick(e, 'top')}
+          className="font-display text-headline-md text-on-surface tracking-tight hover:opacity-90 transition-opacity shrink-0 flex items-center"
         >
-          <span className="sr-only">Sidharth T — Back to top</span>
+          <span className="sr-only">Sidharth T. — Back to top</span>
           <span aria-hidden="true">
-            ST<span className="text-[#3B82F6]">/</span>
+            ST<span className="text-primary">/</span>
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-7">
-          <nav className="flex items-center gap-7" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleAnchorClick(e, item.id)}
-                  aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap ${
-                    isActive ? 'text-[#F2F4F7]' : 'text-[#A1AAB7] hover:text-[#F2F4F7]'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span
-                      className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[#3B82F6] rounded-full"
-                      aria-hidden="true"
-                    />
-                  )}
-                </a>
-              );
-            })}
-          </nav>
-
-          <a
-            href="#contact"
-            onClick={(e) => handleAnchorClick(e, 'contact')}
-            className={`group inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-sm font-medium border transition-all duration-150 whitespace-nowrap ${
-              activeSection === 'contact'
-                ? 'border-[#3B82F6] text-[#F2F4F7] bg-[#2563EB]/15'
-                : 'border-white/[0.16] text-[#F2F4F7] bg-[#0E131B]/90 hover:border-[#3B82F6]/70 hover:bg-[#141C2B]'
-            }`}
-          >
-            <span>Let&apos;s Connect</span>
-            <svg
-              className="w-3.5 h-3.5 text-[#3B82F6] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2.1"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
-            </svg>
-          </a>
-        </div>
-
-        <button
-          type="button"
-          className="md:hidden inline-flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-lg bg-[#101318] border border-white/[0.12] text-[#F2F4F7]"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label="Toggle navigation menu"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span className={`w-5 h-0.5 bg-current transition-transform duration-150 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`w-5 h-0.5 bg-current transition-opacity duration-150 ${menuOpen ? 'opacity-0' : ''}`} />
-          <span className={`w-5 h-0.5 bg-current transition-transform duration-150 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-        </button>
-      </div>
-
-      {menuOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
-          className="md:hidden border-t border-white/[0.09] bg-[#101318] px-4 py-4 flex flex-col gap-1"
-        >
+        <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-gutter-md md:gap-gutter-xl">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -172,25 +56,91 @@ export function Navbar() {
                 href={`#${item.id}`}
                 onClick={(e) => handleAnchorClick(e, item.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`px-3 py-3 min-h-[44px] flex items-center justify-between rounded-lg text-base font-medium transition-colors ${
-                  isActive ? 'text-[#F2F4F7] bg-[#151A21]' : 'text-[#A1AAB7] hover:text-[#F2F4F7]'
+                className={`relative font-label text-label-md uppercase tracking-[0.12em] md:tracking-widest transition-colors py-1 whitespace-nowrap ${
+                  isActive ? 'text-on-surface' : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
+                <span className="hidden md:inline text-primary/80 mr-1.5 tabular-nums">{item.num}</span>
                 <span>{item.label}</span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#3478F6]" aria-hidden="true" />}
+                <span
+                  className={`nav-indicator absolute left-0 right-0 -bottom-0.5 h-px bg-primary transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                  aria-hidden="true"
+                />
               </a>
             );
           })}
+        </nav>
 
-          <div className="grid grid-cols-2 gap-2.5 pt-3 mt-2 border-t border-white/[0.09]">
-            <a href={PROFILE.resumeUrl} download={PROFILE.resumeFileName} onClick={() => setMenuOpen(false)} className="btn-secondary text-sm">
-              <DownloadIcon className="w-4 h-4 text-[#A1AAB7]" />
-              <span>Resume</span>
-            </a>
-            <a href="#contact" onClick={(e) => handleAnchorClick(e, 'contact')} className="btn-primary text-sm">
-              <span>Let&apos;s Connect</span>
-            </a>
-          </div>
+        <div className="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href="#contact"
+            onClick={(e) => handleAnchorClick(e, 'contact')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-outline-variant rounded-sm font-label text-label-sm uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change shrink-0"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
+            <span>CONTACT</span>
+            <span className="text-on-surface-variant" aria-hidden="true">
+              &darr;
+            </span>
+          </a>
+
+          <button
+            type="button"
+            className="sm:hidden inline-flex flex-col justify-center items-center gap-1.5 min-w-[44px] min-h-[44px] border border-outline-variant rounded-sm text-on-surface hover:border-primary"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label="Toggle navigation menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span
+              className={`w-4 h-px bg-current transition-transform duration-150 ${
+                menuOpen ? 'rotate-45 translate-y-[3.5px]' : ''
+              }`}
+            />
+            <span
+              className={`w-4 h-px bg-current transition-transform duration-150 ${
+                menuOpen ? '-rotate-45 -translate-y-[3.5px]' : ''
+              }`}
+            />
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile navigation"
+          className="sm:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-md flex flex-col gap-1"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleAnchorClick(e, item.id)}
+                className={`min-h-[44px] py-2.5 flex items-center justify-between border-b border-outline-variant/60 font-label text-label-md uppercase tracking-widest ${
+                  isActive ? 'text-primary' : 'text-on-surface'
+                }`}
+              >
+                <span>
+                  <span className="text-primary/80 mr-2 tabular-nums">{item.num}</span>
+                  {item.label}
+                </span>
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />}
+              </a>
+            );
+          })}
+          <a
+            href={PROFILE.resumeUrl}
+            download={PROFILE.resumeFileName}
+            onClick={() => setMenuOpen(false)}
+            className="mt-gutter-sm py-2.5 text-center border border-outline-variant font-label text-label-sm uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary"
+          >
+            RESUME PDF &#8599;
+          </a>
         </nav>
       )}
     </header>
