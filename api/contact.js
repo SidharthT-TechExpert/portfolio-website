@@ -66,22 +66,43 @@ function buildOwnerEmailHtml({ name, email, message }) {
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
 
-  return `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.6;">
-  <p style="margin: 0 0 12px;"><strong>New portfolio contact message</strong></p>
-  <p style="margin: 0 0 4px;"><strong>Name:</strong> ${safeName}</p>
-  <p style="margin: 0 0 16px;"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #2563eb; text-decoration: none;">${safeEmail}</a></p>
-  <p style="margin: 0 0 6px;"><strong>Message:</strong></p>
-  <p style="margin: 0; white-space: pre-wrap;">${safeMessage}</p>
-</div>`;
+  return `<!DOCTYPE html>
+<html lang="en">
+  <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.6; margin: 0; padding: 16px;">
+    <p style="margin: 0 0 12px;"><strong>Contact inquiry from ${safeName}</strong></p>
+    <p style="margin: 0 0 4px;"><strong>Name:</strong> ${safeName}</p>
+    <p style="margin: 0 0 16px;"><strong>Email:</strong> ${safeEmail}</p>
+    <p style="margin: 0 0 6px;"><strong>Message:</strong></p>
+    <p style="margin: 0; white-space: pre-wrap;">${safeMessage}</p>
+  </body>
+</html>`;
 }
 
-function buildConfirmationEmailHtml({ name }) {
+function buildConfirmationEmailHtml({ name, message, contactEmail }) {
   const safeName = escapeHtml(name);
-  return `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.6;">
-  <p style="margin: 0 0 12px;">Hi ${safeName},</p>
-  <p style="margin: 0 0 12px;">Thank you for reaching out through my portfolio. I&apos;ve received your message and will get back to you within 24 hours.</p>
-  <p style="margin: 0;">Best regards,<br>Sidharth T<br><a href="https://sidhartht.online" style="color: #2563eb; text-decoration: none;">sidhartht.online</a></p>
-</div>`;
+  const excerpt = message.length > 400 ? `${message.slice(0, 400)}...` : message;
+  const safeExcerpt = escapeHtml(excerpt).replace(/\n/g, '<br>');
+  const safeContact = escapeHtml(contactEmail);
+
+  return `<!DOCTYPE html>
+<html lang="en">
+  <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.6; margin: 0; padding: 16px;">
+    <p style="margin: 0 0 12px;">Hi ${safeName},</p>
+    <p style="margin: 0 0 12px;">Thanks for writing in. I received your message and will reply soon.</p>
+    <p style="margin: 0 0 6px; color: #4b5563;"><strong>Copy of your message:</strong></p>
+    <blockquote style="margin: 0 0 16px; padding-left: 12px; border-left: 2px solid #d1d5db; color: #374151;">${safeExcerpt}</blockquote>
+    <p style="margin: 0;">Best,<br>Sidharth T (${safeContact})</p>
+  </body>
+</html>`;
+}
+
+function isPlaceholder(value) {
+  return (
+    !value ||
+    value === 'your-16-char-app-password' ||
+    value === 'your-resend-api-key' ||
+    value.startsWith('REPLACE_WITH_')
+  );
 }
 
 export function createTransporter() {
@@ -91,12 +112,7 @@ export function createTransporter() {
   const smtpPort = Number.parseInt(process.env.SMTP_PORT || '587', 10);
   const smtpSecure = process.env.SMTP_SECURE === 'true' || smtpPort === 465;
 
-  if (
-    !smtpUser ||
-    !smtpPass ||
-    smtpPass === 'your-16-char-app-password' ||
-    smtpPass.startsWith('REPLACE_WITH_')
-  ) {
+  if (!smtpUser || isPlaceholder(smtpPass)) {
     return null;
   }
 
@@ -109,6 +125,29 @@ export function createTransporter() {
       pass: smtpPass,
     },
   });
+}
+
+async function sendViaResend(apiKey, { from, to, replyTo, subject, text, html }) {
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      ...(replyTo ? { reply_to: replyTo } : {}),
+      subject,
+      text,
+      html,
+    }),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text().catch(() => '');
+    throw new Error(`Resend API error (${response.status}): ${errText || response.statusText}`);
+  }
 }
 
 export default async function handler(req, res) {
@@ -149,46 +188,62 @@ export default async function handler(req, res) {
     message: body.message.trim(),
   };
 
-  const transporter = createTransporter();
-  if (!transporter) {
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  const useResend = !isPlaceholder(resendKey);
+  const transporter = useResend ? null : createTransporter();
+
+  const fromAddress = (
+    (useResend ? process.env.CONTACT_FROM_EMAIL : process.env.SMTP_USER) ||
+    process.env.SMTP_USER ||
+    ''
+  ).trim();
+  const toEmail = (process.env.CONTACT_TO_EMAIL || fromAddress).trim();
+
+  if ((!useResend && !transporter) || !fromAddress || !toEmail) {
     return res.status(500).json({
       success: false,
-      message: 'Email service is not configured yet. Please set SMTP_USER and SMTP_PASS.',
+      message: 'Email service is not configured yet.',
     });
   }
 
-  const fromEmail = (process.env.SMTP_USER || '').trim();
-  const toEmail = (process.env.CONTACT_TO_EMAIL || fromEmail).trim();
+  const senderHeader = fromAddress.includes('<') ? fromAddress : `"Sidharth T" <${fromAddress}>`;
+  const dispatchEmail = async (mail) => {
+    if (useResend) {
+      await sendViaResend(resendKey, mail);
+    } else {
+      await transporter.sendMail(mail);
+    }
+  };
 
-  if (!fromEmail || !toEmail) {
-    return res.status(500).json({
-      success: false,
-      message: 'Email service is not configured yet. Please set SMTP_USER and CONTACT_TO_EMAIL.',
-    });
-  }
+  const excerpt =
+    sanitized.message.length > 400 ? `${sanitized.message.slice(0, 400)}...` : sanitized.message;
 
   try {
-    // 1. Send confirmation email to the visitor from SMTP_USER (replies route to CONTACT_TO_EMAIL)
+    // 1. Send confirmation to the visitor (uses custom-domain reply-to only when Resend custom domain is active)
     try {
-      await transporter.sendMail({
-        from: `"Sidharth T" <${fromEmail}>`,
+      await dispatchEmail({
+        from: senderHeader,
         to: sanitized.email,
-        replyTo: toEmail,
-        subject: 'Thanks for reaching out — I received your message!',
-        text: `Hi ${sanitized.name},\n\nThank you for reaching out through my portfolio! I've received your message and will get back to you within 24 hours.\n\nBest regards,\nSidharth T\nFull-Stack Developer\nhttps://sidhartht.online`,
-        html: buildConfirmationEmailHtml(sanitized),
+        ...(useResend ? { replyTo: toEmail } : {}),
+        subject: `Copy of your message to Sidharth T`,
+        text: `Hi ${sanitized.name},\n\nThanks for writing in. I received your message and will reply soon.\n\nCopy of your message:\n${excerpt}\n\nBest,\nSidharth T (${toEmail})`,
+        html: buildConfirmationEmailHtml({
+          name: sanitized.name,
+          message: sanitized.message,
+          contactEmail: toEmail,
+        }),
       });
     } catch (replyErr) {
       console.warn('[Contact] Sender auto-reply skipped:', replyErr?.message || replyErr);
     }
 
-    // 2. Forward the submitted contact inquiry to CONTACT_TO_EMAIL via SMTP_USER
-    await transporter.sendMail({
-      from: `"Portfolio Contact" <${fromEmail}>`,
+    // 2. Deliver the submitted inquiry to CONTACT_TO_EMAIL
+    await dispatchEmail({
+      from: senderHeader,
       to: toEmail,
       replyTo: sanitized.email,
-      subject: `[Portfolio] New message from ${sanitized.name}`,
-      text: `From: ${sanitized.name} <${sanitized.email}>\n\n${sanitized.message}`,
+      subject: `New message from ${sanitized.name}`,
+      text: `Name: ${sanitized.name}\nEmail: ${sanitized.email}\n\n${sanitized.message}`,
       html: buildOwnerEmailHtml(sanitized),
     });
 
