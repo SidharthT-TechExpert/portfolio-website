@@ -9,19 +9,22 @@ interface HeroProps {
   onInspectProject: (id: string) => void;
 }
 
-interface OrbitState {
-  orbit: 'inner' | 'outer';
-  angle: number;
+interface ProjectOrbitConfig {
+  rx: number;
+  ry: number;
+  tiltDeg: number;
+  startAngle: number;
   speed: number;
 }
 
-const INITIAL_PLANET_STATE: Record<string, OrbitState> = {
-  quickbite: { orbit: 'outer', angle: -0.35, speed: 0.065 },
-  'speak-and-shine': { orbit: 'inner', angle: 2.05, speed: -0.115 },
-  'hired-tms': { orbit: 'outer', angle: 2.85, speed: 0.065 },
-  doga: { orbit: 'outer', angle: -1.85, speed: 0.065 },
-  electro: { orbit: 'inner', angle: -1.09, speed: -0.115 },
-  'attendance-tracker': { orbit: 'outer', angle: 1.25, speed: 0.065 },
+// Each project owns a dedicated orbital ring, inclination, and direction (+ CW / - CCW)
+const ORBIT_CONFIGS: Record<string, ProjectOrbitConfig> = {
+  quickbite: { rx: 246, ry: 80, tiltDeg: -13, startAngle: -0.35, speed: 0.072 },
+  'hired-tms': { rx: 222, ry: 96, tiltDeg: 19, startAngle: 2.75, speed: -0.058 },
+  electro: { rx: 186, ry: 68, tiltDeg: -28, startAngle: -1.15, speed: 0.105 },
+  'speak-and-shine': { rx: 194, ry: 74, tiltDeg: 34, startAngle: 1.95, speed: -0.092 },
+  doga: { rx: 158, ry: 110, tiltDeg: -5, startAngle: -2.05, speed: -0.068 },
+  'attendance-tracker': { rx: 138, ry: 142, tiltDeg: 12, startAngle: 1.15, speed: 0.082 },
 };
 
 const ORBIT_LABELS: Record<string, string> = {
@@ -54,18 +57,13 @@ function toLocalEllipse(sx: number, sy: number, rotDeg: number) {
 export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: HeroProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const orbitOuterFrontRef = useRef<SVGEllipseElement | null>(null);
-  const orbitOuterBackRef = useRef<SVGEllipseElement | null>(null);
-  const orbitInnerFrontRef = useRef<SVGEllipseElement | null>(null);
-  const orbitInnerBackRef = useRef<SVGEllipseElement | null>(null);
-  const clipOuterRectRef = useRef<SVGRectElement | null>(null);
-  const clipInnerRectRef = useRef<SVGRectElement | null>(null);
+  const orbitFrontRefs = useRef<Record<string, SVGEllipseElement | null>>({});
+  const orbitBackRefs = useRef<Record<string, SVGEllipseElement | null>>({});
+  const clipRectRefs = useRef<Record<string, SVGRectElement | null>>({});
   const nodeRefs = useRef<Record<string, SVGGElement | null>>({});
 
   const activeIdRef = useRef(activeProjectId);
   activeIdRef.current = activeProjectId;
-  const onSelectRef = useRef(onSelectProjectId);
-  onSelectRef.current = onSelectProjectId;
 
   const activeProject =
     FEATURED_PROJECTS.find((p) => p.id === activeProjectId) ?? FEATURED_PROJECTS[0];
@@ -119,38 +117,31 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
       }
     };
 
-    const planetState: Record<string, OrbitState> = Object.fromEntries(
-      Object.entries(INITIAL_PLANET_STATE).map(([k, v]) => [k, { ...v }])
+    const orbitRuntime = Object.fromEntries(
+      Object.entries(ORBIT_CONFIGS).map(([id, cfg]) => [
+        id,
+        {
+          rx: cfg.rx,
+          baseRy: cfg.ry,
+          currentRy: cfg.ry,
+          angle: cfg.startAngle,
+          speed: cfg.speed,
+          yaw: 0,
+          targetYaw: 0,
+          pitch: 0,
+          targetPitch: 0,
+          rot: cfg.tiltDeg,
+          targetRot: cfg.tiltDeg,
+        },
+      ])
     );
 
-    const orbitCfg = {
-      outer: { cx: 320, cy: 200, rx: 236 },
-      inner: { cx: 320, cy: 200, rx: 168 },
-    };
+    const center = { cx: 320, cy: 200 };
 
     let targetRotY = 0.45;
     let targetRotX = 0.18;
     let currentRotY = 0.45;
     let currentRotX = 0.18;
-
-    let outerDragTargetYaw = 0;
-    let outerDragTargetPitch = 0;
-    let outerDragYaw = 0;
-    let outerDragPitch = 0;
-    let outerDragTargetRot = -11;
-    let outerDragRot = -11;
-
-    let innerDragTargetYaw = 0;
-    let innerDragTargetPitch = 0;
-    let innerDragYaw = 0;
-    let innerDragPitch = 0;
-    let innerDragTargetRot = 14;
-    let innerDragRot = 14;
-
-    let currentOuterRy = 88;
-    let currentInnerRy = 64;
-    let currentOuterRotDeg = -11;
-    let currentInnerRotDeg = 14;
 
     let parallaxX = 0;
     let parallaxY = 0;
@@ -158,7 +149,8 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
     let targetParallaxY = 0;
 
     let isDragging = false;
-    let dragTarget: 'planet' | 'outer' | 'inner' | 'node' | null = null;
+    let dragTarget: 'planet' | 'orbit' | 'node' | null = null;
+    let dragOrbitKey: string | null = null;
     let dragNodeKey: string | null = null;
     let dragMoved = false;
     let totalDragDist = 0;
@@ -372,82 +364,63 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
 
     const updateOrbits = (dt: number) => {
       const ease = dt > 0 ? 1 - Math.exp(-6.5 * dt) : 1;
-      outerDragYaw += (outerDragTargetYaw - outerDragYaw) * ease;
-      outerDragPitch += (outerDragTargetPitch - outerDragPitch) * ease;
-      outerDragRot += (outerDragTargetRot - outerDragRot) * ease;
-      innerDragYaw += (innerDragTargetYaw - innerDragYaw) * ease;
-      innerDragPitch += (innerDragTargetPitch - innerDragPitch) * ease;
-      innerDragRot += (innerDragTargetRot - innerDragRot) * ease;
 
-      const outerRy = Math.max(24, Math.min(185, 88 + outerDragPitch * 110));
-      const innerRy = Math.max(18, Math.min(140, 64 + innerDragPitch * 82));
-      const outerRotDeg = outerDragRot;
-      const innerRotDeg = innerDragRot;
+      for (const [key, state] of Object.entries(orbitRuntime)) {
+        state.yaw += (state.targetYaw - state.yaw) * ease;
+        state.pitch += (state.targetPitch - state.pitch) * ease;
+        state.rot += (state.targetRot - state.rot) * ease;
 
-      currentOuterRy = outerRy;
-      currentInnerRy = innerRy;
-      currentOuterRotDeg = outerRotDeg;
-      currentInnerRotDeg = innerRotDeg;
+        const ry = Math.max(22, Math.min(182, state.baseRy + state.pitch * 95));
+        state.currentRy = ry;
 
-      const outerTransform = `rotate(${outerRotDeg.toFixed(2)} 320 200)`;
-      const innerTransform = `rotate(${innerRotDeg.toFixed(2)} 320 200)`;
+        const transform = `rotate(${state.rot.toFixed(2)} ${center.cx} ${center.cy})`;
+        orbitFrontRefs.current[key]?.setAttribute('ry', ry.toFixed(2));
+        orbitFrontRefs.current[key]?.setAttribute('transform', transform);
+        orbitBackRefs.current[key]?.setAttribute('ry', ry.toFixed(2));
+        orbitBackRefs.current[key]?.setAttribute('transform', transform);
+        clipRectRefs.current[key]?.setAttribute('transform', transform);
 
-      orbitOuterFrontRef.current?.setAttribute('ry', outerRy.toFixed(2));
-      orbitOuterFrontRef.current?.setAttribute('transform', outerTransform);
-      orbitOuterBackRef.current?.setAttribute('ry', outerRy.toFixed(2));
-      orbitOuterBackRef.current?.setAttribute('transform', outerTransform);
-      clipOuterRectRef.current?.setAttribute('transform', outerTransform);
+        const node = nodeRefs.current[key];
+        if (!node) continue;
 
-      orbitInnerFrontRef.current?.setAttribute('ry', innerRy.toFixed(2));
-      orbitInnerFrontRef.current?.setAttribute('transform', innerTransform);
-      orbitInnerBackRef.current?.setAttribute('ry', innerRy.toFixed(2));
-      orbitInnerBackRef.current?.setAttribute('transform', innerTransform);
-      clipInnerRectRef.current?.setAttribute('transform', innerTransform);
-
-      for (const [key, node] of Object.entries(nodeRefs.current)) {
-        const state = planetState[key];
-        if (!node || !state) continue;
-
-        const isOuter = state.orbit === 'outer';
-        const cfg = orbitCfg[state.orbit];
         const nodeBeingDragged = isDragging && dragTarget === 'node' && dragNodeKey === key;
+        const ringBeingDragged = isDragging && dragTarget === 'orbit' && dragOrbitKey === key;
 
-        if (!orbitsPaused && dt > 0 && !nodeBeingDragged && !(isDragging && dragTarget === state.orbit)) {
+        if (!orbitsPaused && dt > 0 && !nodeBeingDragged && !ringBeingDragged) {
           state.angle += state.speed * dt;
         }
 
-        const effectiveAngle = state.angle + (isOuter ? outerDragYaw : innerDragYaw);
-        const effectiveRy = isOuter ? outerRy : innerRy;
-        const effectiveRot = ((isOuter ? outerRotDeg : innerRotDeg) * Math.PI) / 180;
-        const cosR = Math.cos(effectiveRot);
-        const sinR = Math.sin(effectiveRot);
+        const effectiveAngle = state.angle + state.yaw;
+        const rotRad = (state.rot * Math.PI) / 180;
+        const cosR = Math.cos(rotRad);
+        const sinR = Math.sin(rotRad);
         const sinA = Math.sin(effectiveAngle);
-        const ex = cfg.rx * Math.cos(effectiveAngle);
-        const ey = effectiveRy * sinA;
-        const x = cfg.cx + ex * cosR - ey * sinR;
-        const y = cfg.cy + ex * sinR + ey * cosR;
+        const ex = state.rx * Math.cos(effectiveAngle);
+        const ey = ry * sinA;
+        const x = center.cx + ex * cosR - ey * sinR;
+        const y = center.cy + ex * sinR + ey * cosR;
 
         node.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)})`);
         const isActive = activeIdRef.current === key;
-        const isBehind = sinA < -0.15 && Math.abs(x - cfg.cx) < 120;
+        const isBehind = sinA < -0.15 && Math.abs(x - center.cx) < 120;
         node.style.opacity = isBehind && !isActive ? '0.58' : '1';
 
         const label = node.querySelector('text');
         if (label) {
-          const isUpper = y < cfg.cy;
+          const isUpper = y < center.cy;
           const anchor = x < 92 ? 'start' : x > 548 ? 'end' : 'middle';
           const lx = x < 92 ? 8 : x > 548 ? -8 : 0;
           label.setAttribute('x', String(lx));
           label.setAttribute('text-anchor', anchor);
           label.setAttribute('y', isUpper ? (isActive ? '-26' : '-20') : isActive ? '28' : '24');
-          const rearHidden = isBehind && !isActive && Math.abs(x - cfg.cx) < 135;
+          const rearHidden = isBehind && !isActive && Math.abs(x - center.cx) < 135;
           label.style.opacity = rearHidden ? '0' : isBehind && !isActive ? '0.62' : '1';
           label.style.transition = 'opacity 180ms ease-out';
         }
       }
     };
 
-    const detectDragTarget = (e: PointerEvent): 'planet' | 'outer' | 'inner' | 'node' => {
+    const detectDragTarget = (e: PointerEvent): 'planet' | 'orbit' | 'node' => {
       const targetEl = e.target as Element | null;
       const nodeEl = targetEl?.closest?.('.orbit-node');
       if (nodeEl) {
@@ -458,21 +431,29 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
         }
       }
       dragNodeKey = null;
+      dragOrbitKey = null;
 
       const pt = toStageCoords(stage, e.clientX, e.clientY);
-      const dx = pt.x - 320;
-      const dy = pt.y - 200;
-      if (Math.hypot(dx, dy) < 86) return 'planet';
+      const dx = pt.x - center.cx;
+      const dy = pt.y - center.cy;
+      if (Math.hypot(dx, dy) < 82) return 'planet';
 
-      const ellipseDist = (rx: number, ry: number, rotDeg: number) => {
-        const loc = toLocalEllipse(pt.x, pt.y, rotDeg);
-        return Math.abs(Math.sqrt((loc.lx / rx) ** 2 + (loc.ly / ry) ** 2) - 1);
-      };
-
-      const dInner = ellipseDist(168, currentInnerRy, currentInnerRotDeg);
-      const dOuter = ellipseDist(236, currentOuterRy, currentOuterRotDeg);
-      if (dInner < 0.28 && dInner <= dOuter) return 'inner';
-      if (dOuter < 0.28) return 'outer';
+      let closestKey: string | null = null;
+      let closestDist = 0.24;
+      for (const [id, state] of Object.entries(orbitRuntime)) {
+        const loc = toLocalEllipse(pt.x, pt.y, state.rot);
+        const dist = Math.abs(
+          Math.sqrt((loc.lx / state.rx) ** 2 + (loc.ly / state.currentRy) ** 2) - 1
+        );
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestKey = id;
+        }
+      }
+      if (closestKey) {
+        dragOrbitKey = closestKey;
+        return 'orbit';
+      }
       return 'planet';
     };
 
@@ -508,47 +489,26 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
         }
         if (!dragMoved) return;
 
-        if (dragTarget === 'node' && dragNodeKey && planetState[dragNodeKey]) {
-          const state = planetState[dragNodeKey];
+        if (dragTarget === 'node' && dragNodeKey && orbitRuntime[dragNodeKey]) {
+          const state = orbitRuntime[dragNodeKey];
           const pt = toStageCoords(stage, e.clientX, e.clientY);
-          const locOuter = toLocalEllipse(pt.x, pt.y, currentOuterRotDeg);
-          const locInner = toLocalEllipse(pt.x, pt.y, currentInnerRotDeg);
-          const rNormOuter = Math.hypot(locOuter.lx / 236, locOuter.ly / Math.max(20, currentOuterRy));
-          const rNormInner = Math.hypot(locInner.lx / 168, locInner.ly / Math.max(20, currentInnerRy));
-
-          if (state.orbit === 'outer' && rNormOuter < 0.78) {
-            state.orbit = 'inner';
-            if (activeIdRef.current === dragNodeKey) onSelectRef.current(dragNodeKey);
-          } else if (state.orbit === 'inner' && rNormInner > 1.26) {
-            state.orbit = 'outer';
-            if (activeIdRef.current === dragNodeKey) onSelectRef.current(dragNodeKey);
-          }
-
-          const isOuterNode = state.orbit === 'outer';
-          const loc = isOuterNode ? locOuter : locInner;
-          const rx = isOuterNode ? 236 : 168;
-          const ry = Math.max(20, isOuterNode ? currentOuterRy : currentInnerRy);
-          const yaw = isOuterNode ? outerDragYaw : innerDragYaw;
-          state.angle = Math.atan2(loc.ly / ry, loc.lx / rx) - yaw;
+          const loc = toLocalEllipse(pt.x, pt.y, state.rot);
+          state.angle =
+            Math.atan2(loc.ly / Math.max(20, state.currentRy), loc.lx / state.rx) - state.yaw;
           updateOrbits(0);
-        } else if (dragTarget === 'outer' || dragTarget === 'inner') {
+        } else if (dragTarget === 'orbit' && dragOrbitKey && orbitRuntime[dragOrbitKey]) {
+          const state = orbitRuntime[dragOrbitKey];
           const prevPt = toStageCoords(stage, prevPointerX, prevPointerY);
           const currPt = toStageCoords(stage, e.clientX, e.clientY);
-          const prevA = Math.atan2(prevPt.y - 200, prevPt.x - 320);
-          const currA = Math.atan2(currPt.y - 200, currPt.x - 320);
+          const prevA = Math.atan2(prevPt.y - center.cy, prevPt.x - center.cx);
+          const currA = Math.atan2(currPt.y - center.cy, currPt.x - center.cx);
           let dTheta = currA - prevA;
           if (dTheta > Math.PI) dTheta -= Math.PI * 2;
           if (dTheta < -Math.PI) dTheta += Math.PI * 2;
 
-          if (dragTarget === 'outer') {
-            outerDragTargetRot += dTheta * (180 / Math.PI);
-            outerDragTargetYaw += dx * 0.006;
-            outerDragTargetPitch = Math.max(-0.58, Math.min(0.85, outerDragTargetPitch + dy * 0.0045));
-          } else {
-            innerDragTargetRot += dTheta * (180 / Math.PI);
-            innerDragTargetYaw += dx * 0.008;
-            innerDragTargetPitch = Math.max(-0.58, Math.min(0.85, innerDragTargetPitch + dy * 0.0045));
-          }
+          state.targetRot += dTheta * (180 / Math.PI);
+          state.targetYaw += dx * 0.007;
+          state.targetPitch = Math.max(-0.55, Math.min(0.8, state.targetPitch + dy * 0.0045));
           if (prefersReducedMotion) updateOrbits(0);
         } else {
           targetRotY += dx * 0.0085;
@@ -580,6 +540,7 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
       if (e.pointerId === activePointerId) {
         isDragging = false;
         dragTarget = null;
+        dragOrbitKey = null;
         dragNodeKey = null;
         if (pointerCaptured) {
           pointerCaptured = false;
@@ -745,8 +706,6 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
     scrollToSection('journey');
   };
 
-  const isOuterActive = activeProject.orbitShell === 'outer';
-
   return (
     <section
       id="top"
@@ -833,32 +792,29 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
                 strokeWidth="1"
                 strokeDasharray="2 5"
               />
-              <ellipse
-                ref={orbitOuterBackRef}
-                id="orbit-outer-back"
-                className="orbit-path"
-                cx="320"
-                cy="200"
-                rx="236"
-                ry="88"
-                transform="rotate(-11 320 200)"
-                fill="none"
-                stroke={isOuterActive ? 'rgba(233,193,122,0.22)' : 'rgba(241,236,227,0.09)'}
-                strokeWidth={isOuterActive ? '1' : '0.9'}
-              />
-              <ellipse
-                ref={orbitInnerBackRef}
-                id="orbit-inner-back"
-                className="orbit-path"
-                cx="320"
-                cy="200"
-                rx="168"
-                ry="64"
-                transform="rotate(14 320 200)"
-                fill="none"
-                stroke={!isOuterActive ? 'rgba(233,193,122,0.22)' : 'rgba(241,236,227,0.09)'}
-                strokeWidth={!isOuterActive ? '1' : '0.9'}
-              />
+              {FEATURED_PROJECTS.map((project) => {
+                const cfg = ORBIT_CONFIGS[project.id];
+                if (!cfg) return null;
+                const isActive = activeProjectId === project.id;
+                return (
+                  <ellipse
+                    key={`orbit-back-${project.id}`}
+                    ref={(el) => {
+                      orbitBackRefs.current[project.id] = el;
+                    }}
+                    id={`orbit-back-${project.id}`}
+                    className="orbit-path"
+                    cx="320"
+                    cy="200"
+                    rx={cfg.rx}
+                    ry={cfg.ry}
+                    transform={`rotate(${cfg.tiltDeg} 320 200)`}
+                    fill="none"
+                    stroke={isActive ? 'rgba(233,193,122,0.24)' : 'rgba(241,236,227,0.08)'}
+                    strokeWidth={isActive ? '1.1' : '0.8'}
+                  />
+                );
+              })}
             </svg>
 
             {/* 3D Three.js Celestial Sphere Canvas (Middle Depth Layer) */}
@@ -877,56 +833,50 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
               aria-label="Interactive orbital map of Sidharth T.'s projects"
             >
               <defs>
-                <clipPath id="clip-outer-front">
-                  <rect
-                    ref={clipOuterRectRef}
-                    x="0"
-                    y="200"
-                    width="640"
-                    height="220"
-                    transform="rotate(-11 320 200)"
-                  />
-                </clipPath>
-                <clipPath id="clip-inner-front">
-                  <rect
-                    ref={clipInnerRectRef}
-                    x="0"
-                    y="200"
-                    width="640"
-                    height="220"
-                    transform="rotate(14 320 200)"
-                  />
-                </clipPath>
+                {FEATURED_PROJECTS.map((project) => {
+                  const cfg = ORBIT_CONFIGS[project.id];
+                  if (!cfg) return null;
+                  return (
+                    <clipPath key={`clip-${project.id}`} id={`clip-front-${project.id}`}>
+                      <rect
+                        ref={(el) => {
+                          clipRectRefs.current[project.id] = el;
+                        }}
+                        x="0"
+                        y="200"
+                        width="640"
+                        height="220"
+                        transform={`rotate(${cfg.tiltDeg} 320 200)`}
+                      />
+                    </clipPath>
+                  );
+                })}
               </defs>
 
-              <ellipse
-                ref={orbitOuterFrontRef}
-                id="orbit-outer"
-                className="orbit-path"
-                cx="320"
-                cy="200"
-                rx="236"
-                ry="88"
-                transform="rotate(-11 320 200)"
-                clipPath="url(#clip-outer-front)"
-                fill="none"
-                stroke={isOuterActive ? 'rgba(233,193,122,0.42)' : 'rgba(241,236,227,0.18)'}
-                strokeWidth={isOuterActive ? '1.2' : '1'}
-              />
-              <ellipse
-                ref={orbitInnerFrontRef}
-                id="orbit-inner"
-                className="orbit-path"
-                cx="320"
-                cy="200"
-                rx="168"
-                ry="64"
-                transform="rotate(14 320 200)"
-                clipPath="url(#clip-inner-front)"
-                fill="none"
-                stroke={!isOuterActive ? 'rgba(233,193,122,0.42)' : 'rgba(241,236,227,0.18)'}
-                strokeWidth={!isOuterActive ? '1.2' : '1'}
-              />
+              {FEATURED_PROJECTS.map((project) => {
+                const cfg = ORBIT_CONFIGS[project.id];
+                if (!cfg) return null;
+                const isActive = activeProjectId === project.id;
+                return (
+                  <ellipse
+                    key={`orbit-front-${project.id}`}
+                    ref={(el) => {
+                      orbitFrontRefs.current[project.id] = el;
+                    }}
+                    id={`orbit-front-${project.id}`}
+                    className="orbit-path"
+                    cx="320"
+                    cy="200"
+                    rx={cfg.rx}
+                    ry={cfg.ry}
+                    transform={`rotate(${cfg.tiltDeg} 320 200)`}
+                    clipPath={`url(#clip-front-${project.id})`}
+                    fill="none"
+                    stroke={isActive ? 'rgba(233,193,122,0.52)' : 'rgba(241,236,227,0.16)'}
+                    strokeWidth={isActive ? '1.3' : '0.9'}
+                  />
+                );
+              })}
 
               <g id="orbit-nodes">
                 {FEATURED_PROJECTS.map((project) => {
