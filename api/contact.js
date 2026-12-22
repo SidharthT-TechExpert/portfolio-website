@@ -85,13 +85,18 @@ function buildConfirmationEmailHtml({ name }) {
 }
 
 export function createTransporter() {
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
+  const smtpUser = (process.env.SMTP_USER || '').trim();
+  const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
   const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
   const smtpPort = Number.parseInt(process.env.SMTP_PORT || '587', 10);
   const smtpSecure = process.env.SMTP_SECURE === 'true' || smtpPort === 465;
 
-  if (!smtpUser || !smtpPass) {
+  if (
+    !smtpUser ||
+    !smtpPass ||
+    smtpPass === 'your-16-char-app-password' ||
+    smtpPass.startsWith('REPLACE_WITH_')
+  ) {
     return null;
   }
 
@@ -152,10 +157,32 @@ export default async function handler(req, res) {
     });
   }
 
-  const fromEmail = process.env.SMTP_USER;
-  const toEmail = process.env.CONTACT_TO_EMAIL || fromEmail;
+  const fromEmail = (process.env.SMTP_USER || '').trim();
+  const toEmail = (process.env.CONTACT_TO_EMAIL || fromEmail).trim();
+
+  if (!fromEmail || !toEmail) {
+    return res.status(500).json({
+      success: false,
+      message: 'Email service is not configured yet. Please set SMTP_USER and CONTACT_TO_EMAIL.',
+    });
+  }
 
   try {
+    // 1. Send confirmation email to the visitor from SMTP_USER (replies route to CONTACT_TO_EMAIL)
+    try {
+      await transporter.sendMail({
+        from: `"Sidharth T" <${fromEmail}>`,
+        to: sanitized.email,
+        replyTo: toEmail,
+        subject: 'Thanks for reaching out — I received your message!',
+        text: `Hi ${sanitized.name},\n\nThank you for reaching out through my portfolio! I've received your message and will get back to you within 24 hours.\n\nBest regards,\nSidharth T\nFull-Stack Developer\nhttps://sidhartht.online`,
+        html: buildConfirmationEmailHtml(sanitized),
+      });
+    } catch (replyErr) {
+      console.warn('[Contact] Sender auto-reply skipped:', replyErr?.message || replyErr);
+    }
+
+    // 2. Forward the submitted contact inquiry to CONTACT_TO_EMAIL via SMTP_USER
     await transporter.sendMail({
       from: `"Portfolio Contact" <${fromEmail}>`,
       to: toEmail,
@@ -164,19 +191,6 @@ export default async function handler(req, res) {
       text: `From: ${sanitized.name} <${sanitized.email}>\n\n${sanitized.message}`,
       html: buildOwnerEmailHtml(sanitized),
     });
-
-    // Confirmation auto-reply should not fail the primary inquiry if the sender's address rejects mail
-    try {
-      await transporter.sendMail({
-        from: `"Sidharth T" <${fromEmail}>`,
-        to: sanitized.email,
-        subject: 'Thanks for reaching out — I received your message!',
-        text: `Hi ${sanitized.name},\n\nThank you for reaching out through my portfolio! I've received your message and will get back to you within 24 hours.\n\nBest regards,\nSidharth T\nFull-Stack Developer\nhttps://sidhartht.online`,
-        html: buildConfirmationEmailHtml(sanitized),
-      });
-    } catch (replyErr) {
-      console.warn('[Contact] Sender auto-reply skipped:', replyErr?.message || replyErr);
-    }
 
     return res.status(200).json({
       success: true,

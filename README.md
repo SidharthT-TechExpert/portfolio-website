@@ -17,9 +17,9 @@ Copy `.env.example` to `.env` (already configured locally) and set your Gmail Ap
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_SECURE=false
-SMTP_USER=sidhartht900@gmail.com
+SMTP_USER=your-sender-email@gmail.com
 SMTP_PASS=your-16-char-app-password
-CONTACT_TO_EMAIL=sidhartht900@gmail.com
+CONTACT_TO_EMAIL=your-destination-email@gmail.com
 ```
 > When deploying to **Vercel**, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `CONTACT_TO_EMAIL` in **Project Settings → Environment Variables**.
 
