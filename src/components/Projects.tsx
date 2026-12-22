@@ -33,7 +33,7 @@ export function Projects({
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
         {/* Left Column: Editorial Heading + Coordinate Signal */}
-        <div className="md:col-span-5 lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div data-reveal className="md:col-span-5 lg:col-span-5 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-md">
             <span className="font-label text-label-md uppercase tracking-widest text-primary">
               02 / BUILDING TIMELINE
@@ -77,13 +77,18 @@ export function Projects({
         {/* Right Column: Vertical Editorial Timeline */}
         <div className="md:col-span-7 lg:col-span-7">
           <ol className="relative pl-6 sm:pl-8 border-l border-outline-variant divide-y divide-outline-variant border-y border-y-outline-variant">
-            {FEATURED_PROJECTS.map((project) => {
+            {FEATURED_PROJECTS.map((project, idx) => {
               const isActive = activeProjectId === project.id;
               return (
-                <li key={project.id} className="relative">
+                <li
+                  key={project.id}
+                  data-reveal
+                  data-reveal-delay={String(Math.min(idx + 1, 6))}
+                  className="relative"
+                >
                   <span
-                    className={`absolute -left-[29px] sm:-left-[37px] top-7 w-2.5 h-2.5 rounded-full border transition-colors duration-state-change ease-state-change ${
-                      isActive ? 'border-primary bg-primary' : 'border-outline bg-surface'
+                    className={`absolute -left-[29px] sm:-left-[37px] top-7 w-2.5 h-2.5 rounded-full border transition-all duration-300 ease-state-change ${
+                      isActive ? 'border-primary bg-primary scale-125' : 'border-outline bg-surface'
                     }`}
                     aria-hidden="true"
                   />

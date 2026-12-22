@@ -101,7 +101,7 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
   return (
     <div
       id="project-modal"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-gutter-lg bg-surface/85 transition-opacity duration-200 ease-state-change"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-gutter-lg bg-surface/85 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -111,7 +111,7 @@ export function ProjectModal({ project, onClose, onSelectProject }: ProjectModal
       <div
         ref={panelRef}
         id="project-modal-panel"
-        className="w-full sm:max-w-3xl max-h-[92vh] sm:max-h-[88vh] overflow-y-auto overflow-x-hidden bg-surface-container border-t sm:border border-outline-variant p-4 sm:p-gutter-lg md:p-gutter-xl space-y-4 sm:space-y-gutter-lg"
+        className="modal-panel-enter w-full sm:max-w-3xl max-h-[92vh] sm:max-h-[88vh] overflow-y-auto overflow-x-hidden bg-surface-container border-t sm:border border-outline-variant p-4 sm:p-gutter-lg md:p-gutter-xl space-y-4 sm:space-y-gutter-lg"
         style={{
           backgroundImage:
             'radial-gradient(ellipse 75% 45% at 88% 0%, rgba(182, 109, 82, 0.08), transparent 70%)',

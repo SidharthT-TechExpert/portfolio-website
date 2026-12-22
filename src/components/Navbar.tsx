@@ -14,6 +14,35 @@ interface NavbarProps {
 
 export function Navbar({ activeSection }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const nextProgress = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0;
+
+      setScrolled(y > 24);
+      setScrollProgress(nextProgress);
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -33,7 +62,11 @@ export function Navbar({ activeSection }: NavbarProps) {
   return (
     <header
       id="site-header"
-      className="sticky top-0 z-30 bg-surface/75 backdrop-blur-md border-b border-outline-variant/80 transition-colors duration-300"
+      className={`header-enter sticky top-0 z-30 backdrop-blur-md border-b transition-all duration-300 ${
+        scrolled
+          ? 'bg-surface/90 border-outline-variant shadow-[0_10px_30px_rgba(0,0,0,0.45)]'
+          : 'bg-surface/75 border-outline-variant/80'
+      }`}
     >
       <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-gutter-md">
         <a
@@ -88,19 +121,19 @@ export function Navbar({ activeSection }: NavbarProps) {
 
           <button
             type="button"
-            className="sm:hidden inline-flex flex-col justify-center items-center gap-1.5 min-w-[44px] min-h-[44px] border border-outline-variant rounded-sm text-on-surface hover:border-primary"
+            className="sm:hidden inline-flex flex-col justify-center items-center gap-1.5 min-w-[44px] min-h-[44px] border border-outline-variant rounded-sm text-on-surface hover:border-primary transition-colors"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             <span
-              className={`w-4 h-px bg-current transition-transform duration-150 ${
+              className={`w-4 h-px bg-current transition-transform duration-200 ${
                 menuOpen ? 'rotate-45 translate-y-[3.5px]' : ''
               }`}
             />
             <span
-              className={`w-4 h-px bg-current transition-transform duration-150 ${
+              className={`w-4 h-px bg-current transition-transform duration-200 ${
                 menuOpen ? '-rotate-45 -translate-y-[3.5px]' : ''
               }`}
             />
@@ -108,41 +141,59 @@ export function Navbar({ activeSection }: NavbarProps) {
         </div>
       </div>
 
-      {menuOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
-          className="sm:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-md flex flex-col gap-1"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleAnchorClick(e, item.id)}
-                className={`min-h-[44px] py-2.5 flex items-center justify-between border-b border-outline-variant/60 font-label text-label-md uppercase tracking-widest ${
-                  isActive ? 'text-primary' : 'text-on-surface'
-                }`}
-              >
-                <span>
-                  <span className="text-primary/80 mr-2 tabular-nums">{item.num}</span>
-                  {item.label}
-                </span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />}
-              </a>
-            );
-          })}
-          <a
-            href={PROFILE.resumeUrl}
-            download={PROFILE.resumeFileName}
-            onClick={() => setMenuOpen(false)}
-            className="mt-gutter-sm py-2.5 text-center border border-outline-variant font-label text-label-sm uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary"
+      {/* Subtle brass scroll horizon hairline */}
+      <div
+        id="header-scroll-line"
+        className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-primary/70 origin-left will-change-transform"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
+
+      {/* Smooth Mobile Navigation Drawer */}
+      <div
+        className={`sm:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          menuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none invisible'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav
+            id="mobile-nav-drawer"
+            aria-label="Mobile navigation"
+            aria-hidden={!menuOpen}
+            className="border-t border-outline-variant bg-surface px-gutter-lg py-gutter-md flex flex-col gap-1"
           >
-            RESUME PDF &#8599;
-          </a>
-        </nav>
-      )}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={(e) => handleAnchorClick(e, item.id)}
+                  className={`min-h-[44px] py-2.5 flex items-center justify-between border-b border-outline-variant/60 font-label text-label-md uppercase tracking-widest transition-colors ${
+                    isActive ? 'text-primary' : 'text-on-surface'
+                  }`}
+                >
+                  <span>
+                    <span className="text-primary/80 mr-2 tabular-nums">{item.num}</span>
+                    {item.label}
+                  </span>
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />}
+                </a>
+              );
+            })}
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeFileName}
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => setMenuOpen(false)}
+              className="mt-gutter-sm py-2.5 text-center border border-outline-variant font-label text-label-sm uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors"
+            >
+              RESUME PDF &#8599;
+            </a>
+          </nav>
+        </div>
+      </div>
     </header>
   );
 }

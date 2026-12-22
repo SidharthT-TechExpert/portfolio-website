@@ -17,14 +17,14 @@ interface ProjectOrbitConfig {
   speed: number;
 }
 
-// Each project owns a dedicated orbital ring, inclination, and direction (+ CW / - CCW)
+// Each project owns a dedicated orbital ring nested along Saturn's -15° ring plane (+ CW / - CCW)
 const ORBIT_CONFIGS: Record<string, ProjectOrbitConfig> = {
-  quickbite: { rx: 246, ry: 80, tiltDeg: -13, startAngle: -0.35, speed: 0.072 },
-  'hired-tms': { rx: 222, ry: 96, tiltDeg: 19, startAngle: 2.75, speed: -0.058 },
-  electro: { rx: 186, ry: 68, tiltDeg: -28, startAngle: -1.15, speed: 0.105 },
-  'speak-and-shine': { rx: 194, ry: 74, tiltDeg: 34, startAngle: 1.95, speed: -0.092 },
-  doga: { rx: 158, ry: 110, tiltDeg: -5, startAngle: -2.05, speed: -0.068 },
-  'attendance-tracker': { rx: 138, ry: 142, tiltDeg: 12, startAngle: 1.15, speed: 0.082 },
+  quickbite: { rx: 248, ry: 64, tiltDeg: -15, startAngle: 0.16, speed: 0.055 },
+  'hired-tms': { rx: 226, ry: 57, tiltDeg: -14, startAngle: 2.98, speed: -0.068 },
+  electro: { rx: 204, ry: 50, tiltDeg: -16, startAngle: 0.96, speed: 0.082 },
+  'speak-and-shine': { rx: 184, ry: 44, tiltDeg: -14, startAngle: 2.18, speed: -0.096 },
+  doga: { rx: 168, ry: 38, tiltDeg: -15, startAngle: -0.78, speed: 0.11 },
+  'attendance-tracker': { rx: 146, ry: 33, tiltDeg: -15, startAngle: 1.56, speed: -0.125 },
 };
 
 const ORBIT_LABELS: Record<string, string> = {
@@ -207,7 +207,7 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
       scene.add(keyLight);
 
       planetGroup = new THREE.Group();
-      planetGroup.rotation.z = 0.22;
+      planetGroup.rotation.z = (15 * Math.PI) / 180;
       scene.add(planetGroup);
 
       coreGeo = new THREE.SphereGeometry(0.992, 48, 48);
@@ -403,7 +403,7 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
         node.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)})`);
         const isActive = activeIdRef.current === key;
         const isBehind = sinA < -0.15 && Math.abs(x - center.cx) < 120;
-        node.style.opacity = isBehind && !isActive ? '0.58' : '1';
+        node.style.opacity = isBehind && !isActive ? '0.3' : '1';
 
         const label = node.querySelector('text');
         if (label) {
@@ -412,9 +412,9 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
           const lx = x < 92 ? 8 : x > 548 ? -8 : 0;
           label.setAttribute('x', String(lx));
           label.setAttribute('text-anchor', anchor);
-          label.setAttribute('y', isUpper ? (isActive ? '-26' : '-20') : isActive ? '28' : '24');
-          const rearHidden = isBehind && !isActive && Math.abs(x - center.cx) < 135;
-          label.style.opacity = rearHidden ? '0' : isBehind && !isActive ? '0.62' : '1';
+          label.setAttribute('y', isUpper ? (isActive ? '-22' : '-15') : isActive ? '24' : '18');
+          const rearHidden = isBehind && !isActive && Math.abs(x - center.cx) < 130;
+          label.style.opacity = rearHidden ? '0' : isActive ? '1' : '0.62';
           label.style.transition = 'opacity 180ms ease-out';
         }
       }
@@ -715,7 +715,7 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center py-gutter-sm sm:py-gutter-lg lg:py-gutter-xl">
         {/* Identity Column */}
         <div className="lg:col-span-5 flex flex-col items-start gap-gutter-md sm:gap-gutter-lg">
-          <div className="flex items-center gap-gutter-md">
+          <div className="hero-enter flex items-center gap-gutter-md" style={{ animationDelay: '40ms' }}>
             <span className="font-label text-[11px] sm:text-label-md uppercase tracking-widest text-on-surface-variant">
               {PROFILE.roleLine}
             </span>
@@ -723,15 +723,24 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
           </div>
 
           <div className="flex flex-col gap-gutter-sm sm:gap-gutter-md">
-            <h1 className="font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.96] tracking-[-0.02em] text-on-surface text-balance">
+            <h1
+              className="hero-enter font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.96] tracking-[-0.02em] text-on-surface text-balance"
+              style={{ animationDelay: '110ms' }}
+            >
               {PROFILE.name}
             </h1>
-            <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            <p
+              className="hero-enter font-body text-body-md sm:text-body-lg text-on-surface-variant max-w-prose text-pretty"
+              style={{ animationDelay: '180ms' }}
+            >
               {PROFILE.tagline}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-lg sm:gap-gutter-xl pt-1 sm:pt-gutter-sm">
+          <div
+            className="hero-enter flex flex-wrap items-center gap-gutter-lg sm:gap-gutter-xl pt-1 sm:pt-gutter-sm"
+            style={{ animationDelay: '250ms' }}
+          >
             <a
               href="#journey"
               onClick={handleScrollExplore}
@@ -756,7 +765,7 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
             ref={stageRef}
             id="universe-stage"
             style={{ touchAction: 'pan-y' }}
-            className="relative w-full max-w-[660px] xl:max-w-[740px] mx-auto aspect-[4/3] sm:aspect-[16/10] min-h-[245px] sm:min-h-[340px] flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
+            className="hero-orb-enter relative w-full max-w-[660px] xl:max-w-[740px] mx-auto aspect-[4/3] sm:aspect-[16/10] min-h-[245px] sm:min-h-[340px] flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
           >
             {/* Subtle Midnight Sunset Halo Behind Planet */}
             <div
@@ -775,9 +784,9 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
               aria-hidden="true"
             >
               <line
-                x1="364"
+                x1="276"
                 y1="34"
-                x2="276"
+                x2="364"
                 y2="366"
                 stroke="rgba(241,236,227,0.08)"
                 strokeWidth="1"
@@ -928,23 +937,23 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
                       />
                       <circle
                         className="node-core"
-                        r={isActive ? 5.5 : 4}
+                        r={isActive ? 5.2 : 3.6}
                         fill={isActive ? '#E9C17A' : '#F1ECE3'}
                       />
                       <text
                         className="hidden sm:block"
                         x="0"
-                        y={isActive ? '-26' : '-20'}
+                        y={isActive ? '-22' : '-15'}
                         textAnchor="middle"
                         fill={isActive ? '#F1ECE3' : '#A29C93'}
-                        fillOpacity={isActive ? 1 : 0.92}
+                        fillOpacity={isActive ? 1 : 0.62}
                         stroke="#0A0A0C"
-                        strokeWidth="3.5"
+                        strokeWidth="2"
                         paintOrder="stroke"
                         fontFamily="Spline Sans Mono, monospace"
-                        fontSize={isActive ? '11.5' : '11'}
+                        fontSize={isActive ? '9.5' : '8.5'}
                         fontWeight={isActive ? '500' : '400'}
-                        letterSpacing={isActive ? '1.8' : '1.5'}
+                        letterSpacing={isActive ? '1.4' : '1.2'}
                       >
                         {labelText}
                       </text>
@@ -1029,7 +1038,10 @@ export function Hero({ activeProjectId, onSelectProjectId, onInspectProject }: H
       </div>
 
       {/* Hero Bottom Coordinate Bar */}
-      <div className="border-t border-outline-variant pt-gutter-md sm:pt-gutter-lg mt-gutter-md sm:mt-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div
+        className="hero-enter border-t border-outline-variant pt-gutter-md sm:pt-gutter-lg mt-gutter-md sm:mt-gutter-lg flex items-center justify-between gap-gutter-md"
+        style={{ animationDelay: '320ms' }}
+      >
         <div className="flex items-center gap-gutter-md">
           <span className="w-0.5 h-3.5 bg-primary" aria-hidden="true" />
           <span className="font-label text-[11px] sm:text-label-md uppercase tracking-widest text-on-surface-variant">

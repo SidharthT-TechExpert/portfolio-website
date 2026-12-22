@@ -39,11 +39,15 @@ export function About() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:items-start">
         {/* Left Column: Sticky Compact Identity Panel */}
         <div className="lg:col-span-5 flex flex-col gap-gutter-md lg:sticky lg:top-24">
-          <span className="font-label text-label-md uppercase tracking-widest text-primary">
+          <span data-reveal className="font-label text-label-md uppercase tracking-widest text-primary">
             03 / PROFILE
           </span>
 
-          <div className="bg-surface-container border border-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md sm:gap-gutter-lg">
+          <div
+            data-reveal
+            data-reveal-delay="1"
+            className="bg-surface-container border border-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md sm:gap-gutter-lg"
+          >
             <div className="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">
@@ -177,7 +181,7 @@ export function About() {
 
         {/* Right Column: Intro, Leadership, Focus, Stack, Education & Links */}
         <div className="lg:col-span-7 flex flex-col justify-between gap-gutter-lg lg:pt-8">
-          <div className="flex flex-col gap-gutter-sm">
+          <div data-reveal className="flex flex-col gap-gutter-sm">
             <p className="font-body text-body-lg text-on-surface max-w-prose leading-relaxed text-pretty">
               I build backend systems, APIs, and practical web applications with a focus on
               reliability, performance, and clean architecture.
@@ -188,7 +192,11 @@ export function About() {
           </div>
 
           {/* Team Leadership & Ownership Highlight */}
-          <div className="bg-surface-container border border-outline-variant border-l-2 border-l-primary p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <div
+            data-reveal
+            data-reveal-delay="1"
+            className="bg-surface-container border border-outline-variant border-l-2 border-l-primary p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md"
+          >
             <div className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md uppercase tracking-widest text-primary">
                 LEADERSHIP &amp; OWNERSHIP &middot; TEAM LEAD &mdash; HIRED TMS
@@ -206,7 +214,11 @@ export function About() {
           </div>
 
           {/* Engineering Focus & Technical Foundation */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg border-t border-outline-variant pt-gutter-lg">
+          <div
+            data-reveal
+            data-reveal-delay="2"
+            className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg border-t border-outline-variant pt-gutter-lg"
+          >
             <div className="flex flex-col gap-gutter-sm">
               <span className="font-label text-label-md uppercase tracking-widest text-primary">
                 ENGINEERING FOCUS
@@ -253,7 +265,11 @@ export function About() {
           </div>
 
           {/* Education & Direct Actions */}
-          <div className="divide-y divide-outline-variant border-y border-outline-variant">
+          <div
+            data-reveal
+            data-reveal-delay="3"
+            className="divide-y divide-outline-variant border-y border-outline-variant"
+          >
             <div className="py-gutter-md flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md uppercase tracking-widest text-on-surface-variant">
                 EDUCATION

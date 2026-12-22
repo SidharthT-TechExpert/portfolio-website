@@ -7,12 +7,16 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { FEATURED_PROJECTS } from './data/portfolio';
+import { useScrollReveals, useSmoothWheelScroll } from './hooks/usePortfolioEffects';
 import type { ProjectItem } from './types/portfolio';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeProjectId, setActiveProjectId] = useState<string>('quickbite');
   const [activeSection, setActiveSection] = useState<string>('top');
+
+  useSmoothWheelScroll();
+  useScrollReveals();
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;

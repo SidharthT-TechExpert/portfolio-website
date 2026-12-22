@@ -116,7 +116,7 @@ export function Contact() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Left Column: Contact Introduction, Direct Actions & Socials */}
-        <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div data-reveal className="lg:col-span-5 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
             <span className="font-label text-label-md uppercase tracking-widest text-primary">
               04 / FINAL DESTINATION
@@ -195,7 +195,7 @@ export function Contact() {
         </div>
 
         {/* Right Column: Interactive Contact Form */}
-        <div className="lg:col-span-7">
+        <div data-reveal data-reveal-delay="1" className="lg:col-span-7">
           <div className="bg-surface-container border border-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md sm:gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
               <span className="font-label text-label-md uppercase tracking-widest text-primary">
