@@ -1,10 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#080B11"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#1E293B" stroke-width="2"/>
-  <!-- S -->
-  <path d="M21.8 24.4C21.8 22 19.7 20.5 16.6 20.5C13.3 20.5 11.2 22.1 11.2 24.6C11.2 27.1 13 28.4 16.8 29.3C20.8 30.3 23 32 23 35.5C23 39.2 20.1 41.5 16 41.5C11.7 41.5 9.1 39.2 8.8 35.7" stroke="#F2F4F7" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- T -->
-  <path d="M29.2 21.2H42.2M35.7 21.2V41" stroke="#F2F4F7" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- / -->
-  <path d="M53.8 19.5L46.2 43" stroke="#3B82F6" stroke-width="4.4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#B66D52" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#E9C17A" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ringShade" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#F5D99B"/>
+      <stop offset="55%" stop-color="#E9C17A"/>
+      <stop offset="100%" stop-color="#B98E4E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base Void Canvas & Warm Sunset Aura -->
+  <rect width="512" height="512" rx="96" fill="#0A0A0C"/>
+  <circle cx="256" cy="256" r="236" fill="url(#coreGlow)"/>
+
+  <!-- Outer Astronomical Dial Ring & Degree Marks -->
+  <circle cx="256" cy="256" r="196" stroke="#A29C93" stroke-opacity="0.42" stroke-width="2.2"/>
+  <circle cx="256" cy="256" r="185" stroke="#A29C93" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="2 7"/>
+
+  <!-- Cardinal Compass Ticks on Outer Ring -->
+  <path d="M256 46V74M256 438V466M46 256H74M438 256H466" stroke="#A29C93" stroke-opacity="0.58" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M244 60H268M244 452H268M60 244V268M452 244V268" stroke="#A29C93" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Outer Diagonal Micro-Dots -->
+  <circle cx="158" cy="86" r="5" fill="#A29C93" fill-opacity="0.5"/>
+  <circle cx="354" cy="426" r="5" fill="#A29C93" fill-opacity="0.5"/>
+  <circle cx="117" cy="117" r="2.6" fill="#A29C93" fill-opacity="0.42"/>
+  <circle cx="395" cy="117" r="2.6" fill="#A29C93" fill-opacity="0.42"/>
+  <circle cx="117" cy="395" r="2.6" fill="#A29C93" fill-opacity="0.42"/>
+  <circle cx="395" cy="395" r="2.6" fill="#A29C93" fill-opacity="0.42"/>
+
+  <!-- Tilted Orbital Ellipses -->
+  <ellipse cx="256" cy="256" rx="164" ry="62" stroke="#E9C17A" stroke-opacity="0.62" stroke-width="2.8"/>
+  <ellipse cx="256" cy="256" rx="92" ry="158" stroke="#E9C17A" stroke-opacity="0.82" stroke-width="3.4"/>
+  <ellipse cx="256" cy="256" rx="184" ry="74" transform="rotate(38 256 256)" stroke="#E9C17A" stroke-opacity="0.72" stroke-width="3"/>
+  <ellipse cx="256" cy="256" rx="184" ry="74" transform="rotate(-38 256 256)" stroke="url(#ringShade)" stroke-width="4.2"/>
+
+  <!-- Orbiting World Nodes -->
+  <circle cx="401" cy="143" r="6.8" fill="#E9C17A"/>
+  <circle cx="111" cy="369" r="6.8" fill="#E9C17A"/>
+  <circle cx="122" cy="152" r="6" fill="#E9C17A"/>
+  <circle cx="390" cy="360" r="6" fill="#E9C17A"/>
+
+  <!-- Inner Dotted Inclined Orbit -->
+  <ellipse cx="256" cy="256" rx="112" ry="52" transform="rotate(-38 256 256)" stroke="#E9C17A" stroke-opacity="0.58" stroke-width="2.2" stroke-dasharray="3.5 6"/>
+  <circle cx="168" cy="325" r="5" fill="#E9C17A" fill-opacity="0.85"/>
+  <circle cx="344" cy="187" r="5" fill="#E9C17A" fill-opacity="0.85"/>
+
+  <!-- Central Sanctuary Disc & Inner Reticle -->
+  <circle cx="256" cy="256" r="82" fill="#0A0A0C" fill-opacity="0.92" stroke="#E9C17A" stroke-width="3.6"/>
+  <circle cx="256" cy="256" r="68" stroke="#E9C17A" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="2.5 5.5"/>
+  <path d="M256 174V192M256 320V338M174 256H192M320 256H338" stroke="#A29C93" stroke-opacity="0.38" stroke-width="1.6"/>
+  <circle cx="204" cy="206" r="3.6" fill="#E9C17A"/>
+  <circle cx="308" cy="206" r="3.6" fill="#E9C17A"/>
+
+  <!-- Crisp Editorial Vector ST/ Monogram (centered inside inner orbital circle) -->
+  <g transform="translate(256 256) scale(0.76) translate(-254 -249)">
+    <!-- S (Warm Alabaster #F1ECE3 with serif terminals) -->
+    <path
+      d="M225 227C225 218.5 217 213 206 213C193.5 213 185 220 185 230.5C185 241.5 193.5 246.5 206 250C219 253.5 226.5 258.5 226.5 270.5C226.5 283 216.5 291.5 202.5 291.5C189.5 291.5 181 284 179.5 274.5H188.5C190.2 281.2 195.8 284.5 202.8 284.5C211.2 284.5 217.5 279.2 217.5 271.5C217.5 262.8 210.8 259 199.5 255.8C186.5 252 176.5 246 176.5 231.5C176.5 216.5 189 206 205.5 206C219 206 229 213.5 231 224.5H225V227Z"
+      fill="#F1ECE3"
+    />
+    <path d="M226 212V227M180 273V289" stroke="#F1ECE3" stroke-width="2.8" stroke-linecap="square"/>
+
+    <!-- T (Warm Alabaster #F1ECE3 with bracketed top serifs & foot) -->
+    <path
+      d="M240 208H294V220H289.5C289.2 215.5 285.5 213.5 279 213.5H272.5V284.5C272.5 287.5 274.5 289 279.5 289.2V291H254.5V289.2C259.5 289 261.5 287.5 261.5 284.5V213.5H255C248.5 213.5 244.8 215.5 244.5 220H240V208Z"
+      fill="#F1ECE3"
+    />
+
+    <!-- / (Accent Signal Amber #E9C17A) -->
+    <path
+      d="M322.5 206.5L296.5 292.5H305.5L331.5 206.5H322.5Z"
+      fill="#E9C17A"
+    />
+  </g>
 </svg>
